@@ -25,13 +25,6 @@ export default function WeLoveToPage() {
       </header>
 
       <main className="page" id="contenido">
-        <nav aria-label="Miga de pan">
-          <ol className="breadcrumb">
-            <li><a href="/#inicio">Inicio</a></li>
-            <li aria-current="page">We Love TO</li>
-          </ol>
-        </nav>
-
         <section className="hero dark" id="welove" aria-labelledby="welove-title">
           <div className="hero-copy">
             <p className="kicker">We Love TO · Comunidad profesional</p>
@@ -48,10 +41,17 @@ export default function WeLoveToPage() {
             </ul>
           </div>
           <div className="hero-art">
-            <span className="wl-ring" aria-hidden="true" />
-            <span className="wl-bars" aria-hidden="true"><span /><span /><span /><span /><span /><span /></span>
-            <span className="wl-monogram" aria-hidden="true">TO</span>
-            <span className="wl-badge">Acceso temprano</span>
+            <div className="wl-image-wrap">
+              <img
+                className="wl-image"
+                src="/Diseños/we.png"
+                alt="We Love TO: espacio de supervisión y revisión de casos"
+                width="1080"
+                height="1350"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
           </div>
         </section>
 

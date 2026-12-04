@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
 
@@ -75,6 +75,32 @@ type CloseOptions = { returnFocus?: boolean };
 const WAVE_LINES = 7;
 const WAVE_WAVES = 7;
 const WAVE_SEGMENTS = 120;
+const TAGLINE_FIT = { lines: 1, minRem: 0.667, maxRem: 2.6 } as const;
+
+function measureTextRange(element: HTMLElement) {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  const rects = [...range.getClientRects()].filter((rect) => rect.width > 0 || rect.height > 0);
+
+  if (rects.length === 0) return { width: 0, left: 0, right: 0, lines: 0 };
+
+  const lineHeight = Number.parseFloat(getComputedStyle(element).lineHeight);
+  const tolerance = Number.isFinite(lineHeight) && lineHeight > 0 ? lineHeight / 2 : 8;
+  const tops = rects.map((rect) => rect.top).sort((a, b) => a - b);
+  let lines = 0;
+  let lineAnchor = Number.NEGATIVE_INFINITY;
+
+  for (const top of tops) {
+    if (lines === 0 || top - lineAnchor > tolerance) {
+      lines += 1;
+      lineAnchor = top;
+    }
+  }
+
+  const left = Math.min(...rects.map((rect) => rect.left));
+  const right = Math.max(...rects.map((rect) => rect.right));
+  return { width: right - left, left, right, lines };
+}
 
 function wavePath(radius: number, phase: number, amplitude: number) {
   const points: string[] = [];
@@ -193,11 +219,110 @@ export default function HomePage() {
 
   const sphereRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
+  const wordmarkRef = useRef<HTMLSpanElement | null>(null);
+  const taglineRef = useRef<HTMLSpanElement | null>(null);
   const cardCloseTimer = useRef<number | null>(null);
   const cardSettleTimer = useRef<number | null>(null);
   const hoverCloseTimer = useRef<number | null>(null);
   const suppressFocusOpen = useRef(false);
   const motionChoiceMade = useRef(false);
+
+  useLayoutEffect(() => {
+    const wordmark = wordmarkRef.current;
+    const tagline = taglineRef.current;
+    if (!wordmark || !tagline) return;
+
+    let active = true;
+    let frameId: number | null = null;
+    let orientationTimer: number | null = null;
+
+    const fitTagline = () => {
+      if (!active) return;
+
+      const wordmarkText = measureTextRange(wordmark);
+      const slashRect = wordmark.querySelector<HTMLElement>(".brand-slash")?.getBoundingClientRect();
+      const targetLeft = Math.min(wordmarkText.left, slashRect?.left ?? wordmarkText.left);
+      const targetRight = Math.max(wordmarkText.right, slashRect?.right ?? wordmarkText.right);
+      const parentWidth = tagline.parentElement?.clientWidth ?? targetRight - targetLeft;
+      const targetWidth = Math.min(targetRight - targetLeft, parentWidth);
+      if (targetWidth <= 0) return;
+
+      const previousTransform = tagline.style.transform;
+      tagline.style.transform = "none";
+      tagline.style.width = `${targetWidth}px`;
+
+      const style = getComputedStyle(tagline);
+      const horizontalPadding =
+        (Number.parseFloat(style.paddingLeft) || 0) + (Number.parseFloat(style.paddingRight) || 0);
+      const availableWidth = Math.max(0, targetWidth - horizontalPadding);
+      const fits = (sizeRem: number) => {
+        tagline.style.fontSize = `${sizeRem}rem`;
+        const measure = measureTextRange(tagline);
+        return measure.lines <= TAGLINE_FIT.lines && measure.width <= availableWidth + 0.5;
+      };
+
+      let bestSize: number = TAGLINE_FIT.minRem;
+      if (fits(TAGLINE_FIT.maxRem)) {
+        bestSize = TAGLINE_FIT.maxRem;
+      } else if (fits(TAGLINE_FIT.minRem)) {
+        let low: number = TAGLINE_FIT.minRem;
+        let high: number = TAGLINE_FIT.maxRem;
+        for (let step = 0; step < 14; step += 1) {
+          const candidate = (low + high) / 2;
+          if (fits(candidate)) {
+            bestSize = candidate;
+            low = candidate;
+          } else {
+            high = candidate;
+          }
+        }
+      }
+
+      tagline.style.fontSize = `${bestSize}rem`;
+      tagline.style.transform = previousTransform;
+    };
+
+    const requestFit = () => {
+      if (!active || frameId !== null) return;
+      if (document.hidden) {
+        fitTagline();
+        return;
+      }
+      frameId = window.requestAnimationFrame(() => {
+        frameId = null;
+        fitTagline();
+      });
+    };
+
+    const handleOrientationChange = () => {
+      requestFit();
+      if (orientationTimer !== null) window.clearTimeout(orientationTimer);
+      orientationTimer = window.setTimeout(requestFit, 300);
+    };
+
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(requestFit);
+    observer?.observe(wordmark);
+    window.addEventListener("resize", requestFit);
+    window.addEventListener("orientationchange", handleOrientationChange);
+    screen.orientation?.addEventListener("change", handleOrientationChange);
+    document.fonts?.addEventListener("loadingdone", requestFit);
+    document.addEventListener("visibilitychange", requestFit);
+
+    fitTagline();
+    void document.fonts?.ready.then(requestFit);
+
+    return () => {
+      active = false;
+      observer?.disconnect();
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+      if (orientationTimer !== null) window.clearTimeout(orientationTimer);
+      window.removeEventListener("resize", requestFit);
+      window.removeEventListener("orientationchange", handleOrientationChange);
+      screen.orientation?.removeEventListener("change", handleOrientationChange);
+      document.fonts?.removeEventListener("loadingdone", requestFit);
+      document.removeEventListener("visibilitychange", requestFit);
+    };
+  }, []);
 
   const clearHoverClose = () => {
     if (hoverCloseTimer.current !== null) window.clearTimeout(hoverCloseTimer.current);
@@ -363,6 +488,25 @@ export default function HomePage() {
 
   const contactHref = contactArea ? `/contacto?area=${contactArea}` : "/contacto";
 
+  const motionToggle = (
+    <>
+      <span className="motion-label">Movimiento</span>
+      <button
+        className="motion-switch"
+        type="button"
+        role="switch"
+        aria-checked={motionEnabled}
+        aria-label="Movimiento"
+        onClick={() => {
+          motionChoiceMade.current = true;
+          setMotionEnabled((enabled) => !enabled);
+        }}
+      >
+        <span className="motion-switch-knob" aria-hidden="true" />
+      </button>
+    </>
+  );
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: pages.home.style }} />
@@ -384,41 +528,40 @@ export default function HomePage() {
           <SiteNav
             active="inicio"
             motion={
-              <span className="motion-control">
-                <span className="motion-status" id="motion-status" aria-live="polite">{motionEnabled ? "Activado" : "Pausado"}</span>
-                <button
-                  className="motion-toggle"
-                  id="motion-toggle"
-                  type="button"
-                  aria-pressed={motionEnabled}
-                  aria-describedby="motion-status"
-                  onClick={() => {
-                    motionChoiceMade.current = true;
-                    setMotionEnabled((enabled) => !enabled);
-                  }}
-                >
-                  Movimiento
-                </button>
+              <span className="motion-control motion-control--mobile">
+                {motionToggle}
               </span>
             }
           />
+          <div className="motion-control motion-control--desktop">
+            {motionToggle}
+          </div>
         </div>
       </header>
 
       <main className="page" id="contenido">
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">Terapia Ocupacional · Neurodiversidad · Inclusión</p>
+            <p className="eyebrow hero-eyebrow">Terapia Ocupacional · Neurodiversidad · Inclusión · Accesibilidad</p>
             <h1 id="hero-title" aria-label="Bele Cortese">
               <span className="wordmark-line">BELE</span>{" "}
-              <span className="wordmark-line">CORTESE<span className="brand-slash" aria-hidden="true" /></span>
+              <span className="wordmark-line" ref={wordmarkRef}>CORTESE<span className="brand-slash" aria-hidden="true" /></span>
             </h1>
-            <span className="tagline">Otra manera de mirar.</span>
-            <p className="descriptor">Neurodiversidad · Inclusión · Accesibilidad</p>
-            <p className="hero-byline">María Belén Cortese · Terapeuta Ocupacional · <a href="/trayectoria">Trayectoria</a></p>
+            <span className="tagline" ref={taglineRef}>Otra manera de mirar.</span>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <img className="dot-mark" src="/Diseños/logosolo.png" alt="" width="194" height="200" />
+          <div className="hero-art">
+            <div className="hero-portrait-frame">
+              <img
+                className="hero-portrait"
+                src="/img/belen.jpg"
+                alt="Retrato de María Belén Cortese"
+                width="400"
+                height="740"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
           </div>
         </section>
 

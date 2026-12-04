@@ -22,13 +22,6 @@ export default function AccesibilidadSitioPage() {
       </header>
 
       <main className="page" id="contenido">
-        <nav aria-label="Miga de pan">
-          <ol className="breadcrumb">
-            <li><a href="/#inicio">Inicio</a></li>
-            <li aria-current="page">Accesibilidad del sitio</li>
-          </ol>
-        </nav>
-
         <section className="hero" id="accesibilidad-sitio" aria-labelledby="access-site-title">
           <div className="hero-grid">
             <div className="hero-copy">

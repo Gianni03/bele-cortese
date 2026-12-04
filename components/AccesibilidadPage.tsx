@@ -25,20 +25,13 @@ export default function AccesibilidadPage() {
       </header>
 
       <main className="page" id="contenido">
-        <nav aria-label="Miga de pan">
-          <ol className="breadcrumb">
-            <li><a href="/#inicio">Inicio</a></li>
-            <li aria-current="page">Accesibilidad e inclusión</li>
-          </ol>
-        </nav>
-
         <section className="hero dark" id="accesibilidad" aria-labelledby="access-title">
           <div className="hero-copy">
             <p className="kicker">Accesibilidad e inclusión · Organizaciones</p>
             <h1 id="access-title">Accesibilidad e inclusión para organizaciones.</h1>
             <p className="hero-lede">Acompaño organizaciones deportivas, culturales y organismos públicos a convertir la inclusión en decisiones concretas, desde el diagnóstico hasta la implementación.</p>
             <div className="actions">
-              <a className="btn btn-primary" href="/contacto?area=accesibilidad">Escribir por email</a>
+              <a className="btn btn-primary" href="/contacto?area=accesibilidad#contact-form">Contacto</a>
               <a className="btn btn-ghost" href="#formas">Ver formas de trabajo</a>
             </div>
             <ul className="facts" aria-label="Datos clave del trabajo con organizaciones">
@@ -53,7 +46,7 @@ export default function AccesibilidadPage() {
             <span className="art-rule art-rule-a" aria-hidden="true" />
             <span className="art-rule art-rule-b" aria-hidden="true" />
             <span className="art-rule art-rule-c" aria-hidden="true" />
-            <span className="art-tag">Diagnóstico · producción · inclusión laboral</span>
+            <span className="art-tag">Diagnóstico · producción ·<br />inclusión laboral</span>
           </div>
         </section>
 

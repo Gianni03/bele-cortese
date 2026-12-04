@@ -25,38 +25,28 @@ export default function ClinicaPage() {
       </header>
 
       <main className="page" id="contenido">
-        <nav aria-label="Miga de pan">
-          <ol className="breadcrumb">
-            <li><a href="/#inicio">Inicio</a></li>
-            <li aria-current="page">Clínica</li>
-          </ol>
-        </nav>
-
         <section className="hero dark" id="clinica" aria-labelledby="clinica-title">
           <div className="hero-copy">
             <p className="kicker">Clínica · Familias</p>
             <h1 id="clinica-title">Terapia ocupacional para niñas, niños y adolescentes.</h1>
             <p className="hero-lede">Acompaño a niñas, niños y adolescentes de 0 a 18 años en Roldán, Funes y Rosario según zona y edad. Trabajo desde una mirada que integra desarrollo, sensorialidad y vida cotidiana, con objetivos claros, revisiones y un final acordado.</p>
             <div className="actions">
-              <a className="btn btn-primary" href="#contacto">Iniciar conversación por WhatsApp</a>
-              <a className="btn btn-ghost" href="#proceso">Ver cómo empieza</a>
+              <a className="btn btn-primary" href="#contacto">WhatsApp</a>
             </div>
-            <ul className="facts" aria-label="Datos clave de la atención clínica">
-              <li>0 a 18 años</li>
-              <li>Roldán · Funes · Rosario</li>
-              <li>Evaluación y tratamiento</li>
-            </ul>
-            <p className="sensitive">No compartas historias clínicas, diagnósticos ni datos sensibles en formularios.</p>
           </div>
           <div className="hero-art">
             <span className="art-shape" aria-hidden="true" />
             <span className="art-ring" aria-hidden="true" />
             <div className="hero-media">
-              <div className="media-placeholder" aria-hidden="true"><span>Imagen opcional · autorizada</span></div>
+              <img
+                src="/img/bel.jpeg"
+                alt="Retrato de María Belén Cortese"
+                width="400"
+                height="400"
+                loading="eager"
+                decoding="async"
+              />
             </div>
-            <svg className="sono" viewBox="0 0 240 44" focusable="false" aria-hidden="true">
-              <path d="M4 24h30l8-12 9 26 9-19 8 10h24l6-12 8 24 9-18 8 9h30" />
-            </svg>
           </div>
         </section>
 

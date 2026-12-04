@@ -210,18 +210,13 @@
       .facts { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
       .facts li { padding: .3rem .6rem; border: 1px solid currentColor; border-radius: 999px; font-size: .74rem; font-weight: 700; }
 
-      .hero-art { position: relative; min-height: 320px; display: grid; place-items: center; isolation: isolate; }
-      .wl-bars { position: absolute; z-index: -1; width: min(64%, 270px); display: grid; gap: .32rem; transform: rotate(-5deg); }
-      .wl-bars span { height: .6rem; }
-      .wl-bars span:nth-child(1) { background: var(--coral); }
-      .wl-bars span:nth-child(2) { background: var(--gold); }
-      .wl-bars span:nth-child(3) { background: var(--neon); }
-      .wl-bars span:nth-child(4) { background: #078A3C; }
-      .wl-bars span:nth-child(5) { background: #2649D8; }
-      .wl-bars span:nth-child(6) { background: #A600A6; }
-      .wl-ring { position: absolute; z-index: -2; width: min(78%, 310px); aspect-ratio: 1; border: 2px solid var(--neon); border-radius: 50%; opacity: .5; transform: rotate(12deg); }
-      .wl-monogram { position: relative; z-index: 2; color: var(--cream); font: 500 clamp(5rem, 13vw, 8rem)/1 var(--grotesk); letter-spacing: .02em; }
-      .wl-badge { position: absolute; z-index: 3; right: 0; bottom: 0; padding: .45rem .65rem; background: var(--fuchsia); color: var(--black); font: 800 .7rem/1.2 var(--condensed); letter-spacing: .06em; text-transform: uppercase; }
+      .hero-art { position: relative; min-height: 27rem; display: grid; place-items: center; isolation: isolate; }
+      .wl-image-wrap { position: relative; z-index: 2; width: min(74%, 340px); transform: rotate(-3deg); }
+      .wl-image { display: block; width: 100%; height: auto; border: 2px solid #EDE4D166; background: var(--black); box-shadow: 0 0 22px #F0444499, 0 0 42px #F4C43066, 0 0 72px #E8F00044, 0 0 100px #2649D833; animation: wl-shadow 8s ease-in-out infinite alternate; }
+      @keyframes wl-shadow {
+        0%, 100% { box-shadow: 0 0 22px #F0444499, 0 0 42px #F4C43066, 0 0 72px #E8F00044, 0 0 100px #2649D833; }
+        50% { box-shadow: 0 0 28px #E8F000AA, 0 0 52px #078A3C88, 0 0 84px #2649D866, 0 0 110px #A600A655; }
+      }
 
       .byline { width: min(100% - 2rem, 1120px); margin: 1rem auto; color: #C9C3BA; font-size: .78rem; }
       .byline a { color: var(--cream); font-weight: 700; }
@@ -284,7 +279,7 @@
       }
       @media (min-width: 940px) {
         .hero { grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); align-items: center; }
-        .hero-art { min-height: 400px; }
+        .hero-art { min-height: 27rem; }
         .status-grid { grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); }
         .cta-band { grid-template-columns: 1fr auto; }
       }
@@ -295,13 +290,13 @@
         .main-nav a { padding-inline: .5rem; font-size: .78rem; }
         .brand-role { display: none; }
         .hero h1 { max-width: none; }
-        .hero-art { min-height: 260px; }
-        .wl-bars { width: min(58%, 190px); }
-        .wl-ring { width: min(72%, 230px); }
+        .hero-art { min-height: 20rem; }
+        .wl-image-wrap { width: min(68%, 240px); }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .btn:hover { transform: none; }
+        .wl-image { animation: none; }
       }
     </style>
   </head>
@@ -347,10 +342,9 @@
           </ul>
         </div>
         <div class="hero-art">
-          <span class="wl-ring" aria-hidden="true"></span>
-          <span class="wl-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
-          <span class="wl-monogram" aria-hidden="true">TO</span>
-          <span class="wl-badge">Acceso temprano</span>
+          <div class="wl-image-wrap">
+            <img class="wl-image" src="../Diseños/we.png" alt="We Love TO: espacio de supervisión y revisión de casos" width="1080" height="1350" loading="eager" decoding="async">
+          </div>
         </div>
       </section>
 
