@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
+import SocialLinks from "@/components/SocialLinks";
 
 const allowedAreas = new Set(["clinica", "accesibilidad", "formacion", "welove", "general"]);
 type Area = "clinica" | "accesibilidad" | "formacion" | "welove" | "general";
@@ -91,20 +93,20 @@ export default function ContactPage() {
       }
 
       if (response.status === 429) {
-        setStatus({ state: "error", message: "Recibimos varias consultas desde esta conexión. Esperá unos minutos o usá el canal del área." });
+        setStatus({ state: "error", message: "Recibimos varias consultas desde esta conexión. Esperá unos minutos o usá el formulario o el canal que prefieras." });
       } else if (response.status === 503 || data.error === "not_configured") {
-        setStatus({ state: "error", message: "El formulario todavía no está conectado. Escribinos por el canal del área." });
+        setStatus({ state: "error", message: "El formulario todavía no está conectado. Escribinos por el formulario o el canal que prefieras." });
       } else if (response.status === 422) {
         setStatus({ state: "error", message: "Revisá los campos marcados e intentá de nuevo." });
       } else {
-        setStatus({ state: "error", message: "No pudimos enviar la consulta. Probá de nuevo o usá el canal del área." });
+        setStatus({ state: "error", message: "No pudimos enviar la consulta. Probá de nuevo o usá el formulario o el canal que prefieras." });
       }
     } catch (error) {
       setStatus({
         state: "error",
         message: error instanceof DOMException && error.name === "AbortError"
-          ? "La consulta tardó demasiado. Probá de nuevo o usá el canal del área."
-          : "No pudimos conectar con el formulario. Revisá tu conexión o usá el canal del área.",
+          ? "La consulta tardó demasiado. Probá de nuevo o usá el formulario o el canal que prefieras."
+          : "No pudimos conectar con el formulario. Revisá tu conexión o usá el formulario o el canal que prefieras.",
       });
     } finally {
       window.clearTimeout(timeout);
@@ -114,6 +116,8 @@ export default function ContactPage() {
 
   return (
     <>
+      <style dangerouslySetInnerHTML={{ __html: pages.contacto.style }} />
+
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
 
       <header className="topbar">
@@ -138,57 +142,57 @@ export default function ContactPage() {
             <div className="hero-copy">
               <p className="kicker">Contacto</p>
               <h1 id="contacto-title">Hablemos.</h1>
-              <p className="hero-lede">Elegí el canal según el motivo. Para Clínica, WhatsApp; para organizaciones, formación y We Love TO, email. No envíes datos clínicos sensibles en formularios.</p>
+              <p className="hero-lede">Podés usar el formulario, email o WhatsApp para cualquier área. Cada recorrido puede sugerir una vía preferida, pero ninguna consulta queda limitada a un canal. No envíes datos clínicos sensibles en formularios.</p>
               <div className="actions">
                 <a className="btn btn-primary" href="#canales">Ver canales</a>
                 <a className="btn btn-ghost" href="/privacidad">Privacidad</a>
               </div>
             </div>
             <aside className="hero-card">
-              <span className="status-badge">Canales a confirmar</span>
-              <h2>Un canal por motivo.</h2>
-              <p>Clínica: WhatsApp. Organizaciones, formación y We Love TO: email.</p>
-              <p className="card-note">El número y las direcciones se publican cuando estén confirmados.</p>
+              <span className="status-badge">Canales abiertos</span>
+              <h2>Todos los canales, para todas las áreas.</h2>
+              <p>Formulario, email y WhatsApp. Si un área tiene una vía más directa, la indicamos como preferencia, no como requisito.</p>
+              <p className="card-note">El formulario y el email belencortese.to@gmail.com están disponibles ahora; WhatsApp se publica cuando esté confirmado.</p>
             </aside>
           </div>
         </section>
 
         <section className="section" id="canales" aria-labelledby="canales-title">
           <div className="section-head">
-            <p className="eyebrow">Canales por área</p>
-            <h2 id="canales-title">Cada conversación tiene su lugar.</h2>
-            <p>Los canales se confirman antes de publicar. La prioridad es que la consulta llegue al espacio correcto sin exponer datos innecesarios.</p>
+            <p className="eyebrow">Canales y preferencias</p>
+            <h2 id="canales-title">Un mismo espacio, varios caminos.</h2>
+            <p>El formulario, el email y WhatsApp están disponibles para todas las áreas. Las preferencias son orientativas: si un canal no está disponible, podés usar cualquiera de los otros.</p>
           </div>
           <div className="channels">
             <article className="channel">
-              <span className="channel-badge">WhatsApp</span>
+              <span className="channel-badge">Preferencia · WhatsApp</span>
               <h3>Clínica</h3>
-              <p>Para iniciar una consulta por atención de Terapia Ocupacional.</p>
-              <p className="channel-note">No envíes historia clínica, diagnósticos ni datos sensibles. Número a confirmar.</p>
+              <p>Para iniciar una consulta por atención de Terapia Ocupacional. WhatsApp suele ser la vía más directa; también podés usar el formulario o email.</p>
+              <p className="channel-note">También por email: <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a>. No envíes historia clínica, diagnósticos ni datos sensibles.</p>
             </article>
             <article className="channel">
-              <span className="channel-badge">Email</span>
+              <span className="channel-badge">Preferencia · email</span>
               <h3>Accesibilidad e inclusión</h3>
-              <p>Para organizaciones deportivas, culturales y organismos públicos.</p>
-              <p className="channel-note">Dirección a confirmar.</p>
+              <p>Para organizaciones deportivas, culturales y organismos públicos. El email suele ser la vía preferida; también podés usar formulario o WhatsApp.</p>
+              <p className="channel-note">Email: <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a></p>
             </article>
             <article className="channel">
-              <span className="channel-badge">Email</span>
+              <span className="channel-badge">Preferencia · email</span>
               <h3>Formación y experiencias</h3>
-              <p>Para propuestas, actividades, avisos y consultas institucionales.</p>
-              <p className="channel-note">Dirección a confirmar.</p>
+              <p>Para propuestas, actividades, avisos y consultas institucionales. Email, formulario o WhatsApp: elegí el que te resulte más cómodo.</p>
+              <p className="channel-note">Email: <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a></p>
             </article>
             <article className="channel">
-              <span className="channel-badge">Email</span>
+              <span className="channel-badge">Preferencia · email</span>
               <h3>We Love TO</h3>
-              <p>Para supervisiones y acceso temprano a la comunidad.</p>
-              <p className="channel-note">Dirección a confirmar.</p>
+              <p>Para supervisiones y acceso temprano a la comunidad. Email, formulario o WhatsApp, sin restricción de área.</p>
+              <p className="channel-note">Email: <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a></p>
             </article>
             <article className="channel">
-              <span className="channel-badge">Email</span>
+              <span className="channel-badge">Cualquier canal</span>
               <h3>Trayectoria y consultas generales</h3>
               <p>Para prensa, docencia, colaboraciones o consultas que no encajan en las otras áreas.</p>
-              <p className="channel-note">Dirección a confirmar.</p>
+              <p className="channel-note">Email: <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a></p>
             </article>
           </div>
         </section>
@@ -198,8 +202,8 @@ export default function ContactPage() {
             <div className="section-head">
               <p className="eyebrow">Formulario de contacto</p>
               <h2 id="form-title">Un formulario para ordenar la consulta.</h2>
-              <p>El formulario pide lo mínimo para responder. No es el canal clínico y no reemplaza a WhatsApp. Si el envío no está disponible, usá el canal del área.</p>
-              <p className="note">No incluyas historias clínicas, diagnósticos ni datos sensibles. Si tu consulta es clínica, usá el canal de Clínica.</p>
+              <p>El formulario pide lo mínimo para responder y sirve para cualquier área. Para Clínica suele ser más directo WhatsApp, pero también podés usar el formulario o email.</p>
+              <p className="note">No incluyas historias clínicas, diagnósticos ni datos sensibles. Si tu consulta es clínica, podés usar WhatsApp, email o el formulario, sin datos sensibles.</p>
             </div>
 
             <form
@@ -259,7 +263,7 @@ export default function ContactPage() {
                       <p className="help">No incluyas diagnósticos, historia clínica ni datos sensibles.</p>
                     </div>
                   </div>
-                  <p className="form-area-note">WhatsApp sigue siendo el canal principal para consultas clínicas. No envíes información sensible por el formulario.</p>
+                  <p className="form-area-note">Para Clínica podés usar WhatsApp, email o el formulario. No envíes información sensible por el formulario.</p>
                 </fieldset>
               ) : null}
 
@@ -343,7 +347,7 @@ export default function ContactPage() {
               <p className="form-status" id="form-status" role="status" aria-live="polite" data-state={status.state}>
                 {status.message}
               </p>
-              <noscript><p className="form-status">Este formulario necesita JavaScript. Escribinos por el canal del área.</p></noscript>
+              <noscript><p className="form-status">Este formulario necesita JavaScript. Escribinos por el formulario o el canal que prefieras.</p></noscript>
             </form>
           </div>
         </section>
@@ -367,11 +371,12 @@ export default function ContactPage() {
             <h2 id="faq-title">Sobre los canales y los datos.</h2>
           </div>
           <div className="faq">
-            <details><summary>¿Qué canal uso para una consulta clínica?</summary><p>WhatsApp es el canal principal para Clínica. No envíes datos clínicos sensibles en formularios.</p></details>
-            <details><summary>¿Qué canal uso para una organización?</summary><p>Email es el canal principal para organizaciones, formación y We Love TO.</p></details>
+            <details><summary>¿Qué canal uso para una consulta clínica?</summary><p>Podés usar WhatsApp, email o el formulario. WhatsApp suele ser la vía más directa, pero no es obligatoria. No envíes datos clínicos sensibles en formularios.</p></details>
+            <details><summary>¿Qué canal uso para una organización?</summary><p>Podés usar email, formulario o WhatsApp. El email suele ser la vía preferida para organizaciones, formación y We Love TO, pero no es excluyente.</p></details>
+            <details><summary>¿Todos los canales sirven para todas las áreas?</summary><p>Sí. Las preferencias son orientativas; ninguna consulta queda limitada a un canal.</p></details>
             <details><summary>¿Qué incluyo en el mensaje?</summary><p>Motivo general, área de interés, nombre y un medio de contacto. Para Clínica, edad y zona; para organización, tipo de proyecto; para formación, público y tema.</p></details>
             <details><summary>¿Puedo enviar diagnósticos o historia clínica?</summary><p>No. No se solicitan datos clínicos sensibles para iniciar una consulta.</p></details>
-            <details><summary>¿Cuándo se confirman los canales?</summary><p>El número de WhatsApp y las direcciones de email se publican cuando estén confirmados.</p></details>
+            <details><summary>¿Cuándo se confirman los canales?</summary><p>El formulario y el email belencortese.to@gmail.com están disponibles; WhatsApp se publica cuando esté confirmado.</p></details>
             <details><summary>¿Hay tiempos de respuesta publicados?</summary><p>No se publican tiempos de respuesta sin confirmar.</p></details>
           </div>
         </section>
@@ -380,11 +385,11 @@ export default function ContactPage() {
           <div>
             <p className="eyebrow" style={{ color: "var(--neon)" }}>Bele Cortese</p>
             <h2>Una marca, cuatro recorridos.</h2>
-            <p>Contacto es transversal. Los canales se ordenan por área para que cada conversación llegue al espacio correcto.</p>
+            <p>Contacto es transversal. Los canales se ordenan por preferencia, no por restricción: cualquier área puede consultarse por formulario, email o WhatsApp.</p>
           </div>
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
-              <a href="/#inicio">Inicio</a><a href="/clinica">Clínica</a><a href="/accesibilidad-inclusion">Accesibilidad</a><a href="/formacion">Formación</a><a href="/we-love-to">We Love TO</a><a href="/trayectoria">Trayectoria</a><a href="#contacto">Contacto</a><a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a><a href="/privacidad">Privacidad</a><a href="https://www.instagram.com/to.belencortese/" target="_blank" rel="noopener noreferrer">Instagram · externo</a>
+              <a href="/#inicio">Inicio</a><a href="/clinica">Clínica</a><a href="/accesibilidad-inclusion">Accesibilidad</a><a href="/formacion">Formación</a><a href="/we-love-to">We Love TO</a><a href="/trayectoria">Trayectoria</a><a href="#contacto">Contacto</a><a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a><a href="/privacidad">Privacidad</a><SocialLinks />
             </nav>
           </div>
         </footer>

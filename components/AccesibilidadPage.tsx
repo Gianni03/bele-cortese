@@ -1,5 +1,6 @@
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function AccesibilidadPage() {
   return (
@@ -131,17 +132,17 @@ export default function AccesibilidadPage() {
             <details><summary>¿La inclusión laboral es una oferta aparte?</summary><p>Sí. Es una de las tres formas de trabajo, junto con diagnóstico y criterios, y acompañamiento en producción. Incluye análisis de puestos, ajustes razonables y acompañamiento.</p></details>
             <details><summary>¿Los campos de experiencia son servicios separados?</summary><p>No. Sensorial, cognitivo, físico, eventos y diseño inclusivo son contexto profesional; no se contratan como piezas separadas.</p></details>
             <details><summary>¿Cómo se maneja la confidencialidad?</summary><p>No se publican nombres, escudos, fotos ni ciudades de proyectos reservados. La experiencia se muestra solo con autorización y contexto validado.</p></details>
-            <details><summary>¿Cómo se inicia una consulta?</summary><p>Por email. El canal se confirma antes de publicar.</p></details>
+            <details><summary>¿Cómo se inicia una consulta?</summary><p>Podés usar email, formulario o WhatsApp. El email suele ser la vía preferida para organizaciones, pero no es excluyente.</p></details>
           </div>
         </section>
 
         <section className="cta-band" id="contacto" aria-labelledby="contacto-title">
           <div>
             <h2 id="contacto-title">Contame qué necesita tu organización.</h2>
-            <p>El email es el canal principal para consultas profesionales. WhatsApp queda como alternativa general.</p>
-            <small>Dirección de email pendiente de confirmación para la muestra.</small>
+            <p>El email suele ser la vía preferida para organizaciones; también podés usar el formulario o WhatsApp.</p>
+            <small>Email: belencortese.to@gmail.com. WhatsApp se publica cuando esté confirmado.</small>
           </div>
-          <a className="btn" href="/contacto?area=accesibilidad">Escribir por email</a>
+          <a className="btn" href="/contacto?area=accesibilidad">Ir a Contacto</a>
         </section>
 
         <footer className="site-footer">
@@ -161,7 +162,7 @@ export default function AccesibilidadPage() {
               <a href="/contacto?area=accesibilidad">Contacto</a>
               <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
               <a href="/privacidad">Privacidad</a>
-              <a href="https://www.instagram.com/to.belencortese/" target="_blank" rel="noopener noreferrer">Instagram · externo</a>
+              <SocialLinks />
             </nav>
           </div>
         </footer>

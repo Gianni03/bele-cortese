@@ -47,6 +47,37 @@ header.topbar .brand .brand-role {
   scroll-margin-top: 96px;
 }
 
+/* Footer social and contact icons. */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+}
+
+.social-links .social-link {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #EDE4D133;
+  border-radius: 50%;
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.social-links .social-link:hover {
+  color: var(--neon);
+  border-color: var(--neon);
+}
+
+.social-links svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
 /* Shared nav: desktop links, mobile menu. */
 .nav-toggle {
   display: none;

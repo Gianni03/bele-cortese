@@ -1,8 +1,12 @@
+import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function AccesibilidadSitioPage() {
   return (
     <>
+      <style dangerouslySetInnerHTML={{ __html: pages["accesibilidad-sitio"].style }} />
+
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
 
       <header className="topbar">
@@ -79,7 +83,7 @@ export default function AccesibilidadSitioPage() {
           </div>
           <div className="cards cards--two">
             <article className="card"><h3>Campo de esferas</h3><p>Tiene enlaces directos a las áreas y una alternativa de texto; se sigue probando con teclado y lectores de pantalla.</p><p className="meta">Home</p></article>
-            <article className="card"><h3>Imágenes pendientes</h3><p>Las fotos autorizadas todavía no están cargadas. Ninguna información esencial depende de ellas.</p><p className="meta">Contenido</p></article>
+            <article className="card"><h3>Imágenes y contenido</h3><p>Las imágenes actuales están autorizadas y tienen texto alternativo; las fotos definitivas se validan antes de publicar. Ninguna información esencial depende de ellas.</p><p className="meta">Contenido</p></article>
             <article className="card"><h3>Formulario de contacto</h3><p>El formulario ya está conectado al endpoint; la validación final con tecnologías de asistencia y staging sigue pendiente.</p><p className="meta">Contacto</p></article>
             <article className="card"><h3>Páginas en revisión</h3><p>El sitio sigue con noindex hasta que el contenido y la revisión legal estén aprobados.</p><p className="meta">Lanzamiento</p></article>
           </div>
@@ -90,7 +94,7 @@ export default function AccesibilidadSitioPage() {
             <h2 id="reportar-title">¿Encontraste una barrera?</h2>
             <p>Escribí por el canal de contacto con la página, la barrera encontrada y la tecnología que usás. Si podés, incluí el paso exacto donde ocurre.</p>
             <a className="btn" href="/contacto?area=general">Ir a Contacto</a>
-            <p className="note" style={{ marginTop: ".8rem", background: "transparent", color: "#D9E2DF", borderLeftColor: "var(--neon)" }}>El canal para reportar barreras se confirma antes de publicar.</p>
+            <p className="note" style={{ marginTop: ".8rem", background: "transparent", color: "#D9E2DF", borderLeftColor: "var(--neon)" }}>Usá el formulario de contacto, área general, o escribí a belencortese.to@gmail.com. Si preferís, también podés usar WhatsApp cuando esté publicado.</p>
           </div>
         </section>
 
@@ -103,7 +107,7 @@ export default function AccesibilidadSitioPage() {
             <details><summary>¿Cómo reduzco el movimiento del sitio?</summary><p>El campo de esferas de la Home respeta prefers-reduced-motion y tiene un control en la navbar para pausarlo. Las demás páginas no tienen movimiento automático.</p></details>
             <details><summary>¿Puedo navegar solo con teclado?</summary><p>Sí. Los enlaces, botones, formularios y tarjetas expandibles tienen foco visible y orden de lectura. El sitio incluye un enlace para saltar al contenido.</p></details>
             <details><summary>¿Funciona con lector de pantalla?</summary><p>La estructura usa HTML semántico, encabezados jerárquicos, nombres accesibles y contenido en texto. La revisión con tecnologías de asistencia forma parte de la auditoría final.</p></details>
-            <details><summary>¿Cómo reporto una barrera?</summary><p>Escribí por el canal de contacto con la página, la barrera encontrada y la tecnología que usás. El canal se confirma antes de publicar.</p></details>
+            <details><summary>¿Cómo reporto una barrera?</summary><p>Usá el formulario de contacto, área general, o escribí a belencortese.to@gmail.com con la página, la barrera encontrada y la tecnología que usás. Si preferís, también podés usar WhatsApp cuando esté publicado.</p></details>
             <details><summary>¿El sitio declara conformidad WCAG?</summary><p>La base es WCAG 2.2 AA; se busca AAA donde sea viable. La conformidad se declara después de la auditoría final y de resolver las limitaciones conocidas.</p></details>
           </div>
         </section>
@@ -125,7 +129,7 @@ export default function AccesibilidadSitioPage() {
               <a href="/contacto?area=general">Contacto</a>
               <a href="#accesibilidad-sitio">Accesibilidad del sitio</a>
               <a href="/privacidad">Privacidad</a>
-              <a href="https://www.instagram.com/to.belencortese/" target="_blank" rel="noopener noreferrer">Instagram · externo</a>
+              <SocialLinks />
             </nav>
           </div>
         </footer>

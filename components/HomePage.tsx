@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
+import SocialLinks from "@/components/SocialLinks";
 
 type Area = {
   name: string;
@@ -703,7 +704,7 @@ export default function HomePage() {
               <a href="/contacto">Contacto</a>
               <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
               <a href="/privacidad">Privacidad</a>
-              <a href="https://www.instagram.com/to.belencortese/" target="_blank" rel="noopener noreferrer">Instagram · externo</a>
+              <SocialLinks />
             </nav>
           </div>
         </footer>
