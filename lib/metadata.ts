@@ -39,6 +39,9 @@ export const sharedMetadata: Metadata = {
   },
   description: siteDescription,
   robots: { index: true, follow: true },
+  verification: {
+    google: "jKDQ7JnabAUp-q2qNSP-U2RJGWxA2MxBFq1_Pckmr2E",
+  },
   icons: { icon: "/Diseños/logosolo.png" },
   openGraph: sharedOpenGraph,
   twitter: sharedTwitter,
