@@ -325,6 +325,10 @@
         .main-nav a { padding-inline: .5rem; font-size: .78rem; }
         .brand-role { display: none; }
         .hero h1 { max-width: none; }
+        .hero-art { min-height: 16.5rem; }
+        .art-shape { width: min(70%, 250px); right: 0; top: 4%; }
+        .art-ring { width: min(56%, 200px); right: 8%; bottom: 4%; }
+        .hero-media { width: min(52%, 180px); }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -366,29 +370,15 @@
           <h1 id="clinica-title">Terapia ocupacional para niñas, niños y adolescentes.</h1>
           <p class="hero-lede">Acompaño a niñas, niños y adolescentes de 0 a 18 años en Roldán, Funes y Rosario según zona y edad. Trabajo desde una mirada que integra desarrollo, sensorialidad y vida cotidiana, con objetivos claros, revisiones y un final acordado.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#contacto">Iniciar conversación por WhatsApp</a>
-            <a class="btn btn-ghost" href="#proceso">Ver cómo empieza</a>
+            <a class="btn btn-primary" href="#contacto">WhatsApp</a>
           </div>
-          <ul class="facts" aria-label="Datos clave de la atención clínica">
-            <li>0 a 18 años</li><li>Roldán · Funes · Rosario</li><li>Evaluación y tratamiento</li>
-          </ul>
-          <p class="sensitive">No compartas historias clínicas, diagnósticos ni datos sensibles en formularios.</p>
         </div>
         <div class="hero-art">
           <span class="art-shape" aria-hidden="true"></span>
           <span class="art-ring" aria-hidden="true"></span>
           <div class="hero-media">
-            <!--
-              Slot opcional de imagen.
-              Cuando exista una foto autorizada, reemplazar .media-placeholder por:
-              <img src="..." alt="Descripción breve de la imagen" width="480" height="600" loading="lazy" decoding="async">
-              Mantener la proporción 4/5, no usar la imagen como único soporte del mensaje y medir el LCP.
-            -->
-            <div class="media-placeholder" aria-hidden="true"><span>Imagen opcional · autorizada</span></div>
+            <img src="../public/img/bel.jpeg" alt="Retrato de María Belén Cortese" width="400" height="400" loading="eager" decoding="async">
           </div>
-          <svg class="sono" viewBox="0 0 240 44" focusable="false" aria-hidden="true">
-            <path d="M4 24h30l8-12 9 26 9-19 8 10h24l6-12 8 24 9-18 8 9h30" />
-          </svg>
         </div>
       </section>
 

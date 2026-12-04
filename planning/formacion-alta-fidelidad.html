@@ -214,8 +214,14 @@
       .art-blob { position: absolute; z-index: -2; width: min(70%, 280px); aspect-ratio: 1; border-radius: 46% 54% 58% 42% / 42% 38% 62% 58%; background: var(--fuchsia); transform: rotate(-8deg); }
       .art-ring { position: absolute; z-index: -1; width: min(84%, 340px); aspect-ratio: 1; border: 2px solid var(--black); border-radius: 50%; opacity: .7; transform: rotate(12deg); }
       .art-plus { position: relative; z-index: 2; color: var(--black); font: 400 clamp(4rem, 9vw, 6rem)/1 var(--poster); }
-      .art-strip { position: absolute; z-index: 1; left: -4%; bottom: 19%; width: 62%; height: .75rem; background: var(--coral); transform: rotate(-12deg); }
-      .art-tag { position: absolute; z-index: 3; right: 0; bottom: 2%; max-width: 16rem; padding: .45rem .6rem; background: var(--black); color: var(--cream); font-size: .7rem; font-weight: 800; line-height: 1.3; }
+      .art-strip { position: absolute; z-index: 1; left: 0; bottom: 30%; width: 100%; height: .75rem; background: var(--coral); transform: rotate(-12deg); }
+      .format-board { position: relative; z-index: 2; width: min(86%, 330px); padding: 1.1rem 1.15rem 1.15rem; border: 2px solid var(--black); background: var(--cream); color: var(--black); box-shadow: 8px 8px 0 var(--black); transform: rotate(-2deg); }
+      .format-count { position: absolute; top: .8rem; right: 1rem; color: var(--fuchsia-dark); font: 400 2.7rem/.8 var(--poster); letter-spacing: .02em; }
+      .format-kicker { margin: 0 0 .55rem; color: var(--fuchsia-dark); font: 700 .68rem/1.2 var(--condensed); letter-spacing: .13em; text-transform: uppercase; }
+      .format-board h2 { max-width: 12ch; margin: 0 0 .8rem; font: 400 clamp(1.6rem, 3vw, 2.2rem)/.9 var(--poster); letter-spacing: .015em; text-transform: uppercase; }
+      .format-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .9rem; margin: 0; padding: .75rem 0 0; border-top: 1px solid #17171733; list-style: none; font: 800 .82rem/1.2 var(--body); }
+      .format-list li::before { content: "+"; margin-right: .35rem; color: var(--fuchsia-dark); }
+      .format-note { margin: .85rem 0 0; padding-top: .65rem; border-top: 1px solid #17171733; color: #343A39; font: 700 .66rem/1.3 var(--condensed); letter-spacing: .06em; text-transform: uppercase; }
 
       .byline { width: min(100% - 2rem, 1120px); margin: 1rem auto; color: var(--muted); font-size: .78rem; }
       .byline a { color: var(--petrol); font-weight: 700; }
@@ -353,8 +359,18 @@
           <span class="art-blob" aria-hidden="true"></span>
           <span class="art-ring" aria-hidden="true"></span>
           <span class="art-strip" aria-hidden="true"></span>
-          <span class="art-plus" aria-hidden="true">+</span>
-          <span class="art-tag">Conferencias · talleres · programas · encuentros</span>
+          <div class="format-board">
+            <span class="format-count" aria-hidden="true">04</span>
+            <p class="format-kicker">Formación y experiencias</p>
+            <h2>Cuatro formas de aprender.</h2>
+            <ul class="format-list">
+              <li>Conferencias</li>
+              <li>Talleres y jornadas</li>
+              <li>Programas</li>
+              <li>Encuentros</li>
+            </ul>
+            <p class="format-note">Escuelas · Equipos · Instituciones · Familias</p>
+          </div>
         </div>
       </section>
 

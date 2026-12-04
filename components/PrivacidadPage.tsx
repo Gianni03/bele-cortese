@@ -22,13 +22,6 @@ export default function PrivacidadPage() {
       </header>
 
       <main className="page" id="contenido">
-        <nav aria-label="Miga de pan">
-          <ol className="breadcrumb">
-            <li><a href="/#inicio">Inicio</a></li>
-            <li aria-current="page">Privacidad</li>
-          </ol>
-        </nav>
-
         <section className="hero" id="privacidad" aria-labelledby="privacidad-title">
           <div className="hero-grid">
             <div className="hero-copy">

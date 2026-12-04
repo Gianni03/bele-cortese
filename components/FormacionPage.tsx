@@ -25,13 +25,6 @@ export default function FormacionPage() {
       </header>
 
       <main className="page" id="contenido">
-        <nav aria-label="Miga de pan">
-          <ol className="breadcrumb">
-            <li><a href="/#inicio">Inicio</a></li>
-            <li aria-current="page">Formación y experiencias</li>
-          </ol>
-        </nav>
-
         <section className="hero" id="formacion" aria-labelledby="training-title">
           <div className="hero-copy">
             <p className="kicker">Formación y experiencias</p>
@@ -53,8 +46,18 @@ export default function FormacionPage() {
             <span className="art-blob" aria-hidden="true" />
             <span className="art-ring" aria-hidden="true" />
             <span className="art-strip" aria-hidden="true" />
-            <span className="art-plus" aria-hidden="true">+</span>
-            <span className="art-tag">Conferencias · talleres · programas · encuentros</span>
+            <div className="format-board">
+              <span className="format-count" aria-hidden="true">04</span>
+              <p className="format-kicker">Formación y experiencias</p>
+              <h2>Cuatro formas de aprender.</h2>
+              <ul className="format-list">
+                <li>Conferencias</li>
+                <li>Talleres y jornadas</li>
+                <li>Programas</li>
+                <li>Encuentros</li>
+              </ul>
+              <p className="format-note">Escuelas · Equipos · Instituciones · Familias</p>
+            </div>
           </div>
         </section>
 
