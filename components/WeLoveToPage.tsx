@@ -1,5 +1,6 @@
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function WeLoveToPage() {
   return (
@@ -31,7 +32,7 @@ export default function WeLoveToPage() {
             <h1 id="welove-title">Supervisión y comunidad para terapeutas ocupacionales.</h1>
             <p className="hero-lede">Un espacio para compartir preguntas, revisar prácticas y sostener la profesión en compañía. Para terapeutas ocupacionales y estudiantes de Latinoamérica.</p>
             <div className="actions">
-              <a className="btn btn-primary" href="/contacto?area=welove">Consultar por supervisiones</a>
+              <a className="btn btn-primary" href="https://kli.com.ar/c/we-love-to" target="_blank" rel="noopener noreferrer">Acceso temprano</a>
               <a className="btn btn-ghost" href="#propuesta">Conocer la propuesta</a>
             </div>
             <ul className="facts" aria-label="Datos clave de We Love TO">
@@ -100,7 +101,7 @@ export default function WeLoveToPage() {
                 <li>Estudiantes de Terapia Ocupacional.</li>
                 <li>Personas de Latinoamérica interesadas en supervisión.</li>
               </ul>
-              <p>La comunidad se gestiona fuera de este sitio. La plataforma no se nombra.</p>
+              <p>La comunidad se gestiona en Kli. El acceso temprano se hace desde la landing de We Love TO.</p>
             </aside>
           </div>
         </section>
@@ -115,8 +116,8 @@ export default function WeLoveToPage() {
             <details><summary>¿Para quién es?</summary><p>Para terapeutas ocupacionales y estudiantes de Latinoamérica.</p></details>
             <details><summary>¿Ya está abierta la membresía?</summary><p>No. No se presenta como una membresía abierta ni se prometen funciones que todavía no existen. El acceso temprano se coordina por email.</p></details>
             <details><summary>¿Qué incluye?</summary><p>Supervisiones, materiales, encuentros en vivo y foro. La disponibilidad de cada espacio se confirma según el estado de la comunidad.</p></details>
-            <details><summary>¿Dónde funciona la comunidad?</summary><p>La comunidad se gestiona fuera de este sitio. La plataforma no se nombra en el sitio.</p></details>
-            <details><summary>¿Cómo expreso interés?</summary><p>Por email, para consultar por supervisiones o pedir que te avise cuando la comunidad abra. La lista de aviso se ofrece solo si está operativa.</p></details>
+            <details><summary>¿Dónde funciona la comunidad?</summary><p>La comunidad se gestiona en Kli; el acceso temprano se hace desde la landing de We Love TO.</p></details>
+            <details><summary>¿Cómo expreso interés?</summary><p>Entrá a la landing de Kli o escribí a <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a> para consultar por supervisiones o pedir que te avise cuando la comunidad abra.</p></details>
             <details><summary>¿Hay costo o fecha de apertura?</summary><p>No se publican precio ni fecha sin confirmar.</p></details>
           </div>
         </section>
@@ -124,10 +125,10 @@ export default function WeLoveToPage() {
         <section className="cta-band" id="contacto" aria-labelledby="contacto-title">
           <div>
             <h2 id="contacto-title">¿Querés sumarte al acceso temprano?</h2>
-            <p>Escribí por email para consultar por supervisiones o pedir que te avise cuando la comunidad abra.</p>
-            <small>Dirección de email y lista de aviso pendientes de confirmación para la muestra.</small>
+            <p>La comunidad se gestiona en Kli. Entrá a la landing de We Love TO o escribí a <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a>.</p>
+            <small>El acceso temprano y la disponibilidad se confirman en la landing de Kli.</small>
           </div>
-          <a className="btn" href="/contacto?area=welove">Escribir por email</a>
+          <a className="btn" href="https://kli.com.ar/c/we-love-to" target="_blank" rel="noopener noreferrer">Ir a la comunidad</a>
         </section>
 
         <footer className="site-footer">
@@ -147,7 +148,7 @@ export default function WeLoveToPage() {
               <a href="/contacto?area=welove">Contacto</a>
               <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
               <a href="/privacidad">Privacidad</a>
-              <a href="https://www.instagram.com/to.belencortese/" target="_blank" rel="noopener noreferrer">Instagram · externo</a>
+              <SocialLinks />
             </nav>
           </div>
         </footer>

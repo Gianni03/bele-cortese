@@ -1,5 +1,6 @@
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function ClinicaPage() {
   return (
@@ -137,7 +138,7 @@ export default function ClinicaPage() {
             <details><summary>¿Cuál es la diferencia entre evaluación, tratamiento y tratamiento intensivo?</summary><p>La evaluación permite entender qué está pasando y qué apoyos tienen sentido. El tratamiento es un acompañamiento con objetivos, revisiones y un cierre acordado. El intensivo concentra el trabajo en un período para familias del interior.</p></details>
             <details><summary>¿La integración sensorial es un servicio separado?</summary><p>No. La integración sensorial se presenta como un abordaje dentro de Terapia Ocupacional, no como un servicio independiente.</p></details>
             <details><summary>¿Atiende a personas adultas?</summary><p>Solo se ofrece evaluación de perfil sensorial en adultos, con alcance nacional. No se anuncia tratamiento para adultos.</p></details>
-            <details><summary>¿Cómo se inicia una consulta?</summary><p>Por WhatsApp. No compartas historias clínicas, diagnósticos ni datos sensibles en formularios.</p></details>
+            <details><summary>¿Cómo se inicia una consulta?</summary><p>Podés usar WhatsApp, email o el formulario. WhatsApp suele ser la vía más directa, pero no es obligatoria. No compartas historias clínicas, diagnósticos ni datos sensibles en formularios.</p></details>
             <details><summary>¿El acompañamiento tiene un final?</summary><p>Sí. El tratamiento se organiza con objetivos, instancias de revisión y un cierre acordado.</p></details>
           </div>
         </section>
@@ -145,10 +146,10 @@ export default function ClinicaPage() {
         <section className="cta-band" id="contacto" aria-labelledby="contacto-title">
           <div>
             <h2 id="contacto-title">Hablemos de tu consulta.</h2>
-            <p>WhatsApp es el canal principal para iniciar la conversación. El email queda como alternativa.</p>
-            <small>Número y email se confirman antes de publicar.</small>
+            <p>WhatsApp suele ser la vía más directa, pero también podés usar email o el formulario.</p>
+            <small>Email: belencortese.to@gmail.com. WhatsApp se publica cuando esté confirmado.</small>
           </div>
-          <a className="btn" href="/contacto?area=clinica">Escribir por WhatsApp</a>
+          <a className="btn" href="/contacto?area=clinica">Ir a Contacto</a>
         </section>
 
         <footer className="site-footer">
@@ -168,7 +169,7 @@ export default function ClinicaPage() {
               <a href="/contacto?area=clinica">Contacto</a>
               <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
               <a href="/privacidad">Privacidad</a>
-              <a href="https://www.instagram.com/to.belencortese/" target="_blank" rel="noopener noreferrer">Instagram · externo</a>
+              <SocialLinks />
             </nav>
           </div>
         </footer>
