@@ -38,7 +38,7 @@ export const sharedMetadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
   icons: { icon: "/Diseños/logosolo.png" },
   openGraph: sharedOpenGraph,
   twitter: sharedTwitter,

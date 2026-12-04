@@ -85,7 +85,7 @@ export default function AccesibilidadSitioPage() {
             <article className="card"><h3>Campo de esferas</h3><p>Tiene enlaces directos a las áreas y una alternativa de texto; se sigue probando con teclado y lectores de pantalla.</p><p className="meta">Home</p></article>
             <article className="card"><h3>Imágenes y contenido</h3><p>Las imágenes actuales están autorizadas y tienen texto alternativo; las fotos definitivas se validan antes de publicar. Ninguna información esencial depende de ellas.</p><p className="meta">Contenido</p></article>
             <article className="card"><h3>Formulario de contacto</h3><p>El formulario ya está conectado al endpoint; la validación final con tecnologías de asistencia y staging sigue pendiente.</p><p className="meta">Contacto</p></article>
-            <article className="card"><h3>Páginas en revisión</h3><p>El sitio sigue con noindex hasta que el contenido y la revisión legal estén aprobados.</p><p className="meta">Lanzamiento</p></article>
+            <article className="card"><h3>Contenido en actualización</h3><p>El sitio ya es indexable; el contenido y la política se actualizan cuando Belén confirma el material final.</p><p className="meta">Lanzamiento</p></article>
           </div>
         </section>
 
