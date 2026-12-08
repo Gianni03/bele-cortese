@@ -186,3 +186,20 @@ header.topbar .brand .brand-role {
     justify-self: start;
   }
 }
+
+.logo-guard {
+  height: 54px;
+  border-block: 1px solid var(--line);
+  background-color: var(--cream);
+  background-image: url("/Diseños/logosolo.png");
+  background-position: center;
+  background-repeat: space;
+  background-size: 34px 34px;
+}
+
+@media (max-width: 760px) {
+  .logo-guard {
+    height: 46px;
+    background-size: 30px 30px;
+  }
+}
