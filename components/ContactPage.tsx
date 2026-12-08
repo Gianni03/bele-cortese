@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
+import { siteHours, siteLanguages, sitePhone, siteWhatsApp } from "@/lib/metadata";
 
 const allowedAreas = new Set(["clinica", "accesibilidad", "formacion", "welove", "general"]);
 type Area = "clinica" | "accesibilidad" | "formacion" | "welove" | "general";
@@ -88,7 +89,7 @@ export default function ContactPage() {
       if (response.ok && data.ok) {
         form.reset();
         chooseArea(sentArea);
-        setStatus({ state: "success", message: "Consulta enviada. Te vamos a responder por el medio que indicaste." });
+        setStatus({ state: "success", message: "Consulta recibida. Te responderemos a la brevedad." });
         return;
       }
 
@@ -152,7 +153,7 @@ export default function ContactPage() {
               <span className="status-badge">Canales abiertos</span>
               <h2>Todos los canales, para todas las áreas.</h2>
               <p>Formulario, email y WhatsApp. Si un área tiene una vía más directa, la indicamos como preferencia, no como requisito.</p>
-              <p className="card-note">El formulario y el email belencortese.to@gmail.com están disponibles ahora; WhatsApp se publica cuando esté confirmado.</p>
+              <p className="card-note">Atención: {siteHours} · {siteLanguages}. WhatsApp: {sitePhone}.</p>
             </aside>
           </div>
         </section>
@@ -161,14 +162,14 @@ export default function ContactPage() {
           <div className="section-head">
             <p className="eyebrow">Canales y preferencias</p>
             <h2 id="canales-title">Un mismo espacio, varios caminos.</h2>
-            <p>El formulario, el email y WhatsApp están disponibles para todas las áreas. Las preferencias son orientativas: si un canal no está disponible, podés usar cualquiera de los otros.</p>
+            <p>El formulario, el email y WhatsApp están disponibles para todas las áreas. Las preferencias son orientativas: si un canal no está disponible, podés usar cualquiera de los otros. Atención: {siteHours} · {siteLanguages}.</p>
           </div>
           <div className="channels">
             <article className="channel">
               <span className="channel-badge">Preferencia · WhatsApp</span>
               <h3>Clínica</h3>
               <p>Para iniciar una consulta por atención de Terapia Ocupacional. WhatsApp suele ser la vía más directa; también podés usar el formulario o email.</p>
-              <p className="channel-note">También por email: <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a>. No envíes historia clínica, diagnósticos ni datos sensibles.</p>
+              <p className="channel-note">WhatsApp: <a href={siteWhatsApp} target="_blank" rel="noopener noreferrer">{sitePhone}</a>. Email: <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a>. No envíes historia clínica, diagnósticos ni datos sensibles.</p>
             </article>
             <article className="channel">
               <span className="channel-badge">Preferencia · email</span>
@@ -376,8 +377,8 @@ export default function ContactPage() {
             <details><summary>¿Todos los canales sirven para todas las áreas?</summary><p>Sí. Las preferencias son orientativas; ninguna consulta queda limitada a un canal.</p></details>
             <details><summary>¿Qué incluyo en el mensaje?</summary><p>Motivo general, área de interés, nombre y un medio de contacto. Para Clínica, edad y zona; para organización, tipo de proyecto; para formación, público y tema.</p></details>
             <details><summary>¿Puedo enviar diagnósticos o historia clínica?</summary><p>No. No se solicitan datos clínicos sensibles para iniciar una consulta.</p></details>
-            <details><summary>¿Cuándo se confirman los canales?</summary><p>El formulario y el email belencortese.to@gmail.com están disponibles; WhatsApp se publica cuando esté confirmado.</p></details>
-            <details><summary>¿Hay tiempos de respuesta publicados?</summary><p>No se publican tiempos de respuesta sin confirmar.</p></details>
+            <details><summary>¿Qué canales están disponibles?</summary><p>El formulario, el email belencortese.to@gmail.com y WhatsApp ({sitePhone}). Atención: {siteHours}, en {siteLanguages.toLowerCase()}.</p></details>
+            <details><summary>¿Hay tiempos de respuesta publicados?</summary><p>No publicamos tiempos de respuesta.</p></details>
           </div>
         </section>
 

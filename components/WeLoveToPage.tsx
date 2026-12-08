@@ -92,7 +92,7 @@ export default function WeLoveToPage() {
               <p className="eyebrow">Estado de apertura</p>
               <span className="status-badge">En construcción · acceso temprano</span>
               <h2 id="estado-title">Una comunidad que se está armando.</h2>
-              <p>No se presenta como una membresía abierta ni se prometen funciones que todavía no existen. El acceso temprano se coordina por email. No se publican precio ni fecha de apertura sin confirmar.</p>
+              <p>No se presenta como una membresía abierta ni se prometen funciones que todavía no existen. El acceso temprano se coordina por email. El precio y la fecha de apertura no están publicados.</p>
             </div>
             <aside className="status-card">
               <h3>Para quién</h3>
@@ -118,7 +118,7 @@ export default function WeLoveToPage() {
             <details><summary>¿Qué incluye?</summary><p>Supervisiones, materiales, encuentros en vivo y foro. La disponibilidad de cada espacio se confirma según el estado de la comunidad.</p></details>
             <details><summary>¿Dónde funciona la comunidad?</summary><p>La comunidad se gestiona en Kli; el acceso temprano se hace desde la landing de We Love TO.</p></details>
             <details><summary>¿Cómo expreso interés?</summary><p>Entrá a la landing de Kli o escribí a <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a> para consultar por supervisiones o pedir que te avise cuando la comunidad abra.</p></details>
-            <details><summary>¿Hay costo o fecha de apertura?</summary><p>No se publican precio ni fecha sin confirmar.</p></details>
+            <details><summary>¿Hay costo o fecha de apertura?</summary><p>El precio y la fecha de apertura no están publicados.</p></details>
           </div>
         </section>
 
@@ -126,7 +126,7 @@ export default function WeLoveToPage() {
           <div>
             <h2 id="contacto-title">¿Querés sumarte al acceso temprano?</h2>
             <p>La comunidad se gestiona en Kli. Entrá a la landing de We Love TO o escribí a <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a>.</p>
-            <small>El acceso temprano y la disponibilidad se confirman en la landing de Kli.</small>
+            <small>El acceso temprano se gestiona desde la landing de Kli.</small>
           </div>
           <a className="btn" href="https://kli.com.ar/c/we-love-to" target="_blank" rel="noopener noreferrer">Ir a la comunidad</a>
         </section>

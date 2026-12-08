@@ -1,4 +1,5 @@
 import { pages } from "@/content/pages";
+import { sitePhone } from "@/lib/metadata";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
 
@@ -115,7 +116,7 @@ export default function AccesibilidadPage() {
             </div>
             <aside className="confidentiality-card">
               <h3>Antes de publicar</h3>
-              <p>Se confirman alcance, permisos de imagen, nombres de proyectos y cualquier dato que permita identificar a una organización.</p>
+              <p>El alcance y los permisos de imagen se acuerdan antes de publicar; no se incluyen datos que permitan identificar a una organización.</p>
             </aside>
           </div>
         </section>
@@ -140,7 +141,7 @@ export default function AccesibilidadPage() {
           <div>
             <h2 id="contacto-title">Contame qué necesita tu organización.</h2>
             <p>El email suele ser la vía preferida para organizaciones; también podés usar el formulario o WhatsApp.</p>
-            <small>Email: belencortese.to@gmail.com. WhatsApp se publica cuando esté confirmado.</small>
+            <small>Email: belencortese.to@gmail.com · WhatsApp: {sitePhone} · Atención: 9 a 17 h.</small>
           </div>
           <a className="btn" href="/contacto?area=accesibilidad">Ir a Contacto</a>
         </section>

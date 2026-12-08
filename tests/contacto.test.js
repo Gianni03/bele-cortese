@@ -112,6 +112,13 @@ test("returns 422 for an invalid email", async () => {
   assert.equal(res.body.error, "invalid_email");
 });
 
+test("returns 422 when a field exceeds its limit", async () => {
+  const handler = createContactHandler({ env: baseEnv, fetchImpl: makeFetch().fetchImpl });
+  const res = await invoke(handler, makeReq({ body: { ...validClinicBody, name: "x".repeat(121) } }));
+  assert.equal(res.statusCode, 422);
+  assert.equal(res.body.error, "invalid_field");
+});
+
 test("rejects an email with CRLF injection", async () => {
   const handler = createContactHandler({ env: baseEnv, fetchImpl: makeFetch().fetchImpl });
   const res = await invoke(handler, makeReq({

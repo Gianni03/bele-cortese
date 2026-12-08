@@ -28,9 +28,11 @@ export default function SocialLinks() {
       </a>
       <a
         className="social-link"
-        href="/contacto?area=general"
-        aria-label="WhatsApp: canal a confirmar"
-        title="WhatsApp: canal a confirmar"
+        href="https://wa.me/5493413812727"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+        title="WhatsApp"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path

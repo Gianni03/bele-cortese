@@ -1,6 +1,7 @@
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
+import { siteEmail, siteHours, siteLanguages, sitePhone, siteWhatsApp } from "@/lib/metadata";
 
 export default function PrivacidadPage() {
   return (
@@ -74,7 +75,7 @@ export default function PrivacidadPage() {
               <p className="legal-note"><strong>Última actualización: diciembre de 2026.</strong> Este texto describe el tratamiento actual del sitio. Las solicitudes de privacidad se reciben por el formulario de contacto.</p>
 
               <h2 id="responsable">Responsable</h2>
-              <p>Responsable del tratamiento: María Belén Cortese, CUIL 27-27318645-5. No hay un correo dedicado exclusivamente a privacidad; para consultas sobre esta política o para ejercer tus derechos, usá el formulario de contacto y elegí “Trayectoria o consulta general”, o escribí a belencortese.to@gmail.com.</p>
+              <p>Responsable del tratamiento: María Belén Cortese, CUIL 27-27318645-5, con domicilio en Roldán, Santa Fe, Argentina. No hay un correo dedicado exclusivamente a privacidad; para consultas sobre esta política o para ejercer tus derechos, usá el formulario de contacto y elegí “Trayectoria o consulta general”, o escribí a {siteEmail}.</p>
 
               <h2 id="datos">Datos que se solicitan</h2>
               <ul>
@@ -94,7 +95,7 @@ export default function PrivacidadPage() {
               <p>La base legal es el consentimiento que das al enviar el formulario y, cuando corresponda, el cumplimiento de obligaciones legales. Para la analítica, la base es tu consentimiento específico. Los datos no se venden ni se ceden para publicidad.</p>
 
               <h2 id="canales">Canales</h2>
-              <p>Podés contactar cualquier área por el formulario, email o WhatsApp. La página de Contacto puede indicar una vía preferida —por ejemplo, WhatsApp para Clínica o email para organizaciones—, pero no limita la consulta a ese canal. El formulario y el email belencortese.to@gmail.com están disponibles para todas las áreas; WhatsApp se publica cuando esté confirmado.</p>
+              <p>Podés contactar cualquier área por el formulario, email o WhatsApp. La página de Contacto puede indicar una vía preferida —por ejemplo, WhatsApp para Clínica o email para organizaciones—, pero no limita la consulta a ese canal. Los canales disponibles son el formulario, {siteEmail} y WhatsApp {sitePhone}. Atención: {siteHours}, en {siteLanguages.toLowerCase()}.</p>
 
               <h2 id="proveedores">Proveedores y transferencias</h2>
               <p>Para operar el sitio usamos proveedores técnicos que procesan datos por cuenta de Bele Cortese:</p>
@@ -130,8 +131,8 @@ export default function PrivacidadPage() {
               <p>Esta política puede actualizarse cuando cambien los canales, las herramientas o la normativa aplicable. La fecha de la última actualización se publica en esta página. Si el cambio es sustancial, se informará por el sitio.</p>
 
               <h2 id="contacto-privacidad">Contacto</h2>
-              <p>Para consultas sobre privacidad, usá el formulario de contacto con el área “Trayectoria o consulta general” o escribí a belencortese.to@gmail.com. No hay un correo dedicado exclusivamente a privacidad.</p>
-              <p><a href="/contacto?area=general">Ir al formulario de contacto</a> · <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a></p>
+              <p>Para consultas sobre privacidad, usá el formulario de contacto con el área “Trayectoria o consulta general”, escribí a {siteEmail} o usá WhatsApp {sitePhone}. No hay un correo dedicado exclusivamente a privacidad.</p>
+              <p><a href="/contacto?area=general">Ir al formulario de contacto</a> · <a href="mailto:belencortese.to@gmail.com">{siteEmail}</a> · <a href={siteWhatsApp} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
             </div>
           </div>
         </section>

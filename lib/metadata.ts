@@ -5,6 +5,11 @@ export const siteUrl = rawSiteUrl.replace(/\/$/, "");
 
 export const siteName = "Bele Cortese";
 export const siteInstagram = "https://www.instagram.com/to.belencortese/";
+export const siteEmail = "belencortese.to@gmail.com";
+export const siteWhatsApp = "https://wa.me/5493413812727";
+export const sitePhone = "+54 9 341 381 2727";
+export const siteHours = "9 a 17 h";
+export const siteLanguages = "Español e italiano";
 export const siteDescription =
   "Terapia ocupacional, accesibilidad e inclusión. Una marca común para cuatro formas de acompañar y trabajar.";
 export const siteTagline = "Otra manera de mirar.";
@@ -128,7 +133,7 @@ export const pageMetadata: Record<string, Metadata> = {
   privacidad: buildPageMetadata({
     title: "Privacidad",
     description:
-      "Política de privacidad y tratamiento de datos de Bele Cortese. Texto en revisión legal antes de publicar.",
+      "Política de privacidad y tratamiento de datos de Bele Cortese.",
     path: "/privacidad/",
   }),
 };

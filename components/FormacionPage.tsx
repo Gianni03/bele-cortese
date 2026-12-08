@@ -90,6 +90,7 @@ export default function FormacionPage() {
               <p className="meta">Comunidad · preguntas compartidas</p>
             </article>
           </div>
+          <p className="note">No hay actividades abiertas confirmadas. Las propuestas se coordinan por consulta; no hay fechas ni precios publicados.</p>
         </section>
 
         <section className="section" aria-labelledby="temas-title">
@@ -106,21 +107,6 @@ export default function FormacionPage() {
             <li><strong>Accesibilidad y diseño</strong><span>Decisiones de espacio, producto y comunicación.</span></li>
             <li><strong>Neurodiversidad en el trabajo</strong><span>Inclusión laboral y entornos que funcionan para todas las personas.</span></li>
           </ul>
-        </section>
-
-        <section className="section" aria-labelledby="actividades-title">
-          <div className="section-head">
-            <p className="eyebrow">Actividades y estados</p>
-            <h2 id="actividades-title">Cada actividad dice dónde está parada.</h2>
-            <p>El estado se escribe con palabras, no solo con color. No se presentan como abiertas las actividades cerradas ni se publican fechas sin confirmar.</p>
-          </div>
-          <div className="status-list">
-            <div className="status-row"><span><strong>Nombre de la actividad</strong><br /><small>Audiencia · formato · fecha a confirmar</small></span><span className="badge badge-open">Abierta</span></div>
-            <div className="status-row"><span><strong>Nombre de la actividad</strong><br /><small>Audiencia · formato · fecha a confirmar</small></span><span className="badge badge-prep">En preparación</span></div>
-            <div className="status-row"><span><strong>Nombre de la actividad</strong><br /><small>Audiencia · formato · edición anterior</small></span><span className="badge badge-closed">Cerrada</span></div>
-            <div className="status-row"><span><strong>Aviso de próxima edición</strong><br /><small>Solo si el canal está operativo</small></span><span className="badge badge-soon">Aviso</span></div>
-          </div>
-          <p className="note">Las filas son estructura de muestra: no representan actividades, fechas ni ediciones reales.</p>
         </section>
 
         <section className="section proposal" aria-labelledby="propuesta-title">
@@ -151,11 +137,11 @@ export default function FormacionPage() {
           <div className="faq">
             <details><summary>¿A quién está dirigida la formación?</summary><p>A escuelas, equipos, instituciones y familias. El alcance es nacional.</p></details>
             <details><summary>¿Qué formatos ofrece?</summary><p>Conferencias, talleres y jornadas, programas y encuentros. Cada propuesta se adapta al público y al momento.</p></details>
-            <details><summary>¿Las actividades están abiertas?</summary><p>Cada actividad indica su estado: abierta, en preparación, cerrada o aviso de próxima edición. No se presentan como abiertas las que están cerradas.</p></details>
+            <details><summary>¿Las actividades están abiertas?</summary><p>No hay actividades abiertas confirmadas. Las propuestas de formación se coordinan por consulta.</p></details>
             <details><summary>¿Cómo pido una propuesta?</summary><p>Por email, con institución o grupo, público estimado, tema o formato de interés y fechas tentativas.</p></details>
             <details><summary>¿Se adaptan los contenidos?</summary><p>Sí. Cada propuesta se piensa para el público y el momento; los detalles se acuerdan en la consulta.</p></details>
             <details><summary>¿Hay propuestas para familias?</summary><p>Sí, encuentros y propuestas para familias, según la actividad y el estado de cada edición.</p></details>
-            <details><summary>¿Cómo se confirma una fecha?</summary><p>No se publican fechas sin confirmar. La fecha y las condiciones se acuerdan por email.</p></details>
+            <details><summary>¿Cómo se confirma una fecha?</summary><p>No hay fechas publicadas. La fecha y las condiciones se acuerdan por email.</p></details>
           </div>
         </section>
 
@@ -163,7 +149,7 @@ export default function FormacionPage() {
           <div>
             <h2 id="contacto-title">¿Pensamos una propuesta?</h2>
             <p>El email es el canal principal para consultas, propuestas y avisos de nuevas ediciones.</p>
-            <small>Dirección de email pendiente de confirmación para la muestra.</small>
+            <small>Email: belencortese.to@gmail.com · Atención: 9 a 17 h · Español e italiano.</small>
           </div>
           <a className="btn" href="/contacto?area=formacion">Escribir por email</a>
         </section>
