@@ -88,11 +88,11 @@ const homeImageStyles = `
   }
   .hero-portrait { object-position: center 18%; }
   @media (max-width: 760px) {
-    .hero-ring--coral { width: 100%; }
-    .hero-ring--cream { width: 90%; }
-    .hero-ring--neon { width: 114%; }
-    .hero-ring--fuchsia { width: 104%; }
-    .hero-portrait-frame { width: min(88%, 300px); }
+    .hero-ring--coral { top: 2%; left: 2%; width: 92%; }
+    .hero-ring--cream { top: 8%; left: 8%; width: 80%; }
+    .hero-ring--neon { top: 0; left: 0; width: 100%; }
+    .hero-ring--fuchsia { top: 1%; left: 1%; width: 96%; }
+    .hero-portrait-frame { width: min(82%, 280px); }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-ring { animation: none !important; border-width: 2px !important; }
