@@ -83,6 +83,9 @@ const homeImageStyles = `
     width: min(96%, 460px);
     box-shadow: 0 26px 70px #00000055;
   }
+  .orbit-stage[data-open] .sphere:not([aria-expanded="true"]) {
+    opacity: .45;
+  }
   .hero-portrait { object-position: center 18%; }
   @media (max-width: 760px) {
     .hero-ring--coral { width: 100%; }
