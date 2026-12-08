@@ -6,9 +6,58 @@ import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
 
 const homeImageStyles = `
-  .hero-portrait-frame { width: min(96%, 460px); }
+  .hero-art::before { display: none; }
+  .hero-orb { position: absolute; display: block; pointer-events: none; }
+  .hero-orb--coral {
+    z-index: -3;
+    top: -9%;
+    left: -18%;
+    width: min(118%, 560px);
+    aspect-ratio: 1;
+    border-radius: 46% 54% 58% 42% / 42% 38% 62% 58%;
+    background: var(--coral);
+    transform: rotate(-14deg);
+  }
+  .hero-orb--fuchsia {
+    z-index: -2;
+    right: -16%;
+    bottom: -14%;
+    width: min(88%, 430px);
+    aspect-ratio: 1;
+    border-radius: 54% 46% 39% 61% / 55% 62% 38% 45%;
+    background: var(--fuchsia);
+    transform: rotate(18deg);
+  }
+  .hero-orb--gold {
+    z-index: -1;
+    right: -4%;
+    top: 4%;
+    width: min(84%, 410px);
+    aspect-ratio: 1;
+    border: 2px solid var(--gold);
+    border-radius: 43% 57% 50% 50% / 48% 44% 56% 52%;
+    transform: rotate(-18deg);
+  }
+  .hero-orb--neon {
+    z-index: -1;
+    left: 1%;
+    bottom: 9%;
+    width: 46px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--neon);
+    box-shadow: 0 0 0 8px #E8F00022;
+  }
+  .hero-portrait-frame {
+    width: min(96%, 460px);
+    box-shadow: 0 26px 70px #00000055;
+  }
   .hero-portrait { object-position: center 18%; }
   @media (max-width: 760px) {
+    .hero-orb--coral { top: -7%; left: -14%; width: 118%; }
+    .hero-orb--fuchsia { right: -12%; bottom: -11%; width: 86%; }
+    .hero-orb--gold { width: 88%; }
+    .hero-orb--neon { width: 34px; left: 0; bottom: 7%; }
     .hero-portrait-frame { width: min(88%, 300px); }
   }
 `;
@@ -560,6 +609,10 @@ export default function HomePage() {
             <span className="tagline" ref={taglineRef}>Otra manera de mirar.</span>
           </div>
           <div className="hero-art">
+            <span className="hero-orb hero-orb--coral" aria-hidden="true" />
+            <span className="hero-orb hero-orb--fuchsia" aria-hidden="true" />
+            <span className="hero-orb hero-orb--gold" aria-hidden="true" />
+            <span className="hero-orb hero-orb--neon" aria-hidden="true" />
             <div className="hero-portrait-frame">
               <img
                 className="hero-portrait"

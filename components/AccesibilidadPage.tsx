@@ -8,11 +8,10 @@ import SocialLinks from "@/components/SocialLinks";
 const accessImageStyles = `
   .access-body-grid { display: grid; gap: 1.1rem; align-items: center; }
   .access-body .section-head { margin-bottom: 0; }
-  .access-body-figure { margin: 0; padding: 1rem; border: 1px solid var(--line); background: var(--gold); }
-  .access-body-figure img { display: block; width: min(100%, 260px); height: auto; margin-inline: auto; }
-  .access-body-figure figcaption { margin-top: .7rem; color: var(--black); font-size: .78rem; line-height: 1.45; text-align: center; }
+  .access-body-figure { margin: 0; padding: 0; border: 0; background: transparent; filter: drop-shadow(0 22px 24px #0029314d) drop-shadow(0 2px 4px #00293133); }
+  .access-body-figure img { display: block; width: min(100%, 300px); height: auto; margin-inline: auto; }
   @media (min-width: 940px) {
-    .access-body-grid { grid-template-columns: minmax(0, 1.1fr) minmax(220px, .6fr); }
+    .access-body-grid { grid-template-columns: minmax(0, 1.15fr) minmax(220px, .6fr); }
   }
 `;
 
@@ -113,6 +112,9 @@ export default function AccesibilidadPage() {
                 <p className="eyebrow">Cuerpo, movimiento y entorno</p>
                 <h2 id="cuerpo-title">La accesibilidad también se juega en el cuerpo.</h2>
                 <p>No se trata solo de entrar: importa cómo se habita un espacio, qué apoyos ofrece y qué decisiones permiten participar sin pedir permiso.</p>
+                <p>Un espacio accesible no se mide solo en metros. También se juega en la posibilidad de moverse, descansar, orientarse y elegir cómo participar.</p>
+                <p>Reviso alturas, circulación, señalización, iluminación, sonido y ritmos de uso para que las decisiones de accesibilidad lleguen a la experiencia real de las personas.</p>
+                <p>La accesibilidad no es un agregado al final: es una forma de diseñar desde el principio.</p>
               </div>
             </div>
             <figure className="access-body-figure">
@@ -124,7 +126,6 @@ export default function AccesibilidadPage() {
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption>La accesibilidad empieza por reconocer distintos cuerpos y formas de estar.</figcaption>
             </figure>
           </div>
         </section>
