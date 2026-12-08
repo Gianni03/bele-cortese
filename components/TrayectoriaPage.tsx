@@ -1,6 +1,8 @@
 import { pages } from "@/content/pages";
+import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
+import { faqsByPage } from "@/lib/faqs";
 
 export default function TrayectoriaPage() {
   return (
@@ -139,12 +141,7 @@ export default function TrayectoriaPage() {
             <p className="eyebrow">Preguntas frecuentes</p>
             <h2 id="faq-title">Sobre la trayectoria y la información pública.</h2>
           </div>
-          <div className="faq">
-            <details><summary>¿Quién es María Belén Cortese?</summary><p>Es licenciada en Terapia Ocupacional, con más de 20 años de experiencia en neurodesarrollo, integración sensorial, neurodiversidad e inclusión. Su trabajo reúne práctica clínica, gestión institucional, coordinación de equipos, accesibilidad y formación.</p></details>
-            <details><summary>¿Cómo se verifican las credenciales?</summary><p>La formación y la experiencia institucional se publican con autorización y contexto. No se publican datos de residentes, pacientes, clientes ni proyectos confidenciales.</p></details>
-            <details><summary>¿Se publican métricas o nombres de proyectos?</summary><p>No se publican métricas, premios ni resultados. Solo se nombran instituciones cuando existe autorización; los proyectos alcanzados por confidencialidad se publican cuando la institución los anuncie.</p></details>
-            <details><summary>¿Dónde se ven las áreas de trabajo?</summary><p>En las páginas de Clínica, Accesibilidad e inclusión, Formación y experiencias, y We Love TO.</p></details>
-          </div>
+          <FaqList items={faqsByPage.trayectoria} />
         </section>
 
         <footer className="site-footer">

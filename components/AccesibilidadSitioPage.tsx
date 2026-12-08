@@ -1,5 +1,7 @@
 import { pages } from "@/content/pages";
+import { FaqList } from "@/components/FaqList";
 import { sitePhone } from "@/lib/metadata";
+import { faqsByPage } from "@/lib/faqs";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
 
@@ -91,13 +93,7 @@ export default function AccesibilidadSitioPage() {
             <p className="eyebrow">Preguntas frecuentes</p>
             <h2 id="faq-title">Sobre el uso del sitio.</h2>
           </div>
-          <div className="faq">
-            <details><summary>¿Cómo reduzco el movimiento del sitio?</summary><p>El campo de esferas de la Home respeta prefers-reduced-motion y tiene un control en la navbar para pausarlo. Las demás páginas no tienen movimiento automático.</p></details>
-            <details><summary>¿Puedo navegar solo con teclado?</summary><p>Sí. Los enlaces, botones, formularios y tarjetas expandibles tienen foco visible y orden de lectura. El sitio incluye un enlace para saltar al contenido.</p></details>
-            <details><summary>¿Funciona con lector de pantalla?</summary><p>La estructura usa HTML semántico, encabezados jerárquicos, nombres accesibles y contenido en texto. La revisión incluye pruebas con tecnologías de asistencia.</p></details>
-            <details><summary>¿Cómo reporto una barrera?</summary><p>Usá el formulario de contacto, área general, o escribí a belencortese.to@gmail.com con la página, la barrera encontrada y la tecnología que usás. También podés usar WhatsApp: {sitePhone}.</p></details>
-            <details><summary>¿El sitio declara conformidad WCAG?</summary><p>La base es WCAG 2.2 AA; se busca AAA donde sea viable. No se declara conformidad total.</p></details>
-          </div>
+          <FaqList items={faqsByPage["accesibilidad-sitio"]} />
         </section>
 
         <footer className="site-footer">

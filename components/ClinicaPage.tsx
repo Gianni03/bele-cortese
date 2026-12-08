@@ -1,6 +1,8 @@
 import { pages } from "@/content/pages";
+import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
+import { faqsByPage } from "@/lib/faqs";
 import { siteEmail, siteHours, siteLanguages, sitePhone, siteWhatsApp } from "@/lib/metadata";
 
 export default function ClinicaPage() {
@@ -133,15 +135,7 @@ export default function ClinicaPage() {
             <p className="eyebrow">Preguntas frecuentes</p>
             <h2 id="faq-title">Lo que conviene saber antes de consultar.</h2>
           </div>
-          <div className="faq">
-            <details><summary>¿A qué edades acompaña?</summary><p>A niñas, niños y adolescentes de 0 a 18 años. La evaluación de perfil sensorial en adultos es una oferta aparte y solo de evaluación.</p></details>
-            <details><summary>¿Dónde atiende?</summary><p>Roldán es la base. Funes y Rosario se evalúan según zona y edad. La atención es de {siteHours} y se puede consultar en español o italiano. La modalidad y la frecuencia se acuerdan en la primera conversación.</p></details>
-            <details><summary>¿Cuál es la diferencia entre evaluación, tratamiento y tratamiento intensivo?</summary><p>La evaluación permite entender qué está pasando y qué apoyos tienen sentido. El tratamiento es un acompañamiento con objetivos, revisiones y un cierre acordado. El intensivo concentra el trabajo en un período para familias del interior.</p></details>
-            <details><summary>¿La integración sensorial es un servicio separado?</summary><p>No. La integración sensorial se presenta como un abordaje dentro de Terapia Ocupacional, no como un servicio independiente.</p></details>
-            <details><summary>¿Atiende a personas adultas?</summary><p>Solo se ofrece evaluación de perfil sensorial en adultos, con alcance nacional. No se anuncia tratamiento para adultos.</p></details>
-            <details><summary>¿Cómo se inicia una consulta?</summary><p>Podés usar WhatsApp, email o el formulario. WhatsApp suele ser la vía más directa, pero no es obligatoria. No compartas historias clínicas, diagnósticos ni datos sensibles en formularios.</p></details>
-            <details><summary>¿El acompañamiento tiene un final?</summary><p>Sí. El tratamiento se organiza con objetivos, instancias de revisión y un cierre acordado.</p></details>
-          </div>
+          <FaqList items={faqsByPage.clinica} />
         </section>
 
         <section className="cta-band" id="contacto" aria-labelledby="contacto-title">

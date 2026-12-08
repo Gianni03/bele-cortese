@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { pages } from "@/content/pages";
+import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
+import { faqsByPage } from "@/lib/faqs";
 import { siteHours, siteLanguages, sitePhone, siteWhatsApp } from "@/lib/metadata";
 
 const allowedAreas = new Set(["clinica", "accesibilidad", "formacion", "welove", "general"]);
@@ -371,15 +373,7 @@ export default function ContactPage() {
             <p className="eyebrow">Preguntas frecuentes</p>
             <h2 id="faq-title">Sobre los canales y los datos.</h2>
           </div>
-          <div className="faq">
-            <details><summary>¿Qué canal uso para una consulta clínica?</summary><p>Podés usar WhatsApp, email o el formulario. WhatsApp suele ser la vía más directa, pero no es obligatoria. No envíes datos clínicos sensibles en formularios.</p></details>
-            <details><summary>¿Qué canal uso para una organización?</summary><p>Podés usar email, formulario o WhatsApp. El email suele ser la vía preferida para organizaciones, formación y We Love TO, pero no es excluyente.</p></details>
-            <details><summary>¿Todos los canales sirven para todas las áreas?</summary><p>Sí. Las preferencias son orientativas; ninguna consulta queda limitada a un canal.</p></details>
-            <details><summary>¿Qué incluyo en el mensaje?</summary><p>Motivo general, área de interés, nombre y un medio de contacto. Para Clínica, edad y zona; para organización, tipo de proyecto; para formación, público y tema.</p></details>
-            <details><summary>¿Puedo enviar diagnósticos o historia clínica?</summary><p>No. No se solicitan datos clínicos sensibles para iniciar una consulta.</p></details>
-            <details><summary>¿Qué canales están disponibles?</summary><p>El formulario, el email belencortese.to@gmail.com y WhatsApp ({sitePhone}). Atención: {siteHours}, en {siteLanguages.toLowerCase()}.</p></details>
-            <details><summary>¿Hay tiempos de respuesta publicados?</summary><p>No publicamos tiempos de respuesta.</p></details>
-          </div>
+          <FaqList items={faqsByPage.contacto} />
         </section>
 
         <footer className="site-footer">

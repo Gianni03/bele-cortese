@@ -1,5 +1,7 @@
 import { pages } from "@/content/pages";
+import { FaqList } from "@/components/FaqList";
 import { sitePhone } from "@/lib/metadata";
+import { faqsByPage } from "@/lib/faqs";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
 
@@ -126,15 +128,7 @@ export default function AccesibilidadPage() {
             <p className="eyebrow">Preguntas frecuentes</p>
             <h2 id="faq-title">Lo que conviene saber antes de consultar.</h2>
           </div>
-          <div className="faq">
-            <details><summary>¿Qué tipo de organizaciones acompaña?</summary><p>Organizaciones deportivas, culturales y organismos públicos. El trabajo tiene alcance nacional.</p></details>
-            <details><summary>¿Qué incluye un diagnóstico de accesibilidad?</summary><p>Revisamos experiencias, espacios y procesos para identificar barreras y definir criterios priorizados. El resultado incluye un mapa de barreras y recomendaciones.</p></details>
-            <details><summary>¿Acompañan durante la producción o solo al final?</summary><p>Acompaño durante la producción, junto a equipos y proveedores, para que las decisiones de accesibilidad lleguen a la implementación.</p></details>
-            <details><summary>¿La inclusión laboral es una oferta aparte?</summary><p>Sí. Es una de las tres formas de trabajo, junto con diagnóstico y criterios, y acompañamiento en producción. Incluye análisis de puestos, ajustes razonables y acompañamiento.</p></details>
-            <details><summary>¿Los campos de experiencia son servicios separados?</summary><p>No. Sensorial, cognitivo, físico, eventos y diseño inclusivo son contexto profesional; no se contratan como piezas separadas.</p></details>
-            <details><summary>¿Cómo se maneja la confidencialidad?</summary><p>No se publican nombres, escudos, fotos ni ciudades de proyectos reservados. La experiencia se muestra solo con autorización y contexto validado.</p></details>
-            <details><summary>¿Cómo se inicia una consulta?</summary><p>Podés usar email, formulario o WhatsApp. El email suele ser la vía preferida para organizaciones, pero no es excluyente.</p></details>
-          </div>
+          <FaqList items={faqsByPage.accesibilidad} />
         </section>
 
         <section className="cta-band" id="contacto" aria-labelledby="contacto-title">
