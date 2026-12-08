@@ -2,7 +2,6 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import { pages } from "@/content/pages";
-import LogoGuard from "@/components/LogoGuard";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
 
@@ -662,8 +661,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-        <LogoGuard />
 
         <section className="areas" id="areas" aria-labelledby="areas-title">
           <div className="areas-copy">
