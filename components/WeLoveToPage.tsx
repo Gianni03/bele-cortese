@@ -1,6 +1,9 @@
 import { pages } from "@/content/pages";
+import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
+import { faqsByPage } from "@/lib/faqs";
+import { siteEmail } from "@/lib/metadata";
 
 export default function WeLoveToPage() {
   return (
@@ -111,15 +114,7 @@ export default function WeLoveToPage() {
             <p className="eyebrow">Preguntas frecuentes</p>
             <h2 id="faq-title">Lo que conviene saber antes de consultar.</h2>
           </div>
-          <div className="faq">
-            <details><summary>¿Qué es We Love TO?</summary><p>Una comunidad de supervisión y recursos para terapeutas ocupacionales y estudiantes. Está en construcción y se ofrece como acceso temprano.</p></details>
-            <details><summary>¿Para quién es?</summary><p>Para terapeutas ocupacionales y estudiantes de Latinoamérica.</p></details>
-            <details><summary>¿Ya está abierta la membresía?</summary><p>No. No se presenta como una membresía abierta ni se prometen funciones que todavía no existen. El acceso temprano se coordina por email.</p></details>
-            <details><summary>¿Qué incluye?</summary><p>Supervisiones, materiales, encuentros en vivo y foro. La disponibilidad de cada espacio se confirma según el estado de la comunidad.</p></details>
-            <details><summary>¿Dónde funciona la comunidad?</summary><p>La comunidad se gestiona en Kli; el acceso temprano se hace desde la landing de We Love TO.</p></details>
-            <details><summary>¿Cómo expreso interés?</summary><p>Entrá a la landing de Kli o escribí a <a href="mailto:belencortese.to@gmail.com">belencortese.to@gmail.com</a> para consultar por supervisiones o pedir que te avise cuando la comunidad abra.</p></details>
-            <details><summary>¿Hay costo o fecha de apertura?</summary><p>El precio y la fecha de apertura no están publicados.</p></details>
-          </div>
+          <FaqList items={faqsByPage.welove} />
         </section>
 
         <section className="cta-band" id="contacto" aria-labelledby="contacto-title">

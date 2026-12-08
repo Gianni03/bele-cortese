@@ -5,6 +5,100 @@ import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
 
+const homeImageStyles = `
+  .hero-art::before { display: none; }
+  .hero { padding-bottom: clamp(6rem, 8vw, 7rem); }
+  .hero-ring {
+    position: absolute;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+    border: 2px solid currentColor;
+    border-radius: 43% 57% 52% 48% / 47% 42% 58% 53%;
+    transform-origin: 50% 50%;
+  }
+  .hero-ring--coral {
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 44% 56% 58% 42% / 41% 36% 64% 59%;
+    color: var(--coral);
+  }
+  .hero-ring--cream {
+    top: 4%;
+    left: 4%;
+    width: 92%;
+    aspect-ratio: 1;
+    border-radius: 58% 42% 39% 61% / 55% 62% 38% 45%;
+    color: var(--cream);
+    opacity: .85;
+  }
+  .hero-ring--neon {
+    top: -8%;
+    left: -8%;
+    width: 116%;
+    aspect-ratio: 1;
+    border-radius: 39% 61% 64% 36% / 62% 43% 57% 38%;
+    color: var(--neon);
+    opacity: .7;
+  }
+  .hero-ring--fuchsia {
+    top: -3%;
+    left: -3%;
+    width: 106%;
+    aspect-ratio: 1;
+    border-radius: 61% 39% 47% 53% / 37% 59% 41% 63%;
+    color: var(--fuchsia);
+    opacity: .9;
+  }
+  @keyframes hero-ring-spin {
+    to { rotate: 360deg; }
+  }
+  @keyframes hero-ring-sway {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
+  }
+  @keyframes hero-ring-breathe {
+    0%, 100% { scale: .98; }
+    50% { scale: 1.03; }
+  }
+  @keyframes hero-ring-width {
+    0%, 100% { border-width: 2px; }
+    50% { border-width: 10px; }
+  }
+  body.motion-enabled .hero-ring--coral {
+    animation: hero-ring-spin 34s linear infinite, hero-ring-sway 9s ease-in-out infinite, hero-ring-width 6s ease-in-out infinite;
+  }
+  body.motion-enabled .hero-ring--cream {
+    animation: hero-ring-spin 28s linear infinite reverse, hero-ring-breathe 7s ease-in-out infinite, hero-ring-width 7s ease-in-out -1s infinite;
+  }
+  body.motion-enabled .hero-ring--neon {
+    animation: hero-ring-spin 22s linear infinite, hero-ring-sway 11s ease-in-out -3s infinite, hero-ring-width 5s ease-in-out -2s infinite;
+  }
+  body.motion-enabled .hero-ring--fuchsia {
+    animation: hero-ring-spin 38s linear infinite reverse, hero-ring-breathe 8s ease-in-out -2s infinite, hero-ring-width 8s ease-in-out -3s infinite;
+  }
+  .hero-portrait-frame {
+    width: min(96%, 460px);
+    box-shadow: 0 26px 70px #00000055;
+  }
+  .orbit-stage[data-open] .sphere:not([aria-expanded="true"]) {
+    opacity: .45;
+  }
+  .hero-portrait { object-position: center 18%; }
+  @media (max-width: 760px) {
+    .hero-ring--coral { width: 100%; }
+    .hero-ring--cream { width: 90%; }
+    .hero-ring--neon { width: 114%; }
+    .hero-ring--fuchsia { width: 104%; }
+    .hero-portrait-frame { width: min(88%, 300px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-ring { animation: none !important; border-width: 2px !important; }
+  }
+`;
+
 type Area = {
   name: string;
   label: string;
@@ -511,6 +605,7 @@ export default function HomePage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: pages.home.style }} />
+      <style dangerouslySetInnerHTML={{ __html: homeImageStyles }} />
 
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -551,13 +646,17 @@ export default function HomePage() {
             <span className="tagline" ref={taglineRef}>Otra manera de mirar.</span>
           </div>
           <div className="hero-art">
+            <span className="hero-ring hero-ring--neon" aria-hidden="true" />
+            <span className="hero-ring hero-ring--fuchsia" aria-hidden="true" />
+            <span className="hero-ring hero-ring--coral" aria-hidden="true" />
+            <span className="hero-ring hero-ring--cream" aria-hidden="true" />
             <div className="hero-portrait-frame">
               <img
                 className="hero-portrait"
-                src="/img/belen.jpg"
-                alt="Retrato de María Belén Cortese"
+                src="/img/bel.jpeg"
+                alt="María Belén Cortese en su espacio de trabajo."
                 width="400"
-                height="740"
+                height="400"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"

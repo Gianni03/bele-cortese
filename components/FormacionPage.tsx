@@ -1,6 +1,8 @@
 import { pages } from "@/content/pages";
+import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
+import { faqsByPage } from "@/lib/faqs";
 
 export default function FormacionPage() {
   return (
@@ -134,15 +136,7 @@ export default function FormacionPage() {
             <p className="eyebrow">Preguntas frecuentes</p>
             <h2 id="faq-title">Lo que conviene saber antes de consultar.</h2>
           </div>
-          <div className="faq">
-            <details><summary>¿A quién está dirigida la formación?</summary><p>A escuelas, equipos, instituciones y familias. El alcance es nacional.</p></details>
-            <details><summary>¿Qué formatos ofrece?</summary><p>Conferencias, talleres y jornadas, programas y encuentros. Cada propuesta se adapta al público y al momento.</p></details>
-            <details><summary>¿Las actividades están abiertas?</summary><p>No hay actividades abiertas confirmadas. Las propuestas de formación se coordinan por consulta.</p></details>
-            <details><summary>¿Cómo pido una propuesta?</summary><p>Por email, con institución o grupo, público estimado, tema o formato de interés y fechas tentativas.</p></details>
-            <details><summary>¿Se adaptan los contenidos?</summary><p>Sí. Cada propuesta se piensa para el público y el momento; los detalles se acuerdan en la consulta.</p></details>
-            <details><summary>¿Hay propuestas para familias?</summary><p>Sí, encuentros y propuestas para familias, según la actividad y el estado de cada edición.</p></details>
-            <details><summary>¿Cómo se confirma una fecha?</summary><p>No hay fechas publicadas. La fecha y las condiciones se acuerdan por email.</p></details>
-          </div>
+          <FaqList items={faqsByPage.formacion} />
         </section>
 
         <section className="cta-band" id="contacto" aria-labelledby="contacto-title">

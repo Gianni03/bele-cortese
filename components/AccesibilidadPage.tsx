@@ -1,12 +1,25 @@
 import { pages } from "@/content/pages";
+import { FaqList } from "@/components/FaqList";
 import { sitePhone } from "@/lib/metadata";
+import { faqsByPage } from "@/lib/faqs";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
+
+const accessImageStyles = `
+  .access-body-grid { display: grid; gap: 1.1rem; align-items: center; }
+  .access-body .section-head { margin-bottom: 0; }
+  .access-body-figure { margin: 0; padding: 0; border: 0; background: transparent; filter: drop-shadow(0 22px 24px #0029314d) drop-shadow(0 2px 4px #00293133); }
+  .access-body-figure img { display: block; width: min(100%, 300px); height: auto; margin-inline: auto; }
+  @media (min-width: 940px) {
+    .access-body-grid { grid-template-columns: minmax(0, 1.15fr) minmax(220px, .6fr); }
+  }
+`;
 
 export default function AccesibilidadPage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: pages.accesibilidad.style }} />
+      <style dangerouslySetInnerHTML={{ __html: accessImageStyles }} />
 
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -92,6 +105,31 @@ export default function AccesibilidadPage() {
           </ul>
         </section>
 
+        <section className="section access-body" aria-labelledby="cuerpo-title">
+          <div className="access-body-grid">
+            <div className="access-body-copy">
+              <div className="section-head">
+                <p className="eyebrow">Cuerpo, movimiento y entorno</p>
+                <h2 id="cuerpo-title">La accesibilidad también se juega en el cuerpo.</h2>
+                <p>No se trata solo de entrar: importa cómo se habita un espacio, qué apoyos ofrece y qué decisiones permiten participar sin pedir permiso.</p>
+                <p>Un espacio accesible no se mide solo en metros. También se juega en la posibilidad de moverse, descansar, orientarse y elegir cómo participar.</p>
+                <p>Reviso alturas, circulación, señalización, iluminación, sonido y ritmos de uso para que las decisiones de accesibilidad lleguen a la experiencia real de las personas.</p>
+                <p>La accesibilidad no es un agregado al final: es una forma de diseñar desde el principio.</p>
+              </div>
+            </div>
+            <figure className="access-body-figure">
+              <img
+                src="/img/stand.png"
+                alt="María Belén Cortese de cuerpo entero, de pie y con los brazos cruzados."
+                width="432"
+                height="577"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </section>
+
         <section className="process" aria-labelledby="proceso-title">
           <div className="process-head">
             <p className="eyebrow">Cómo trabajamos</p>
@@ -126,15 +164,7 @@ export default function AccesibilidadPage() {
             <p className="eyebrow">Preguntas frecuentes</p>
             <h2 id="faq-title">Lo que conviene saber antes de consultar.</h2>
           </div>
-          <div className="faq">
-            <details><summary>¿Qué tipo de organizaciones acompaña?</summary><p>Organizaciones deportivas, culturales y organismos públicos. El trabajo tiene alcance nacional.</p></details>
-            <details><summary>¿Qué incluye un diagnóstico de accesibilidad?</summary><p>Revisamos experiencias, espacios y procesos para identificar barreras y definir criterios priorizados. El resultado incluye un mapa de barreras y recomendaciones.</p></details>
-            <details><summary>¿Acompañan durante la producción o solo al final?</summary><p>Acompaño durante la producción, junto a equipos y proveedores, para que las decisiones de accesibilidad lleguen a la implementación.</p></details>
-            <details><summary>¿La inclusión laboral es una oferta aparte?</summary><p>Sí. Es una de las tres formas de trabajo, junto con diagnóstico y criterios, y acompañamiento en producción. Incluye análisis de puestos, ajustes razonables y acompañamiento.</p></details>
-            <details><summary>¿Los campos de experiencia son servicios separados?</summary><p>No. Sensorial, cognitivo, físico, eventos y diseño inclusivo son contexto profesional; no se contratan como piezas separadas.</p></details>
-            <details><summary>¿Cómo se maneja la confidencialidad?</summary><p>No se publican nombres, escudos, fotos ni ciudades de proyectos reservados. La experiencia se muestra solo con autorización y contexto validado.</p></details>
-            <details><summary>¿Cómo se inicia una consulta?</summary><p>Podés usar email, formulario o WhatsApp. El email suele ser la vía preferida para organizaciones, pero no es excluyente.</p></details>
-          </div>
+          <FaqList items={faqsByPage.accesibilidad} />
         </section>
 
         <section className="cta-band" id="contacto" aria-labelledby="contacto-title">

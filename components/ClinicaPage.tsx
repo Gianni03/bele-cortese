@@ -1,12 +1,35 @@
 import { pages } from "@/content/pages";
+import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
+import { faqsByPage } from "@/lib/faqs";
 import { siteEmail, siteHours, siteLanguages, sitePhone, siteWhatsApp } from "@/lib/metadata";
+
+const clinicImageStyles = `
+  .hero-media { width: min(88%, 360px); aspect-ratio: 1; }
+  .hero-media img { object-position: center 35%; }
+  .clinic-gallery-grid { display: grid; gap: .8rem; }
+  .clinic-photo { margin: 0; padding: .45rem; border: 1px solid var(--line); background: #fff; }
+  .clinic-photo img { display: block; width: 100%; height: clamp(200px, 24vw, 280px); object-fit: cover; }
+  .clinic-photo--wide { grid-column: auto; }
+  .clinic-photo--wide img { height: clamp(200px, 24vw, 280px); }
+  .clinic-photo figcaption { margin-top: .55rem; color: var(--muted); font-size: .78rem; line-height: 1.4; }
+  @media (min-width: 760px) {
+    .clinic-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1000px) {
+    .clinic-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .hero-media { width: min(78%, 270px); }
+  }
+`;
 
 export default function ClinicaPage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: pages.clinica.style }} />
+      <style dangerouslySetInnerHTML={{ __html: clinicImageStyles }} />
 
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -41,10 +64,10 @@ export default function ClinicaPage() {
             <span className="art-ring" aria-hidden="true" />
             <div className="hero-media">
               <img
-                src="/img/bel.jpeg"
-                alt="Retrato de María Belén Cortese"
-                width="400"
-                height="400"
+                src="/img/consul04.jpg"
+                alt="María Belén Cortese en su espacio de trabajo."
+                width="1229"
+                height="1280"
                 loading="eager"
                 decoding="async"
               />
@@ -101,6 +124,49 @@ export default function ClinicaPage() {
           <p className="note">La integración sensorial se presenta como abordaje dentro de Terapia Ocupacional, no como un servicio independiente.</p>
         </section>
 
+        <section className="section clinic-gallery" aria-labelledby="espacio-title">
+          <div className="section-head">
+            <p className="eyebrow">El espacio de trabajo</p>
+            <h2 id="espacio-title">Un entorno para explorar, moverse y aprender.</h2>
+            <p>El juego, el movimiento y los materiales sensoriales forman parte del proceso. Estas imágenes muestran el espacio y la forma de acompañar.</p>
+          </div>
+          <div className="clinic-gallery-grid">
+            <figure className="clinic-photo clinic-photo--wide">
+              <img
+                src="/img/consul01.png"
+                alt="Sesión de terapia ocupacional con una niña en un columpio, rodeada de bloques y almohadones."
+                width="851"
+                height="654"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Juego, movimiento y equipo disponibles en la sala.</figcaption>
+            </figure>
+            <figure className="clinic-photo">
+              <img
+                src="/img/consul02.png"
+                alt="Acompañamiento en una hamaca sensorial dentro de la sala de terapia ocupacional."
+                width="522"
+                height="684"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>El espacio se adapta a distintas propuestas sensoriales.</figcaption>
+            </figure>
+            <figure className="clinic-photo">
+              <img
+                src="/img/consul03.png"
+                alt="Trabajo con bloques y superficies en el espacio de terapia ocupacional."
+                width="821"
+                height="762"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Materiales y apoyos para explorar con el cuerpo.</figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section className="section" aria-labelledby="alcance-title">
           <div className="split">
             <div className="section-head">
@@ -133,15 +199,7 @@ export default function ClinicaPage() {
             <p className="eyebrow">Preguntas frecuentes</p>
             <h2 id="faq-title">Lo que conviene saber antes de consultar.</h2>
           </div>
-          <div className="faq">
-            <details><summary>¿A qué edades acompaña?</summary><p>A niñas, niños y adolescentes de 0 a 18 años. La evaluación de perfil sensorial en adultos es una oferta aparte y solo de evaluación.</p></details>
-            <details><summary>¿Dónde atiende?</summary><p>Roldán es la base. Funes y Rosario se evalúan según zona y edad. La atención es de {siteHours} y se puede consultar en español o italiano. La modalidad y la frecuencia se acuerdan en la primera conversación.</p></details>
-            <details><summary>¿Cuál es la diferencia entre evaluación, tratamiento y tratamiento intensivo?</summary><p>La evaluación permite entender qué está pasando y qué apoyos tienen sentido. El tratamiento es un acompañamiento con objetivos, revisiones y un cierre acordado. El intensivo concentra el trabajo en un período para familias del interior.</p></details>
-            <details><summary>¿La integración sensorial es un servicio separado?</summary><p>No. La integración sensorial se presenta como un abordaje dentro de Terapia Ocupacional, no como un servicio independiente.</p></details>
-            <details><summary>¿Atiende a personas adultas?</summary><p>Solo se ofrece evaluación de perfil sensorial en adultos, con alcance nacional. No se anuncia tratamiento para adultos.</p></details>
-            <details><summary>¿Cómo se inicia una consulta?</summary><p>Podés usar WhatsApp, email o el formulario. WhatsApp suele ser la vía más directa, pero no es obligatoria. No compartas historias clínicas, diagnósticos ni datos sensibles en formularios.</p></details>
-            <details><summary>¿El acompañamiento tiene un final?</summary><p>Sí. El tratamiento se organiza con objetivos, instancias de revisión y un cierre acordado.</p></details>
-          </div>
+          <FaqList items={faqsByPage.clinica} />
         </section>
 
         <section className="cta-band" id="contacto" aria-labelledby="contacto-title">
