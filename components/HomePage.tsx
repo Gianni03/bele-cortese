@@ -661,7 +661,7 @@ export default function HomePage() {
             <aside className="trust-card">
               <p className="name">María Belén Cortese</p>
               <p className="role">Terapeuta Ocupacional</p>
-              <p>Credenciales, formación y experiencia profesional con revisión previa a la publicación.</p>
+              <p>Licenciada en Terapia Ocupacional. Más de 20 años en neurodesarrollo, inclusión y accesibilidad.</p>
             </aside>
           </div>
         </section>

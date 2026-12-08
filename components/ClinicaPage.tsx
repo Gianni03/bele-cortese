@@ -1,6 +1,7 @@
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
+import { siteEmail, siteHours, siteLanguages, sitePhone, siteWhatsApp } from "@/lib/metadata";
 
 export default function ClinicaPage() {
   return (
@@ -32,7 +33,7 @@ export default function ClinicaPage() {
             <h1 id="clinica-title">Terapia ocupacional para niñas, niños y adolescentes.</h1>
             <p className="hero-lede">Acompaño a niñas, niños y adolescentes de 0 a 18 años en Roldán, Funes y Rosario según zona y edad. Trabajo desde una mirada que integra desarrollo, sensorialidad y vida cotidiana, con objetivos claros, revisiones y un final acordado.</p>
             <div className="actions">
-              <a className="btn btn-primary" href="#contacto">WhatsApp</a>
+              <a className="btn btn-primary" href={siteWhatsApp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </div>
           <div className="hero-art">
@@ -134,7 +135,7 @@ export default function ClinicaPage() {
           </div>
           <div className="faq">
             <details><summary>¿A qué edades acompaña?</summary><p>A niñas, niños y adolescentes de 0 a 18 años. La evaluación de perfil sensorial en adultos es una oferta aparte y solo de evaluación.</p></details>
-            <details><summary>¿Dónde atiende?</summary><p>Roldán es la base. Funes y Rosario se evalúan según zona y edad. La modalidad, la frecuencia y los horarios se acuerdan en la primera conversación; no se publican dirección ni horarios sin confirmar.</p></details>
+            <details><summary>¿Dónde atiende?</summary><p>Roldán es la base. Funes y Rosario se evalúan según zona y edad. La atención es de {siteHours} y se puede consultar en español o italiano. La modalidad y la frecuencia se acuerdan en la primera conversación.</p></details>
             <details><summary>¿Cuál es la diferencia entre evaluación, tratamiento y tratamiento intensivo?</summary><p>La evaluación permite entender qué está pasando y qué apoyos tienen sentido. El tratamiento es un acompañamiento con objetivos, revisiones y un cierre acordado. El intensivo concentra el trabajo en un período para familias del interior.</p></details>
             <details><summary>¿La integración sensorial es un servicio separado?</summary><p>No. La integración sensorial se presenta como un abordaje dentro de Terapia Ocupacional, no como un servicio independiente.</p></details>
             <details><summary>¿Atiende a personas adultas?</summary><p>Solo se ofrece evaluación de perfil sensorial en adultos, con alcance nacional. No se anuncia tratamiento para adultos.</p></details>
@@ -147,9 +148,9 @@ export default function ClinicaPage() {
           <div>
             <h2 id="contacto-title">Hablemos de tu consulta.</h2>
             <p>WhatsApp suele ser la vía más directa, pero también podés usar email o el formulario.</p>
-            <small>Email: belencortese.to@gmail.com. WhatsApp se publica cuando esté confirmado.</small>
+            <small>WhatsApp: {sitePhone} · Email: {siteEmail} · {siteHours} · {siteLanguages}</small>
           </div>
-          <a className="btn" href="/contacto?area=clinica">Ir a Contacto</a>
+          <a className="btn" href={siteWhatsApp} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
         </section>
 
         <footer className="site-footer">

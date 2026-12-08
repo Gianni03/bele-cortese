@@ -1,4 +1,5 @@
 import { pages } from "@/content/pages";
+import { sitePhone } from "@/lib/metadata";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
 
@@ -31,17 +32,17 @@ export default function AccesibilidadSitioPage() {
             <div className="hero-copy">
               <p className="kicker">Accesibilidad del sitio</p>
               <h1 id="access-site-title">Un sitio para usar de distintas maneras.</h1>
-              <p className="hero-lede">Este espacio explica qué está implementado, cómo lo probamos y cómo reportar una barrera. La base es WCAG 2.2 AA y se busca AAA donde sea viable; la conformidad se declara después de la auditoría final.</p>
+              <p className="hero-lede">Este espacio explica qué está implementado, cómo lo revisamos y cómo reportar una barrera. La base es WCAG 2.2 AA y se busca AAA donde sea viable; no se declara conformidad total.</p>
               <div className="actions">
                 <a className="btn btn-primary" href="#reportar">Reportar una barrera</a>
                 <a className="btn btn-ghost" href="/contacto?area=general">Contacto</a>
               </div>
             </div>
             <aside className="hero-card">
-              <span className="status-badge">En revisión</span>
+              <span className="status-badge">Accesibilidad del sitio</span>
               <h2>Base WCAG 2.2 AA; AAA donde sea viable</h2>
-              <p>Teclado, lectores de pantalla, zoom, contraste y movimiento reducido forman parte de la revisión.</p>
-              <p className="card-note">No se declara conformidad total antes de la auditoría final y de resolver las limitaciones conocidas.</p>
+              <p>Teclado, lectores de pantalla, zoom, contraste y movimiento reducido forman parte del diseño y de las pruebas.</p>
+              <p className="card-note">La base es WCAG 2.2 AA; no se declara conformidad total.</p>
             </aside>
           </div>
         </section>
@@ -64,8 +65,8 @@ export default function AccesibilidadSitioPage() {
 
         <section className="section" aria-labelledby="pruebas-title">
           <div className="section-head">
-            <p className="eyebrow">Cómo lo probamos</p>
-            <h2 id="pruebas-title">Pruebas antes de publicar.</h2>
+            <p className="eyebrow">Cómo lo revisamos</p>
+            <h2 id="pruebas-title">Pruebas de uso y tecnologías de asistencia.</h2>
           </div>
           <div className="cards cards--two">
             <article className="card"><h3>Teclado</h3><p>Recorrido completo con Tab, Shift+Tab, Enter, Espacio y Escape; foco visible y sin trampas.</p><p className="meta">Desktop y móvil</p></article>
@@ -73,20 +74,7 @@ export default function AccesibilidadSitioPage() {
             <article className="card"><h3>Zoom y responsive</h3><p>Texto al 200 %, anchos estrechos y reflow sin desplazamiento horizontal.</p><p className="meta">Móvil primero</p></article>
             <article className="card"><h3>Movimiento reducido</h3><p>Estado estático, control de pausa y conservación del contenido y los destinos.</p><p className="meta">Preferencia del sistema</p></article>
           </div>
-          <p className="note">La auditoría final incluye pruebas manuales y con tecnologías de asistencia. Hasta entonces, esta página describe el objetivo y lo implementado, no una certificación.</p>
-        </section>
-
-        <section className="section" aria-labelledby="limitaciones-title">
-          <div className="section-head">
-            <p className="eyebrow">Limitaciones conocidas</p>
-            <h2 id="limitaciones-title">Lo que todavía se está revisando.</h2>
-          </div>
-          <div className="cards cards--two">
-            <article className="card"><h3>Campo de esferas</h3><p>Tiene enlaces directos a las áreas y una alternativa de texto; se sigue probando con teclado y lectores de pantalla.</p><p className="meta">Home</p></article>
-            <article className="card"><h3>Imágenes y contenido</h3><p>Las imágenes actuales están autorizadas y tienen texto alternativo; las fotos definitivas se validan antes de publicar. Ninguna información esencial depende de ellas.</p><p className="meta">Contenido</p></article>
-            <article className="card"><h3>Formulario de contacto</h3><p>El formulario ya está conectado al endpoint; la validación final con tecnologías de asistencia y staging sigue pendiente.</p><p className="meta">Contacto</p></article>
-            <article className="card"><h3>Contenido en actualización</h3><p>El sitio ya es indexable; el contenido y la política se actualizan cuando Belén confirma el material final.</p><p className="meta">Lanzamiento</p></article>
-          </div>
+          <p className="note">La revisión incluye pruebas manuales y con tecnologías de asistencia; esta página describe lo implementado, no una certificación.</p>
         </section>
 
         <section className="section" id="reportar" aria-labelledby="reportar-title">
@@ -94,7 +82,7 @@ export default function AccesibilidadSitioPage() {
             <h2 id="reportar-title">¿Encontraste una barrera?</h2>
             <p>Escribí por el canal de contacto con la página, la barrera encontrada y la tecnología que usás. Si podés, incluí el paso exacto donde ocurre.</p>
             <a className="btn" href="/contacto?area=general">Ir a Contacto</a>
-            <p className="note" style={{ marginTop: ".8rem", background: "transparent", color: "#D9E2DF", borderLeftColor: "var(--neon)" }}>Usá el formulario de contacto, área general, o escribí a belencortese.to@gmail.com. Si preferís, también podés usar WhatsApp cuando esté publicado.</p>
+            <p className="note" style={{ marginTop: ".8rem", background: "transparent", color: "#D9E2DF", borderLeftColor: "var(--neon)" }}>Usá el formulario de contacto, área general, o escribí a belencortese.to@gmail.com. También podés usar WhatsApp: {sitePhone}.</p>
           </div>
         </section>
 
@@ -106,9 +94,9 @@ export default function AccesibilidadSitioPage() {
           <div className="faq">
             <details><summary>¿Cómo reduzco el movimiento del sitio?</summary><p>El campo de esferas de la Home respeta prefers-reduced-motion y tiene un control en la navbar para pausarlo. Las demás páginas no tienen movimiento automático.</p></details>
             <details><summary>¿Puedo navegar solo con teclado?</summary><p>Sí. Los enlaces, botones, formularios y tarjetas expandibles tienen foco visible y orden de lectura. El sitio incluye un enlace para saltar al contenido.</p></details>
-            <details><summary>¿Funciona con lector de pantalla?</summary><p>La estructura usa HTML semántico, encabezados jerárquicos, nombres accesibles y contenido en texto. La revisión con tecnologías de asistencia forma parte de la auditoría final.</p></details>
-            <details><summary>¿Cómo reporto una barrera?</summary><p>Usá el formulario de contacto, área general, o escribí a belencortese.to@gmail.com con la página, la barrera encontrada y la tecnología que usás. Si preferís, también podés usar WhatsApp cuando esté publicado.</p></details>
-            <details><summary>¿El sitio declara conformidad WCAG?</summary><p>La base es WCAG 2.2 AA; se busca AAA donde sea viable. La conformidad se declara después de la auditoría final y de resolver las limitaciones conocidas.</p></details>
+            <details><summary>¿Funciona con lector de pantalla?</summary><p>La estructura usa HTML semántico, encabezados jerárquicos, nombres accesibles y contenido en texto. La revisión incluye pruebas con tecnologías de asistencia.</p></details>
+            <details><summary>¿Cómo reporto una barrera?</summary><p>Usá el formulario de contacto, área general, o escribí a belencortese.to@gmail.com con la página, la barrera encontrada y la tecnología que usás. También podés usar WhatsApp: {sitePhone}.</p></details>
+            <details><summary>¿El sitio declara conformidad WCAG?</summary><p>La base es WCAG 2.2 AA; se busca AAA donde sea viable. No se declara conformidad total.</p></details>
           </div>
         </section>
 
