@@ -7,46 +7,77 @@ import SocialLinks from "@/components/SocialLinks";
 
 const homeImageStyles = `
   .hero-art::before { display: none; }
-  .hero-orb { position: absolute; display: block; pointer-events: none; }
-  .hero-orb--coral {
-    z-index: -3;
-    top: -9%;
-    left: -18%;
-    width: min(118%, 560px);
-    aspect-ratio: 1;
-    border-radius: 46% 54% 58% 42% / 42% 38% 62% 58%;
-    background: var(--coral);
-    transform: rotate(-14deg);
+  .hero-ring {
+    position: absolute;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+    border: 2px solid currentColor;
+    border-radius: 43% 57% 52% 48% / 47% 42% 58% 53%;
+    transform-origin: 50% 50%;
   }
-  .hero-orb--fuchsia {
-    z-index: -2;
-    right: -16%;
-    bottom: -14%;
-    width: min(88%, 430px);
+  .hero-ring--coral {
+    top: 0;
+    left: 0;
+    width: 100%;
     aspect-ratio: 1;
-    border-radius: 54% 46% 39% 61% / 55% 62% 38% 45%;
-    background: var(--fuchsia);
-    transform: rotate(18deg);
+    border-width: 3px;
+    border-radius: 44% 56% 58% 42% / 41% 36% 64% 59%;
+    color: var(--coral);
   }
-  .hero-orb--gold {
-    z-index: -1;
-    right: -4%;
+  .hero-ring--cream {
     top: 4%;
-    width: min(84%, 410px);
+    left: 4%;
+    width: 92%;
     aspect-ratio: 1;
-    border: 2px solid var(--gold);
-    border-radius: 43% 57% 50% 50% / 48% 44% 56% 52%;
-    transform: rotate(-18deg);
+    border-width: 1.5px;
+    border-radius: 58% 42% 39% 61% / 55% 62% 38% 45%;
+    color: var(--cream);
+    opacity: .85;
   }
-  .hero-orb--neon {
-    z-index: -1;
-    left: 1%;
-    bottom: 9%;
-    width: 46px;
+  .hero-ring--neon {
+    top: -8%;
+    left: -8%;
+    width: 116%;
     aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--neon);
-    box-shadow: 0 0 0 8px #E8F00022;
+    border-width: 1px;
+    border-style: dashed;
+    border-radius: 39% 61% 64% 36% / 62% 43% 57% 38%;
+    color: var(--neon);
+    opacity: .7;
+  }
+  .hero-ring--fuchsia {
+    top: -3%;
+    left: -3%;
+    width: 106%;
+    aspect-ratio: 1;
+    border-width: 2px;
+    border-radius: 61% 39% 47% 53% / 37% 59% 41% 63%;
+    color: var(--fuchsia);
+    opacity: .9;
+  }
+  @keyframes hero-ring-spin {
+    to { rotate: 360deg; }
+  }
+  @keyframes hero-ring-sway {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
+  }
+  @keyframes hero-ring-breathe {
+    0%, 100% { scale: .98; }
+    50% { scale: 1.03; }
+  }
+  body.motion-enabled .hero-ring--coral {
+    animation: hero-ring-spin 34s linear infinite, hero-ring-sway 9s ease-in-out infinite;
+  }
+  body.motion-enabled .hero-ring--cream {
+    animation: hero-ring-spin 28s linear infinite reverse, hero-ring-breathe 7s ease-in-out infinite;
+  }
+  body.motion-enabled .hero-ring--neon {
+    animation: hero-ring-spin 22s linear infinite, hero-ring-sway 11s ease-in-out -3s infinite;
+  }
+  body.motion-enabled .hero-ring--fuchsia {
+    animation: hero-ring-spin 38s linear infinite reverse, hero-ring-breathe 8s ease-in-out -2s infinite;
   }
   .hero-portrait-frame {
     width: min(96%, 460px);
@@ -54,11 +85,14 @@ const homeImageStyles = `
   }
   .hero-portrait { object-position: center 18%; }
   @media (max-width: 760px) {
-    .hero-orb--coral { top: -7%; left: -14%; width: 118%; }
-    .hero-orb--fuchsia { right: -12%; bottom: -11%; width: 86%; }
-    .hero-orb--gold { width: 88%; }
-    .hero-orb--neon { width: 34px; left: 0; bottom: 7%; }
+    .hero-ring--coral { width: 100%; }
+    .hero-ring--cream { width: 90%; }
+    .hero-ring--neon { width: 114%; }
+    .hero-ring--fuchsia { width: 104%; }
     .hero-portrait-frame { width: min(88%, 300px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-ring { animation: none !important; }
   }
 `;
 
@@ -609,10 +643,10 @@ export default function HomePage() {
             <span className="tagline" ref={taglineRef}>Otra manera de mirar.</span>
           </div>
           <div className="hero-art">
-            <span className="hero-orb hero-orb--coral" aria-hidden="true" />
-            <span className="hero-orb hero-orb--fuchsia" aria-hidden="true" />
-            <span className="hero-orb hero-orb--gold" aria-hidden="true" />
-            <span className="hero-orb hero-orb--neon" aria-hidden="true" />
+            <span className="hero-ring hero-ring--neon" aria-hidden="true" />
+            <span className="hero-ring hero-ring--fuchsia" aria-hidden="true" />
+            <span className="hero-ring hero-ring--coral" aria-hidden="true" />
+            <span className="hero-ring hero-ring--cream" aria-hidden="true" />
             <div className="hero-portrait-frame">
               <img
                 className="hero-portrait"
