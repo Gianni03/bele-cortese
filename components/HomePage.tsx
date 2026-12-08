@@ -5,6 +5,14 @@ import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
 
+const homeImageStyles = `
+  .hero-portrait-frame { width: min(96%, 460px); }
+  .hero-portrait { object-position: center 18%; }
+  @media (max-width: 760px) {
+    .hero-portrait-frame { width: min(88%, 300px); }
+  }
+`;
+
 type Area = {
   name: string;
   label: string;
@@ -511,6 +519,7 @@ export default function HomePage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: pages.home.style }} />
+      <style dangerouslySetInnerHTML={{ __html: homeImageStyles }} />
 
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -554,10 +563,10 @@ export default function HomePage() {
             <div className="hero-portrait-frame">
               <img
                 className="hero-portrait"
-                src="/img/belen.jpg"
-                alt="Retrato de María Belén Cortese"
+                src="/img/bel.jpeg"
+                alt="María Belén Cortese en su espacio de trabajo."
                 width="400"
-                height="740"
+                height="400"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"

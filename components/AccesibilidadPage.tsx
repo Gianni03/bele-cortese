@@ -5,10 +5,22 @@ import { faqsByPage } from "@/lib/faqs";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
 
+const accessImageStyles = `
+  .access-body-grid { display: grid; gap: 1.1rem; align-items: center; }
+  .access-body .section-head { margin-bottom: 0; }
+  .access-body-figure { margin: 0; padding: 1rem; border: 1px solid var(--line); background: var(--gold); }
+  .access-body-figure img { display: block; width: min(100%, 260px); height: auto; margin-inline: auto; }
+  .access-body-figure figcaption { margin-top: .7rem; color: var(--black); font-size: .78rem; line-height: 1.45; text-align: center; }
+  @media (min-width: 940px) {
+    .access-body-grid { grid-template-columns: minmax(0, 1.1fr) minmax(220px, .6fr); }
+  }
+`;
+
 export default function AccesibilidadPage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: pages.accesibilidad.style }} />
+      <style dangerouslySetInnerHTML={{ __html: accessImageStyles }} />
 
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -92,6 +104,29 @@ export default function AccesibilidadPage() {
             <li><strong>Eventos</strong><span>Experiencias culturales y deportivas pensadas desde la diversidad.</span></li>
             <li><strong>Diseño inclusivo</strong><span>Decisiones de producto y comunicación que no excluyen a nadie.</span></li>
           </ul>
+        </section>
+
+        <section className="section access-body" aria-labelledby="cuerpo-title">
+          <div className="access-body-grid">
+            <div className="access-body-copy">
+              <div className="section-head">
+                <p className="eyebrow">Cuerpo, movimiento y entorno</p>
+                <h2 id="cuerpo-title">La accesibilidad también se juega en el cuerpo.</h2>
+                <p>No se trata solo de entrar: importa cómo se habita un espacio, qué apoyos ofrece y qué decisiones permiten participar sin pedir permiso.</p>
+              </div>
+            </div>
+            <figure className="access-body-figure">
+              <img
+                src="/img/stand.png"
+                alt="María Belén Cortese de cuerpo entero, de pie y con los brazos cruzados."
+                width="432"
+                height="577"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>La accesibilidad empieza por reconocer distintos cuerpos y formas de estar.</figcaption>
+            </figure>
+          </div>
         </section>
 
         <section className="process" aria-labelledby="proceso-title">
