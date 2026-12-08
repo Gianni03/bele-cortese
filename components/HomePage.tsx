@@ -7,6 +7,7 @@ import SocialLinks from "@/components/SocialLinks";
 
 const homeImageStyles = `
   .hero-art::before { display: none; }
+  .hero { padding-bottom: clamp(6rem, 8vw, 7rem); }
   .hero-ring {
     position: absolute;
     display: block;
@@ -21,7 +22,6 @@ const homeImageStyles = `
     left: 0;
     width: 100%;
     aspect-ratio: 1;
-    border-width: 3px;
     border-radius: 44% 56% 58% 42% / 41% 36% 64% 59%;
     color: var(--coral);
   }
@@ -30,7 +30,6 @@ const homeImageStyles = `
     left: 4%;
     width: 92%;
     aspect-ratio: 1;
-    border-width: 1.5px;
     border-radius: 58% 42% 39% 61% / 55% 62% 38% 45%;
     color: var(--cream);
     opacity: .85;
@@ -40,8 +39,6 @@ const homeImageStyles = `
     left: -8%;
     width: 116%;
     aspect-ratio: 1;
-    border-width: 1px;
-    border-style: dashed;
     border-radius: 39% 61% 64% 36% / 62% 43% 57% 38%;
     color: var(--neon);
     opacity: .7;
@@ -51,7 +48,6 @@ const homeImageStyles = `
     left: -3%;
     width: 106%;
     aspect-ratio: 1;
-    border-width: 2px;
     border-radius: 61% 39% 47% 53% / 37% 59% 41% 63%;
     color: var(--fuchsia);
     opacity: .9;
@@ -67,17 +63,21 @@ const homeImageStyles = `
     0%, 100% { scale: .98; }
     50% { scale: 1.03; }
   }
+  @keyframes hero-ring-width {
+    0%, 100% { border-width: 2px; }
+    50% { border-width: 10px; }
+  }
   body.motion-enabled .hero-ring--coral {
-    animation: hero-ring-spin 34s linear infinite, hero-ring-sway 9s ease-in-out infinite;
+    animation: hero-ring-spin 34s linear infinite, hero-ring-sway 9s ease-in-out infinite, hero-ring-width 6s ease-in-out infinite;
   }
   body.motion-enabled .hero-ring--cream {
-    animation: hero-ring-spin 28s linear infinite reverse, hero-ring-breathe 7s ease-in-out infinite;
+    animation: hero-ring-spin 28s linear infinite reverse, hero-ring-breathe 7s ease-in-out infinite, hero-ring-width 7s ease-in-out -1s infinite;
   }
   body.motion-enabled .hero-ring--neon {
-    animation: hero-ring-spin 22s linear infinite, hero-ring-sway 11s ease-in-out -3s infinite;
+    animation: hero-ring-spin 22s linear infinite, hero-ring-sway 11s ease-in-out -3s infinite, hero-ring-width 5s ease-in-out -2s infinite;
   }
   body.motion-enabled .hero-ring--fuchsia {
-    animation: hero-ring-spin 38s linear infinite reverse, hero-ring-breathe 8s ease-in-out -2s infinite;
+    animation: hero-ring-spin 38s linear infinite reverse, hero-ring-breathe 8s ease-in-out -2s infinite, hero-ring-width 8s ease-in-out -3s infinite;
   }
   .hero-portrait-frame {
     width: min(96%, 460px);
@@ -92,7 +92,7 @@ const homeImageStyles = `
     .hero-portrait-frame { width: min(88%, 300px); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-ring { animation: none !important; }
+    .hero-ring { animation: none !important; border-width: 2px !important; }
   }
 `;
 
