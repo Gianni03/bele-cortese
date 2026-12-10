@@ -128,23 +128,17 @@ const homeImageStyles = `
     grid-template-areas:
       "guard guard"
       "title title"
-      "divider divider"
       "description list"
       "label label"
       "cta cta";
   }
-  .orbit-card-divider {
-    grid-area: divider;
-    width: 100%;
-    height: 2px;
-    border-radius: 999px;
-    background: var(--divider-color, var(--coral));
-    opacity: .9;
+  .expanded-clinic .expanded-guard { --guard-color: var(--coral); }
+  .expanded-access .expanded-guard { --guard-color: var(--petrol); }
+  .expanded-training .expanded-guard { --guard-color: var(--fuchsia); }
+  .expanded-welove .expanded-guard {
+    --guard-color: linear-gradient(90deg, var(--coral), var(--gold), var(--neon), #078A3C, #2649D8, #A600A6);
   }
-  .expanded-clinic { --divider-color: var(--coral); }
-  .expanded-access { --divider-color: var(--petrol); }
-  .expanded-training { --divider-color: var(--fuchsia); }
-  .expanded-welove { --divider-color: var(--fuchsia); }
+  .expanded-guard { background: var(--guard-color); }
   .orbit-card .card-cta { width: fit-content; min-width: 12rem; margin-inline: auto; }
   .sphere { padding-bottom: 1.8rem; }
   .sphere-open {
@@ -193,7 +187,7 @@ const homeImageStyles = `
     .orbit-card {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto 0 auto auto auto auto 1fr;
-      grid-template-areas: "guard" "title" "divider" "description" "list" "label" "cta";
+      grid-template-areas: "guard" "title" "description" "list" "label" "cta";
       gap: .55rem;
       padding: 5.5rem 3rem 2rem;
     }
@@ -388,7 +382,7 @@ function getCardStyles(trigger: HTMLButtonElement, name: string) {
   const stage = trigger.closest<HTMLElement>(".orbit-stage");
   const stageRect = stage?.getBoundingClientRect();
   const width = Math.min(560, window.innerWidth - 32);
-  const height = Math.min(400, window.innerHeight - 140);
+  const height = Math.min(480, window.innerHeight - 140);
   const targetCenterX = stageRect ? stageRect.left + stageRect.width / 2 : window.innerWidth / 2;
   const targetCenterY = stageRect ? stageRect.top + stageRect.height / 2 : window.innerHeight / 2;
   const left = Math.max(16, Math.min(targetCenterX - width / 2, window.innerWidth - width - 16));
@@ -833,7 +827,7 @@ export default function HomePage() {
                 inert={openSphere !== area.name}
                 style={openSphere === area.name ? cardStyle ?? undefined : undefined}
               >
-                {area.guard ? <div className="expanded-guard" aria-hidden="true" /> : null}
+                <div className="expanded-guard" aria-hidden="true" />
                 <svg
                   className="orbit-card-title-curve"
                   viewBox="0 0 560 100"
@@ -856,7 +850,6 @@ export default function HomePage() {
                   </text>
                 </svg>
                 <h3 id={`orbit-card-${area.name}-title`} className="visually-hidden">{area.title}</h3>
-                <div className="orbit-card-divider" aria-hidden="true" />
                 <p>{area.description}</p>
                 <ul className="card-list">
                   {area.items.map((item) => <li key={item}>{item}</li>)}
