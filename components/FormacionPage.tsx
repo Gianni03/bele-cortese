@@ -1,6 +1,7 @@
 import { pages } from "@/content/pages";
 import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
+import SiteCredit from "@/components/SiteCredit";
 import SocialLinks from "@/components/SocialLinks";
 import { faqsByPage } from "@/lib/faqs";
 
@@ -167,6 +168,7 @@ export default function FormacionPage() {
               <a href="/privacidad">Privacidad</a>
               <SocialLinks />
             </nav>
+            <SiteCredit />
           </div>
         </footer>
       </main>

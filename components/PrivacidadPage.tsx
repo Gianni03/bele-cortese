@@ -1,5 +1,6 @@
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
+import SiteCredit from "@/components/SiteCredit";
 import SocialLinks from "@/components/SocialLinks";
 import { siteEmail, siteHours, siteLanguages, sitePhone, siteWhatsApp } from "@/lib/metadata";
 
@@ -156,6 +157,7 @@ export default function PrivacidadPage() {
               <a href="#privacidad">Privacidad</a>
               <SocialLinks />
             </nav>
+            <SiteCredit />
           </div>
         </footer>
       </main>

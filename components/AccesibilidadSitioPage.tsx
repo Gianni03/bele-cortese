@@ -3,6 +3,7 @@ import { FaqList } from "@/components/FaqList";
 import { sitePhone } from "@/lib/metadata";
 import { faqsByPage } from "@/lib/faqs";
 import SiteNav from "@/components/SiteNav";
+import SiteCredit from "@/components/SiteCredit";
 import SocialLinks from "@/components/SocialLinks";
 
 export default function AccesibilidadSitioPage() {
@@ -115,6 +116,7 @@ export default function AccesibilidadSitioPage() {
               <a href="/privacidad">Privacidad</a>
               <SocialLinks />
             </nav>
+            <SiteCredit />
           </div>
         </footer>
       </main>

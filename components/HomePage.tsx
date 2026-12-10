@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
+import SiteCredit from "@/components/SiteCredit";
 import SocialLinks from "@/components/SocialLinks";
 
 const homeImageStyles = `
@@ -927,6 +928,7 @@ export default function HomePage() {
               <a href="/privacidad">Privacidad</a>
               <SocialLinks />
             </nav>
+            <SiteCredit />
           </div>
         </footer>
       </main>

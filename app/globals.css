@@ -186,3 +186,21 @@ header.topbar .brand .brand-role {
     justify-self: start;
   }
 }
+
+.site-credit {
+  margin: .8rem 0 0;
+  color: #A9B8B4;
+  font: 600 .72rem/1.4 var(--condensed);
+  letter-spacing: .04em;
+}
+
+.site-credit a {
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+.site-credit a:hover {
+  color: var(--neon);
+}

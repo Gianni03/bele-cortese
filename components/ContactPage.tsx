@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { pages } from "@/content/pages";
 import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
+import SiteCredit from "@/components/SiteCredit";
 import SocialLinks from "@/components/SocialLinks";
 import { faqsByPage } from "@/lib/faqs";
 import { siteHours, siteLanguages, sitePhone, siteWhatsApp } from "@/lib/metadata";
@@ -386,6 +387,7 @@ export default function ContactPage() {
             <nav className="footer-links" aria-label="Enlaces del sitio">
               <a href="/#inicio">Inicio</a><a href="/clinica">Clínica</a><a href="/accesibilidad-inclusion">Accesibilidad</a><a href="/formacion">Formación</a><a href="/we-love-to">We Love TO</a><a href="/trayectoria">Trayectoria</a><a href="#contacto">Contacto</a><a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a><a href="/privacidad">Privacidad</a><SocialLinks />
             </nav>
+            <SiteCredit />
           </div>
         </footer>
       </main>
