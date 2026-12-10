@@ -223,3 +223,25 @@ header.topbar .brand .brand-role {
   font: 600 .72rem/1.4 var(--condensed);
   letter-spacing: .04em;
 }
+
+.footer-zones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .8rem;
+  margin-top: .65rem;
+  color: #A9B8B4;
+  font: 600 .72rem/1.4 var(--condensed);
+  letter-spacing: .04em;
+}
+
+.footer-zones a {
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid #EDE4D166;
+}
+
+.footer-zones a:hover {
+  color: var(--neon);
+  border-bottom-color: var(--neon);
+}

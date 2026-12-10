@@ -2,6 +2,7 @@ import { pages } from "@/content/pages";
 import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
 import SiteCredit from "@/components/SiteCredit";
+import ClinicZoneLinks from "@/components/ClinicZoneLinks";
 import SocialLinks from "@/components/SocialLinks";
 import { faqsByPage } from "@/lib/faqs";
 import { siteEmail, siteHours, siteLanguages, sitePhone, siteWhatsApp } from "@/lib/metadata";
@@ -231,6 +232,7 @@ export default function ClinicaPage() {
               <a href="/privacidad">Privacidad</a>
               <SocialLinks />
             </nav>
+            <ClinicZoneLinks />
           </div>
         </footer>
         <SiteCredit />
