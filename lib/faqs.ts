@@ -10,7 +10,7 @@ export const faqsByPage = {
     {
       question: "¿A qué edades acompaña?",
       answer:
-        "A niñas, niños y adolescentes de 0 a 18 años. La evaluación de perfil sensorial en adultos es una oferta aparte y solo de evaluación.",
+        "Evaluación y tratamiento, de 0 a 18 años. En adultos, únicamente perfil sensorial, como evaluación.",
     },
     {
       question: "¿Dónde atiende?",
@@ -19,17 +19,22 @@ export const faqsByPage = {
     {
       question: "¿Cuál es la diferencia entre evaluación, tratamiento y tratamiento intensivo?",
       answer:
-        "La evaluación permite entender qué está pasando y qué apoyos tienen sentido. El tratamiento es un acompañamiento con objetivos, revisiones y un cierre acordado. El intensivo concentra el trabajo en un período para familias del interior.",
+        "La evaluación son cinco encuentros con entrevista familiar, observación cotidiana y exploración del procesamiento sensorial, la praxis y la motricidad; cierra con devolución, informe y objetivos. El tratamiento es semanal, con revisión cada seis meses y alta al cumplir objetivos. El intensivo son diez sesiones continuas para familias del interior.",
     },
     {
       question: "¿La integración sensorial es un servicio separado?",
       answer:
-        "No. La integración sensorial se presenta como un abordaje dentro de Terapia Ocupacional, no como un servicio independiente.",
+        "No. La integración sensorial es un abordaje dentro de Terapia Ocupacional. Modalidad, cobertura y honorarios son datos informativos, no servicios.",
+    },
+    {
+      question: "¿Qué incluye la alimentación?",
+      answer:
+        "Es un proceso propio de evaluación y tratamiento, con objetivos y tiempos claros. No es un complemento del tratamiento general.",
     },
     {
       question: "¿Atiende a personas adultas?",
       answer:
-        "Solo se ofrece evaluación de perfil sensorial en adultos, con alcance nacional. No se anuncia tratamiento para adultos.",
+        "Solo se ofrece evaluación de perfil sensorial en adultos, con informe. No se anuncia tratamiento para adultos.",
     },
     {
       question: "¿Cómo se inicia una consulta?",
@@ -39,7 +44,7 @@ export const faqsByPage = {
     {
       question: "¿El acompañamiento tiene un final?",
       answer:
-        "Sí. El tratamiento se organiza con objetivos, instancias de revisión y un cierre acordado.",
+        "Sí. El tratamiento se organiza con objetivos, revisión cada seis meses y alta al cumplirlos, con un cierre acordado.",
     },
   ],
   accesibilidad: [

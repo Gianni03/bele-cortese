@@ -92,37 +92,37 @@ export default function ClinicaPage() {
 
         <section className="section" aria-labelledby="servicios-title">
           <div className="section-head">
-            <p className="eyebrow">Puntos de partida</p>
+            <p className="eyebrow">Servicios de Clínica</p>
             <h2 id="servicios-title">Elegir por dónde empezar.</h2>
           </div>
           <div className="cards">
             <article className="card">
               <h3>Evaluación</h3>
-              <p>Para entender qué está pasando y qué apoyos tienen sentido.</p>
-              <p className="meta">Familias que buscan orientación</p>
+              <p>Cinco encuentros con entrevista familiar, observación en la vida cotidiana y exploración del procesamiento sensorial, la praxis y la motricidad. Cierra con devolución, informe escrito y objetivos acordados.</p>
+              <p className="meta">0 a 18 años · cinco encuentros</p>
             </article>
             <article className="card">
               <h3>Tratamiento</h3>
-              <p>Acompañamiento con objetivos, revisiones y un cierre acordado.</p>
-              <p className="meta">Proceso continuo</p>
+              <p>Frecuencia semanal, con inicio y fin definidos: revisión de objetivos cada seis meses y alta al cumplirlos. Incluye consultorio, escuela, plaza o club, y acompañamiento a la familia.</p>
+              <p className="meta">0 a 18 años · frecuencia semanal</p>
             </article>
             <article className="card">
               <h3>Tratamiento intensivo</h3>
-              <p>Para familias del interior que necesitan concentrar el trabajo en un período.</p>
-              <p className="meta">Formato con propósito propio</p>
+              <p>Diez sesiones continuas para familias del interior que no pueden sostener la frecuencia semanal. Mismo enfoque, en formato concentrado.</p>
+              <p className="meta">0 a 18 años · diez sesiones</p>
             </article>
             <article className="card">
               <h3>Alimentación</h3>
-              <p>Un espacio con identidad propia dentro del acompañamiento, con sus objetivos y tiempos.</p>
-              <p className="meta">Abordaje específico</p>
+              <p>Evaluación y tratamiento de la alimentación como proceso propio, con objetivos y tiempos claros. No es un complemento del tratamiento general.</p>
+              <p className="meta">0 a 18 años · proceso propio</p>
             </article>
             <article className="card">
               <h3>Perfil sensorial en adultos</h3>
-              <p>Evaluación, no tratamiento. Para personas adultas que buscan comprender su perfil sensorial.</p>
-              <p className="meta">Alcance nacional</p>
+              <p>Evaluación del procesamiento sensorial en adultos, con informe.</p>
+              <p className="meta">Solo evaluación en adultos</p>
             </article>
           </div>
-          <p className="note">La integración sensorial se presenta como abordaje dentro de Terapia Ocupacional, no como un servicio independiente.</p>
+          <p className="note">La integración sensorial es un abordaje dentro de Terapia Ocupacional, no un servicio aparte. Modalidad, cobertura y honorarios son datos informativos, no servicios.</p>
         </section>
 
         <section className="section clinic-gallery" aria-labelledby="espacio-title">
