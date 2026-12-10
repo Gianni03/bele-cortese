@@ -89,9 +89,9 @@ export const pageMetadata: Record<string, Metadata> = {
     path: "/",
   }),
   clinica: buildPageMetadata({
-    title: "Clínica",
+    title: "Clínica en Rosario, Roldán y Funes",
     description:
-      "Terapia Ocupacional de 0 a 18 años en Roldán, Funes y Rosario según zona y edad. Evaluación, tratamiento, intensivo, alimentación y perfil sensorial.",
+      "Terapia Ocupacional para niñas, niños y adolescentes en Rosario, Roldán y Funes. Familias de otras localidades pueden consultar por atención con viaje.",
     path: "/clinica/",
   }),
   accesibilidad: buildPageMetadata({

@@ -14,7 +14,12 @@ export const faqsByPage = {
     },
     {
       question: "¿Dónde atiende?",
-      answer: `Roldán es la base. Funes y Rosario se evalúan según zona y edad. La atención es de ${siteHours} y se puede consultar en español o italiano. La modalidad y la frecuencia se acuerdan en la primera conversación.`,
+      answer: `Roldán es la base. También se atiende en Funes y Rosario según zona y edad; Rosario es la referencia para familias que viajan desde otras localidades. La atención es de ${siteHours} y se puede consultar en español o italiano. La modalidad y la frecuencia se acuerdan en la primera conversación.`,
+    },
+    {
+      question: "¿Atienden familias de otras localidades?",
+      answer:
+        "Sí. Si tu familia puede viajar a Roldán, Funes o Rosario, escribinos con tu localidad, la edad de la persona y el motivo de consulta. Evaluamos la sede y la modalidad según zona y disponibilidad.",
     },
     {
       question: "¿Cuál es la diferencia entre evaluación, tratamiento y tratamiento intensivo?",
