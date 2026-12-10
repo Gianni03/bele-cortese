@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
@@ -106,6 +106,19 @@ const homeImageStyles = `
     box-shadow: 0 26px 70px #00000055;
   }
   .orbit-card { padding: 2rem 2.25rem; }
+  .sphere-open {
+    position: absolute;
+    top: .4rem;
+    right: .4rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font: 700 1.1rem/1 var(--label);
+    opacity: .95;
+  }
   .orbit-stage[data-open] .sphere:not([aria-expanded="true"]) {
     opacity: .45;
   }
@@ -332,7 +345,9 @@ function getCardStyles(trigger: HTMLButtonElement, name: string) {
     left,
     width,
     height,
-    borderRadius: "3rem 6rem 4rem 7rem / 5rem 3.5rem 7rem 4rem",
+    borderRadius: window.innerWidth <= 760
+      ? "2.5rem 5rem 2rem 5rem / 4rem 2.5rem 5rem 3rem"
+      : "5rem 9rem 4rem 10rem / 7rem 4rem 9rem 5rem",
     backgroundColor: cardFinalBackground[name],
   };
 
@@ -341,7 +356,6 @@ function getCardStyles(trigger: HTMLButtonElement, name: string) {
 
 export default function HomePage() {
   const [openSphere, setOpenSphere] = useState<string | null>(null);
-  const [pinned, setPinned] = useState(false);
   const [cardStyle, setCardStyle] = useState<CSSProperties | null>(null);
   const [isClosing, setIsClosing] = useState(false);
   const [cardSettled, setCardSettled] = useState(false);
@@ -354,8 +368,6 @@ export default function HomePage() {
   const taglineRef = useRef<HTMLSpanElement | null>(null);
   const cardCloseTimer = useRef<number | null>(null);
   const cardSettleTimer = useRef<number | null>(null);
-  const hoverCloseTimer = useRef<number | null>(null);
-  const suppressFocusOpen = useRef(false);
   const motionChoiceMade = useRef(false);
 
   useLayoutEffect(() => {
@@ -455,29 +467,9 @@ export default function HomePage() {
     };
   }, []);
 
-  const clearHoverClose = () => {
-    if (hoverCloseTimer.current !== null) window.clearTimeout(hoverCloseTimer.current);
-    hoverCloseTimer.current = null;
-  };
-
-  const scheduleClose = () => {
-    if (pinned) return;
-    clearHoverClose();
-    hoverCloseTimer.current = window.setTimeout(() => {
-      if (!openSphere || pinned) return;
-      const trigger = sphereRefs.current[openSphere];
-      const card = document.getElementById(`orbit-card-${openSphere}`);
-      const pointerOnActiveRegion = trigger?.matches(":hover") || card?.matches(":hover");
-      const focusInActiveRegion = trigger?.matches(":focus") || card?.contains(document.activeElement);
-      if (!pointerOnActiveRegion && !focusInActiveRegion) closeCard();
-    }, 260);
-  };
-
   const closeCard = (options: CloseOptions = {}) => {
     if (!openSphere) return;
-    clearHoverClose();
     const active = openSphere;
-    const trigger = sphereRefs.current[active];
     const hadFocus = cardRefs.current[active]?.contains(document.activeElement) ?? false;
     const shouldReturnFocus = options.returnFocus ?? hadFocus;
 
@@ -486,15 +478,6 @@ export default function HomePage() {
       cardSettleTimer.current = null;
     }
     setCardSettled(false);
-
-    if (!trigger) {
-      setOpenSphere(null);
-      setCardStyle(null);
-      setIsClosing(false);
-      return;
-    }
-
-    setPinned(false);
     setIsClosing(true);
 
     if (cardCloseTimer.current !== null) window.clearTimeout(cardCloseTimer.current);
@@ -504,27 +487,21 @@ export default function HomePage() {
       setIsClosing(false);
 
       if (shouldReturnFocus) {
-        suppressFocusOpen.current = true;
         sphereRefs.current[active]?.focus();
-        window.setTimeout(() => {
-          suppressFocusOpen.current = false;
-        }, 0);
       }
     }, 300);
   };
 
-  const openCard = (name: string, pin = false, focusCard = false) => {
+  const openCard = (name: string, focusCard = false) => {
     const trigger = sphereRefs.current[name];
     if (!trigger) return;
 
-    clearHoverClose();
     if (cardCloseTimer.current !== null) window.clearTimeout(cardCloseTimer.current);
     if (cardSettleTimer.current !== null) window.clearTimeout(cardSettleTimer.current);
 
     const { start, end } = getCardStyles(trigger, name);
     setIsClosing(false);
     setCardSettled(false);
-    setPinned(pin);
     setCardStyle(start);
     setOpenSphere(name);
 
@@ -575,19 +552,6 @@ export default function HomePage() {
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && openSphere) closeCard({ returnFocus: true });
-      if (["PageDown", "PageUp"].includes(event.key) && openSphere) closeCard();
-    };
-    const handleWheel = (event: WheelEvent) => {
-      if (!openSphere) return;
-      const target = event.target instanceof Element ? event.target : null;
-      const card = target?.closest<HTMLElement>("[data-orbit-card]");
-      if (!card || card.scrollHeight <= card.clientHeight) closeCard();
-    };
-    const handleTouchMove = (event: TouchEvent) => {
-      if (!openSphere) return;
-      const target = event.target instanceof Element ? event.target : null;
-      const card = target?.closest<HTMLElement>("[data-orbit-card]");
-      if (!card || card.scrollHeight <= card.clientHeight) closeCard();
     };
     const handleResize = () => {
       if (openSphere && window.innerWidth !== viewportWidth) closeCard();
@@ -596,26 +560,14 @@ export default function HomePage() {
 
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("wheel", handleWheel, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("resize", handleResize);
 
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("resize", handleResize);
     };
   }, [openSphere]);
-
-  const handleStageFocus = (event: FocusEvent<HTMLElement>) => {
-    if (suppressFocusOpen.current) return;
-    const target = event.target instanceof Element ? event.target.closest("[data-sphere]") : null;
-    if (target?.matches(":focus-visible")) {
-      openCard(target.getAttribute("data-sphere") || "", false, true);
-    }
-  };
 
   const contactHref = contactArea ? `/contacto?area=${contactArea}` : "/contacto";
 
@@ -783,7 +735,6 @@ export default function HomePage() {
             id="orbit-stage"
             aria-labelledby="orbit-caption"
             data-open={openSphere || undefined}
-            onFocus={handleStageFocus}
           >
             <svg className="orbit-path" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
               <SonarRing active={motionEnabled} />
@@ -800,15 +751,9 @@ export default function HomePage() {
                 aria-controls={`orbit-card-${area.name}`}
                 tabIndex={openSphere === area.name ? -1 : undefined}
                 inert={Boolean(openSphere && openSphere !== area.name)}
-                onPointerEnter={(event) => {
-                  if (openSphere === area.name) return;
-                  if (event.pointerType === "mouse" || event.pointerType === "pen") openCard(area.name, false);
-                }}
-                onPointerLeave={(event) => {
-                  if (event.pointerType === "mouse" || event.pointerType === "pen") scheduleClose();
-                }}
-                onClick={() => openCard(area.name, true)}
+                onClick={() => openCard(area.name)}
               >
+                <span className="sphere-open" aria-hidden="true">+</span>
                 <span className="sphere-label">{area.label}</span>
               </button>
             ))}
@@ -826,10 +771,6 @@ export default function HomePage() {
                 aria-hidden={openSphere !== area.name}
                 inert={openSphere !== area.name}
                 style={openSphere === area.name ? cardStyle ?? undefined : undefined}
-                onPointerEnter={clearHoverClose}
-                onPointerLeave={(event) => {
-                  if (event.pointerType === "mouse" || event.pointerType === "pen") scheduleClose();
-                }}
               >
                 {area.guard ? <div className="expanded-guard" aria-hidden="true" /> : null}
                 <p className="expanded-label">{area.eyebrow}</p>
