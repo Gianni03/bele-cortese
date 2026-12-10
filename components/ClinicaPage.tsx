@@ -54,8 +54,8 @@ export default function ClinicaPage() {
         <section className="hero dark" id="clinica" aria-labelledby="clinica-title">
           <div className="hero-copy">
             <p className="kicker">Clínica · Familias</p>
-            <h1 id="clinica-title">Terapia ocupacional para niñas, niños y adolescentes en Rosario, Roldán y Funes.</h1>
-            <p className="hero-lede">La base es Roldán; también atiendo en Funes y Rosario según zona y edad. Si tu familia vive en otra localidad y puede viajar, escribinos para evaluar la sede y la modalidad. Trabajo desde una mirada que integra desarrollo, sensorialidad y vida cotidiana, con objetivos claros, revisiones y un final acordado.</p>
+            <h1 id="clinica-title">Terapia ocupacional para niñas, niños y adolescentes.</h1>
+            <p className="hero-lede">Acompaño a niñas, niños y adolescentes de 0 a 18 años en Roldán, Funes y Rosario según zona y edad. Trabajo desde una mirada que integra desarrollo, sensorialidad y vida cotidiana, con objetivos claros, revisiones y un final acordado.</p>
             <div className="actions">
               <a className="btn btn-primary" href={siteWhatsApp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
