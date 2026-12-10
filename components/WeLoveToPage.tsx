@@ -97,7 +97,7 @@ export default function WeLoveToPage() {
               <p className="eyebrow">Estado de apertura</p>
               <span className="status-badge">En construcción · acceso temprano</span>
               <h2 id="estado-title">Una comunidad que se está armando.</h2>
-              <p>No se presenta como una membresía abierta ni se prometen funciones que todavía no existen. El acceso temprano se coordina por email. El precio y la fecha de apertura no están publicados.</p>
+              <p>Una comunidad pensada para terapeutas ocupacionales y estudiantes: supervisiones, intercambio de ideas, discusión de casos y encuentros entre colegas. Se está armando y el acceso temprano se coordina por email.</p>
             </div>
             <aside className="status-card">
               <h3>Para quién</h3>

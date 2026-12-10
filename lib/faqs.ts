@@ -140,12 +140,12 @@ export const faqsByPage = {
     {
       question: "¿Ya está abierta la membresía?",
       answer:
-        "No. No se presenta como una membresía abierta ni se prometen funciones que todavía no existen. El acceso temprano se coordina por email.",
+        "La comunidad está en construcción. Por ahora se ofrece acceso temprano, coordinado por email.",
     },
     {
       question: "¿Qué incluye?",
       answer:
-        "Supervisiones, materiales, encuentros en vivo y foro. La disponibilidad de cada espacio se confirma según el estado de la comunidad.",
+        "Supervisiones, intercambio de ideas, discusión de casos, materiales, encuentros en vivo y foro. La disponibilidad de cada espacio se confirma según el estado de la comunidad.",
     },
     {
       question: "¿Dónde funciona la comunidad?",
