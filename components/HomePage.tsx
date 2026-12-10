@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
 import SocialLinks from "@/components/SocialLinks";
@@ -67,6 +67,28 @@ const homeImageStyles = `
     0%, 100% { border-width: 2px; }
     50% { border-width: 10px; }
   }
+  @keyframes hero-line-sway {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+  }
+  .hero-wave {
+    display: none;
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 100%;
+    margin-left: -50vw;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .hero-wave path {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
   body.motion-enabled .hero-ring--coral {
     animation: hero-ring-spin 34s linear infinite, hero-ring-sway 9s ease-in-out infinite, hero-ring-width 6s ease-in-out infinite;
   }
@@ -83,21 +105,103 @@ const homeImageStyles = `
     width: min(96%, 460px);
     box-shadow: 0 26px 70px #00000055;
   }
+  .orbit-card { padding: 6.5rem 4.5rem 3rem; }
+  .orbit-card-title-curve {
+    position: absolute;
+    z-index: 2;
+    top: .35rem;
+    left: 0;
+    width: 100%;
+    height: 7rem;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .orbit-card-title-curve text {
+    fill: currentColor;
+    font-family: var(--label);
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+  }
+  .orbit-card {
+    grid-template-rows: auto 0 auto auto auto 1fr;
+    grid-template-areas:
+      "guard guard"
+      "title title"
+      "description list"
+      "label label"
+      "cta cta";
+  }
+  .expanded-clinic .expanded-guard { --guard-color: var(--coral); }
+  .expanded-access .expanded-guard { --guard-color: var(--petrol); }
+  .expanded-training .expanded-guard { --guard-color: var(--fuchsia); }
+  .expanded-welove .expanded-guard {
+    --guard-color: linear-gradient(90deg, var(--coral), var(--gold), var(--neon), #078A3C, #2649D8, #A600A6);
+  }
+  .expanded-guard { background: var(--guard-color); }
+  .orbit-card .card-cta { width: fit-content; min-width: 12rem; margin-inline: auto; }
+  .sphere { padding-bottom: 1.8rem; }
+  .sphere-open {
+    position: absolute;
+    z-index: 2;
+    bottom: .4rem;
+    left: 50%;
+    width: 2.4rem;
+    height: 2.4rem;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 700 1.7rem/1 var(--label);
+    opacity: .82;
+    transform: translateX(-50%);
+    transition: opacity .2s ease, color .2s ease, text-shadow .25s ease;
+  }
+  .sphere-clinic { --glow-rgb: 232 240 0; }
+  .sphere-access { --glow-rgb: 0 41 49; }
+  .sphere-training { --glow-rgb: 233 79 186; }
+  .sphere-welove { --glow-rgb: 232 240 0; }
+  .sphere:hover, .sphere:focus-visible {
+    animation-play-state: paused;
+  }
+  body.motion-enabled .sphere:hover,
+  body.motion-enabled .sphere:focus-visible {
+    animation-play-state: paused;
+  }
+  .sphere:hover .sphere-open, .sphere:focus-visible .sphere-open {
+    opacity: 1;
+    color: rgb(var(--glow-rgb));
+    text-shadow: 0 0 .35rem rgb(var(--glow-rgb) / .95), 0 0 .9rem rgb(var(--glow-rgb) / .75);
+  }
   .orbit-stage[data-open] .sphere:not([aria-expanded="true"]) {
     opacity: .45;
   }
   .hero-portrait { object-position: center 18%; }
   @media (max-width: 760px) {
-    .hero-ring--coral { width: 100%; }
-    .hero-ring--cream { width: 90%; }
-    .hero-ring--neon { width: 114%; }
-    .hero-ring--fuchsia { width: 104%; }
-    .hero-portrait-frame { width: min(88%, 300px); }
+    .hero { padding-bottom: 7.5rem; }
+    .hero-art { margin-top: 2rem; }
+    .hero-ring { display: none; }
+    .hero-wave { display: block; }
+    .sphere { padding-bottom: 1.15rem; }
+    .orbit-card {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 0 auto auto auto auto 1fr;
+      grid-template-areas: "guard" "title" "description" "list" "label" "cta";
+      gap: .55rem;
+      padding: 5.5rem 3rem 2rem;
+    }
+    .hero-portrait-frame { width: min(78%, 268px); translate: 0 2px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-ring { animation: none !important; border-width: 2px !important; }
   }
 `;
+
+const waveA = (y: number) =>
+  `M0,${y} C14,${y - 8} 26,${y + 8} 40,${y} S66,${y - 8} 80,${y} S94,${y + 8} 100,${y}`;
+const waveB = (y: number) =>
+  `M0,${y} C14,${y + 8} 26,${y - 8} 40,${y} S66,${y + 8} 80,${y} S94,${y - 8} 100,${y}`;
 
 type Area = {
   name: string;
@@ -275,12 +379,14 @@ const cardFinalBackground: Record<string, string> = {
 function getCardStyles(trigger: HTMLButtonElement, name: string) {
   const rect = trigger.getBoundingClientRect();
   const computed = getComputedStyle(trigger);
-  const width = Math.min(620, window.innerWidth - 32);
-  const height = Math.min(340, window.innerHeight - 120);
-  const centerX = rect.left + rect.width / 2;
-  const centerY = rect.top + rect.height / 2;
-  const left = Math.max(16, Math.min(centerX - width / 2, window.innerWidth - width - 16));
-  const top = Math.max(88, Math.min(centerY - height / 2, window.innerHeight - height - 16));
+  const stage = trigger.closest<HTMLElement>(".orbit-stage");
+  const stageRect = stage?.getBoundingClientRect();
+  const width = Math.min(560, window.innerWidth - 32);
+  const height = Math.min(480, window.innerHeight - 140);
+  const targetCenterX = stageRect ? stageRect.left + stageRect.width / 2 : window.innerWidth / 2;
+  const targetCenterY = stageRect ? stageRect.top + stageRect.height / 2 : window.innerHeight / 2;
+  const left = Math.max(16, Math.min(targetCenterX - width / 2, window.innerWidth - width - 16));
+  const top = Math.max(88, Math.min(targetCenterY - height / 2, window.innerHeight - height - 16));
 
   const start: CSSProperties = {
     top: rect.top,
@@ -296,7 +402,7 @@ function getCardStyles(trigger: HTMLButtonElement, name: string) {
     left,
     width,
     height,
-    borderRadius: "0.9rem",
+    borderRadius: "47% 53% 45% 55% / 53% 45% 55% 47%",
     backgroundColor: cardFinalBackground[name],
   };
 
@@ -305,7 +411,6 @@ function getCardStyles(trigger: HTMLButtonElement, name: string) {
 
 export default function HomePage() {
   const [openSphere, setOpenSphere] = useState<string | null>(null);
-  const [pinned, setPinned] = useState(false);
   const [cardStyle, setCardStyle] = useState<CSSProperties | null>(null);
   const [isClosing, setIsClosing] = useState(false);
   const [cardSettled, setCardSettled] = useState(false);
@@ -318,8 +423,6 @@ export default function HomePage() {
   const taglineRef = useRef<HTMLSpanElement | null>(null);
   const cardCloseTimer = useRef<number | null>(null);
   const cardSettleTimer = useRef<number | null>(null);
-  const hoverCloseTimer = useRef<number | null>(null);
-  const suppressFocusOpen = useRef(false);
   const motionChoiceMade = useRef(false);
 
   useLayoutEffect(() => {
@@ -419,29 +522,9 @@ export default function HomePage() {
     };
   }, []);
 
-  const clearHoverClose = () => {
-    if (hoverCloseTimer.current !== null) window.clearTimeout(hoverCloseTimer.current);
-    hoverCloseTimer.current = null;
-  };
-
-  const scheduleClose = () => {
-    if (pinned) return;
-    clearHoverClose();
-    hoverCloseTimer.current = window.setTimeout(() => {
-      if (!openSphere || pinned) return;
-      const trigger = sphereRefs.current[openSphere];
-      const card = document.getElementById(`orbit-card-${openSphere}`);
-      const pointerOnActiveRegion = trigger?.matches(":hover") || card?.matches(":hover");
-      const focusInActiveRegion = trigger?.matches(":focus") || card?.contains(document.activeElement);
-      if (!pointerOnActiveRegion && !focusInActiveRegion) closeCard();
-    }, 260);
-  };
-
   const closeCard = (options: CloseOptions = {}) => {
     if (!openSphere) return;
-    clearHoverClose();
     const active = openSphere;
-    const trigger = sphereRefs.current[active];
     const hadFocus = cardRefs.current[active]?.contains(document.activeElement) ?? false;
     const shouldReturnFocus = options.returnFocus ?? hadFocus;
 
@@ -450,15 +533,6 @@ export default function HomePage() {
       cardSettleTimer.current = null;
     }
     setCardSettled(false);
-
-    if (!trigger) {
-      setOpenSphere(null);
-      setCardStyle(null);
-      setIsClosing(false);
-      return;
-    }
-
-    setPinned(false);
     setIsClosing(true);
 
     if (cardCloseTimer.current !== null) window.clearTimeout(cardCloseTimer.current);
@@ -468,27 +542,21 @@ export default function HomePage() {
       setIsClosing(false);
 
       if (shouldReturnFocus) {
-        suppressFocusOpen.current = true;
         sphereRefs.current[active]?.focus();
-        window.setTimeout(() => {
-          suppressFocusOpen.current = false;
-        }, 0);
       }
     }, 300);
   };
 
-  const openCard = (name: string, pin = false, focusCard = false) => {
+  const openCard = (name: string, focusCard = false) => {
     const trigger = sphereRefs.current[name];
     if (!trigger) return;
 
-    clearHoverClose();
     if (cardCloseTimer.current !== null) window.clearTimeout(cardCloseTimer.current);
     if (cardSettleTimer.current !== null) window.clearTimeout(cardSettleTimer.current);
 
     const { start, end } = getCardStyles(trigger, name);
     setIsClosing(false);
     setCardSettled(false);
-    setPinned(pin);
     setCardStyle(start);
     setOpenSphere(name);
 
@@ -539,19 +607,6 @@ export default function HomePage() {
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && openSphere) closeCard({ returnFocus: true });
-      if (["PageDown", "PageUp"].includes(event.key) && openSphere) closeCard();
-    };
-    const handleWheel = (event: WheelEvent) => {
-      if (!openSphere) return;
-      const target = event.target instanceof Element ? event.target : null;
-      const card = target?.closest<HTMLElement>("[data-orbit-card]");
-      if (!card || card.scrollHeight <= card.clientHeight) closeCard();
-    };
-    const handleTouchMove = (event: TouchEvent) => {
-      if (!openSphere) return;
-      const target = event.target instanceof Element ? event.target : null;
-      const card = target?.closest<HTMLElement>("[data-orbit-card]");
-      if (!card || card.scrollHeight <= card.clientHeight) closeCard();
     };
     const handleResize = () => {
       if (openSphere && window.innerWidth !== viewportWidth) closeCard();
@@ -560,26 +615,14 @@ export default function HomePage() {
 
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("wheel", handleWheel, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("resize", handleResize);
 
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("resize", handleResize);
     };
   }, [openSphere]);
-
-  const handleStageFocus = (event: FocusEvent<HTMLElement>) => {
-    if (suppressFocusOpen.current) return;
-    const target = event.target instanceof Element ? event.target.closest("[data-sphere]") : null;
-    if (target?.matches(":focus-visible")) {
-      openCard(target.getAttribute("data-sphere") || "", false, true);
-    }
-  };
 
   const contactHref = contactArea ? `/contacto?area=${contactArea}` : "/contacto";
 
@@ -650,6 +693,75 @@ export default function HomePage() {
             <span className="hero-ring hero-ring--fuchsia" aria-hidden="true" />
             <span className="hero-ring hero-ring--coral" aria-hidden="true" />
             <span className="hero-ring hero-ring--cream" aria-hidden="true" />
+            <svg className="hero-wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d={waveA(19)} stroke="var(--coral)">
+                {motionEnabled ? (
+                  <>
+                    <animate
+                      attributeName="d"
+                      dur="8s"
+                      repeatCount="indefinite"
+                      calcMode="spline"
+                      keyTimes="0;0.5;1"
+                      keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+                      values={`${waveA(19)};${waveB(19)};${waveA(19)}`}
+                    />
+                    <animate attributeName="stroke-width" dur="6s" repeatCount="indefinite" values="2;10;2" />
+                  </>
+                ) : null}
+              </path>
+              <path d={waveA(39)} stroke="var(--cream)">
+                {motionEnabled ? (
+                  <>
+                    <animate
+                      attributeName="d"
+                      dur="10s"
+                      begin="-1s"
+                      repeatCount="indefinite"
+                      calcMode="spline"
+                      keyTimes="0;0.5;1"
+                      keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+                      values={`${waveA(39)};${waveB(39)};${waveA(39)}`}
+                    />
+                    <animate attributeName="stroke-width" dur="7s" begin="-1s" repeatCount="indefinite" values="2;10;2" />
+                  </>
+                ) : null}
+              </path>
+              <path d={waveA(59)} stroke="var(--neon)">
+                {motionEnabled ? (
+                  <>
+                    <animate
+                      attributeName="d"
+                      dur="9s"
+                      begin="-2s"
+                      repeatCount="indefinite"
+                      calcMode="spline"
+                      keyTimes="0;0.5;1"
+                      keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+                      values={`${waveA(59)};${waveB(59)};${waveA(59)}`}
+                    />
+                    <animate attributeName="stroke-width" dur="5s" begin="-2s" repeatCount="indefinite" values="2;10;2" />
+                  </>
+                ) : null}
+              </path>
+              <path d={waveA(79)} stroke="var(--fuchsia)">
+                {motionEnabled ? (
+                  <>
+                    <animate
+                      attributeName="d"
+                      dur="11s"
+                      begin="-3s"
+                      repeatCount="indefinite"
+                      calcMode="spline"
+                      keyTimes="0;0.5;1"
+                      keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+                      values={`${waveA(79)};${waveB(79)};${waveA(79)}`}
+                    />
+                    <animate attributeName="stroke-width" dur="8s" begin="-3s" repeatCount="indefinite" values="2;10;2" />
+                  </>
+                ) : null}
+              </path>
+            </svg>
             <div className="hero-portrait-frame">
               <img
                 className="hero-portrait"
@@ -678,7 +790,6 @@ export default function HomePage() {
             id="orbit-stage"
             aria-labelledby="orbit-caption"
             data-open={openSphere || undefined}
-            onFocus={handleStageFocus}
           >
             <svg className="orbit-path" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
               <SonarRing active={motionEnabled} />
@@ -695,15 +806,9 @@ export default function HomePage() {
                 aria-controls={`orbit-card-${area.name}`}
                 tabIndex={openSphere === area.name ? -1 : undefined}
                 inert={Boolean(openSphere && openSphere !== area.name)}
-                onPointerEnter={(event) => {
-                  if (openSphere === area.name) return;
-                  if (event.pointerType === "mouse" || event.pointerType === "pen") openCard(area.name, false);
-                }}
-                onPointerLeave={(event) => {
-                  if (event.pointerType === "mouse" || event.pointerType === "pen") scheduleClose();
-                }}
-                onClick={() => openCard(area.name, true)}
+                onClick={() => openCard(area.name)}
               >
+                <span className="sphere-open" aria-hidden="true">+</span>
                 <span className="sphere-label">{area.label}</span>
               </button>
             ))}
@@ -721,18 +826,35 @@ export default function HomePage() {
                 aria-hidden={openSphere !== area.name}
                 inert={openSphere !== area.name}
                 style={openSphere === area.name ? cardStyle ?? undefined : undefined}
-                onPointerEnter={clearHoverClose}
-                onPointerLeave={(event) => {
-                  if (event.pointerType === "mouse" || event.pointerType === "pen") scheduleClose();
-                }}
               >
-                {area.guard ? <div className="expanded-guard" aria-hidden="true" /> : null}
-                <p className="expanded-label">{area.eyebrow}</p>
-                <h3 id={`orbit-card-${area.name}-title`}>{area.title}</h3>
+                <div className="expanded-guard" aria-hidden="true" />
+                <svg
+                  className="orbit-card-title-curve"
+                  viewBox="0 0 560 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    id={`orbit-title-path-${area.name}`}
+                    d="M 58 82 C 158 20, 402 20, 502 82"
+                    fill="none"
+                  />
+                  <text
+                    fontSize={area.title.length > 30 ? 20 : 24}
+                    textAnchor="middle"
+                  >
+                    <textPath href={`#orbit-title-path-${area.name}`} startOffset="50%">
+                      {area.title.toUpperCase()}
+                    </textPath>
+                  </text>
+                </svg>
+                <h3 id={`orbit-card-${area.name}-title`} className="visually-hidden">{area.title}</h3>
                 <p>{area.description}</p>
                 <ul className="card-list">
                   {area.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
+                <p className="expanded-label">{area.eyebrow}</p>
                 <a className="card-cta" href={area.href}>Ingresar</a>
               </article>
             ))}
