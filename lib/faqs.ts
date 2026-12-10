@@ -156,28 +156,6 @@ export const faqsByPage = {
       answer: "El precio y la fecha de apertura no están publicados.",
     },
   ],
-  trayectoria: [
-    {
-      question: "¿Quién es María Belén Cortese?",
-      answer:
-        "Es licenciada en Terapia Ocupacional, con más de 20 años de experiencia en neurodesarrollo, integración sensorial, neurodiversidad e inclusión. Su trabajo reúne práctica clínica, gestión institucional, coordinación de equipos, accesibilidad y formación.",
-    },
-    {
-      question: "¿Cómo se verifican las credenciales?",
-      answer:
-        "La formación y la experiencia institucional se publican con autorización y contexto. No se publican datos de residentes, pacientes, clientes ni proyectos confidenciales.",
-    },
-    {
-      question: "¿Se publican métricas o nombres de proyectos?",
-      answer:
-        "No se publican métricas, premios ni resultados. Solo se nombran instituciones cuando existe autorización; los proyectos alcanzados por confidencialidad se publican cuando la institución los anuncie.",
-    },
-    {
-      question: "¿Dónde se ven las áreas de trabajo?",
-      answer:
-        "En las páginas de Clínica, Accesibilidad e inclusión, Formación y experiencias, y We Love TO.",
-    },
-  ],
   contacto: [
     {
       question: "¿Qué canal uso para una consulta clínica?",

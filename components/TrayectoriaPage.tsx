@@ -1,9 +1,7 @@
 import { pages } from "@/content/pages";
-import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
 import SiteCredit from "@/components/SiteCredit";
 import SocialLinks from "@/components/SocialLinks";
-import { faqsByPage } from "@/lib/faqs";
 
 export default function TrayectoriaPage() {
   return (
@@ -110,7 +108,6 @@ export default function TrayectoriaPage() {
           <div className="section-head">
             <p className="eyebrow">Experiencia</p>
             <h2 id="experiencia-title">Instituciones, equipos y proyectos.</h2>
-            <p>Una selección de experiencias autorizadas para publicar. No se incluyen datos de residentes, pacientes, clientes ni proyectos confidenciales.</p>
           </div>
           <div className="cards cards--two">
             <article className="card">
@@ -134,15 +131,6 @@ export default function TrayectoriaPage() {
               <p>Diseño criterios de accesibilidad y acompaño equipos de producción desde la planificación hasta la ejecución. En la Patagonia participo del diseño de programas de inclusión a través del deporte adaptado, que combinan arte, movimiento, deporte e integración sensorial.</p>
             </article>
           </div>
-          <p className="note">Licenciada en Terapia Ocupacional. La experiencia institucional se publica con autorización y contexto.</p>
-        </section>
-
-        <section className="section" aria-labelledby="faq-title">
-          <div className="section-head">
-            <p className="eyebrow">Preguntas frecuentes</p>
-            <h2 id="faq-title">Sobre la trayectoria y la información pública.</h2>
-          </div>
-          <FaqList items={faqsByPage.trayectoria} />
         </section>
 
         <footer className="site-footer">
