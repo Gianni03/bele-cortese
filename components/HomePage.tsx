@@ -230,7 +230,7 @@ const areas: Area[] = [
     title: "Acompañamiento en Terapia Ocupacional",
     description: "Para niñas, niños y adolescentes. Con objetivos claros y participación en los entornos cotidianos.",
     items: ["Evaluación", "Tratamiento", "Tratamiento intensivo", "Alimentación", "Perfil sensorial en adultos"],
-    href: "/clinica",
+    href: "/clinica/",
   },
   {
     name: "access",
@@ -242,7 +242,7 @@ const areas: Area[] = [
     title: "Accesibilidad e inclusión",
     description: "Para organizaciones deportivas, culturales y organismos públicos.",
     items: ["Diagnóstico y criterios", "Acompañamiento en producción", "Inclusión laboral"],
-    href: "/accesibilidad-inclusion",
+    href: "/accesibilidad-inclusion/",
   },
   {
     name: "training",
@@ -254,7 +254,7 @@ const areas: Area[] = [
     title: "Formación y experiencias",
     description: "Propuestas para escuelas, equipos, instituciones y familias.",
     items: ["Conferencias", "Talleres y jornadas", "Programas", "Encuentros"],
-    href: "/formacion",
+    href: "/formacion/",
   },
   {
     name: "welove",
@@ -266,7 +266,7 @@ const areas: Area[] = [
     title: "We Love TO",
     description: "Supervisión y comunidad para terapeutas ocupacionales y estudiantes de Latinoamérica.",
     items: ["Supervisiones", "Materiales", "Encuentros en vivo", "Foro"],
-    href: "/we-love-to",
+    href: "/we-love-to/",
     guard: true,
   },
 ];
@@ -626,7 +626,7 @@ export default function HomePage() {
     };
   }, [openSphere]);
 
-  const contactHref = contactArea ? `/contacto?area=${contactArea}` : "/contacto";
+  const contactHref = contactArea ? `/contacto/?area=${contactArea}` : "/contacto/";
 
   const motionToggle = (
     <>

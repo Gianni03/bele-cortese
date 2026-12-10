@@ -6,11 +6,11 @@ type NavKey = "inicio" | "clinica" | "accesibilidad" | "formacion" | "welove" | 
 
 const links: Array<{ key: NavKey; href: string; label: string }> = [
   { key: "inicio", href: "/", label: "Inicio" },
-  { key: "clinica", href: "/clinica", label: "Clínica" },
-  { key: "accesibilidad", href: "/accesibilidad-inclusion", label: "Accesibilidad" },
-  { key: "formacion", href: "/formacion", label: "Formación" },
-  { key: "welove", href: "/we-love-to", label: "We Love TO" },
-  { key: "contacto", href: "/contacto", label: "Contacto" },
+  { key: "clinica", href: "/clinica/", label: "Clínica" },
+  { key: "accesibilidad", href: "/accesibilidad-inclusion/", label: "Accesibilidad" },
+  { key: "formacion", href: "/formacion/", label: "Formación" },
+  { key: "welove", href: "/we-love-to/", label: "We Love TO" },
+  { key: "contacto", href: "/contacto/", label: "Contacto" },
 ];
 
 export default function SiteNav({ active, motion }: { active?: NavKey; motion?: ReactNode }) {
