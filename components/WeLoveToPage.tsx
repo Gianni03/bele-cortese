@@ -146,9 +146,9 @@ export default function WeLoveToPage() {
               <a href="/privacidad">Privacidad</a>
               <SocialLinks />
             </nav>
-            <SiteCredit />
           </div>
         </footer>
+        <SiteCredit />
       </main>
     </>
   );

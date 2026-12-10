@@ -187,8 +187,20 @@ header.topbar .brand .brand-role {
   }
 }
 
+.site-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.2rem;
+  padding: 1rem max(1rem, calc((100% - 1120px) / 2));
+  background: var(--petrol);
+  color: #A9B8B4;
+  border-top: 1px solid #EDE4D12e;
+}
+
 .site-credit {
-  margin: .8rem 0 0;
+  margin: 0;
   color: #A9B8B4;
   font: 600 .72rem/1.4 var(--condensed);
   letter-spacing: .04em;
@@ -203,4 +215,11 @@ header.topbar .brand .brand-role {
 
 .site-credit a:hover {
   color: var(--neon);
+}
+
+.site-copyright {
+  margin: 0;
+  color: #A9B8B4;
+  font: 600 .72rem/1.4 var(--condensed);
+  letter-spacing: .04em;
 }

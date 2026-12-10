@@ -231,9 +231,9 @@ export default function ClinicaPage() {
               <a href="/privacidad">Privacidad</a>
               <SocialLinks />
             </nav>
-            <SiteCredit />
           </div>
         </footer>
+        <SiteCredit />
       </main>
     </>
   );

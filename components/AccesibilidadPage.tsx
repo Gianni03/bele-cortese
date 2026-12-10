@@ -196,9 +196,9 @@ export default function AccesibilidadPage() {
               <a href="/privacidad">Privacidad</a>
               <SocialLinks />
             </nav>
-            <SiteCredit />
           </div>
         </footer>
+        <SiteCredit />
       </main>
     </>
   );

@@ -877,7 +877,7 @@ export default function HomePage() {
             <div className="trust-copy">
               <p className="eyebrow">Trayectoria</p>
               <h2 id="trust-title">Una práctica que conecta clínica, accesibilidad y formación.</h2>
-              <p>María Belén Cortese es Terapeuta Ocupacional. Su trabajo reúne atención clínica, docencia, accesibilidad e inclusión, y acompañamiento a organizaciones. Las credenciales y la experiencia verificadas se publican en Trayectoria.</p>
+              <p>María Belén Cortese es Terapeuta Ocupacional. Su trabajo reúne atención clínica, docencia, accesibilidad e inclusión, y acompañamiento a organizaciones.</p>
               <a className="trust-link" href="/trayectoria">Conocer la trayectoria</a>
             </div>
             <aside className="trust-card">
@@ -893,7 +893,7 @@ export default function HomePage() {
             <div>
               <p className="eyebrow">Contacto</p>
               <h2 id="home-contact-title">Hablemos.</h2>
-              <p>Elegí el área y te llevamos al formulario correspondiente. Para una consulta clínica, WhatsApp sigue siendo el canal principal.</p>
+              <p>Elegí el área y te llevamos al formulario correspondiente.</p>
             </div>
             <div className="contact-home-actions">
               <label htmlFor="home-area">¿Sobre qué querés consultar?</label>
@@ -928,9 +928,9 @@ export default function HomePage() {
               <a href="/privacidad">Privacidad</a>
               <SocialLinks />
             </nav>
-            <SiteCredit />
           </div>
         </footer>
+        <SiteCredit />
       </main>
     </>
   );
