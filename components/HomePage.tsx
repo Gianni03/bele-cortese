@@ -123,6 +123,28 @@ const homeImageStyles = `
     letter-spacing: .045em;
     text-transform: uppercase;
   }
+  .orbit-card {
+    grid-template-rows: auto 0 auto auto auto 1fr;
+    grid-template-areas:
+      "guard guard"
+      "title title"
+      "divider divider"
+      "description list"
+      "label label"
+      "cta cta";
+  }
+  .orbit-card-divider {
+    grid-area: divider;
+    width: 100%;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--divider-color, var(--coral));
+    opacity: .9;
+  }
+  .expanded-clinic { --divider-color: var(--coral); }
+  .expanded-access { --divider-color: var(--petrol); }
+  .expanded-training { --divider-color: var(--fuchsia); }
+  .expanded-welove { --divider-color: var(--fuchsia); }
   .orbit-card .card-cta { width: fit-content; min-width: 12rem; margin-inline: auto; }
   .sphere { padding-bottom: 1.8rem; }
   .sphere-open {
@@ -170,7 +192,8 @@ const homeImageStyles = `
     .sphere { padding-bottom: 1.15rem; }
     .orbit-card {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "guard" "title" "description" "list" "label" "cta";
+      grid-template-rows: auto 0 auto auto auto auto 1fr;
+      grid-template-areas: "guard" "title" "divider" "description" "list" "label" "cta";
       gap: .55rem;
       padding: 5.5rem 3rem 2rem;
     }
@@ -833,6 +856,7 @@ export default function HomePage() {
                   </text>
                 </svg>
                 <h3 id={`orbit-card-${area.name}-title`} className="visually-hidden">{area.title}</h3>
+                <div className="orbit-card-divider" aria-hidden="true" />
                 <p>{area.description}</p>
                 <ul className="card-list">
                   {area.items.map((item) => <li key={item}>{item}</li>)}
