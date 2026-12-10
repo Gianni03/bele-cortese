@@ -105,7 +105,24 @@ const homeImageStyles = `
     width: min(96%, 460px);
     box-shadow: 0 26px 70px #00000055;
   }
-  .orbit-card { padding: 3.5rem 4.5rem; }
+  .orbit-card { padding: 6.5rem 4.5rem 3rem; }
+  .orbit-card-title-curve {
+    position: absolute;
+    z-index: 2;
+    top: .35rem;
+    left: 0;
+    width: 100%;
+    height: 7rem;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .orbit-card-title-curve text {
+    fill: currentColor;
+    font-family: var(--label);
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+  }
   .orbit-card .card-cta { width: fit-content; min-width: 12rem; margin-inline: auto; }
   .sphere { padding-bottom: 1.8rem; }
   .sphere-open {
@@ -155,7 +172,7 @@ const homeImageStyles = `
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "guard" "title" "description" "list" "label" "cta";
       gap: .55rem;
-      padding: 3rem;
+      padding: 5.5rem 3rem 2rem;
     }
     .hero-portrait-frame { width: min(78%, 268px); translate: 0 2px; }
   }
@@ -794,12 +811,33 @@ export default function HomePage() {
                 style={openSphere === area.name ? cardStyle ?? undefined : undefined}
               >
                 {area.guard ? <div className="expanded-guard" aria-hidden="true" /> : null}
-                <p className="expanded-label">{area.eyebrow}</p>
-                <h3 id={`orbit-card-${area.name}-title`}>{area.title}</h3>
+                <svg
+                  className="orbit-card-title-curve"
+                  viewBox="0 0 560 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    id={`orbit-title-path-${area.name}`}
+                    d="M 58 82 C 158 20, 402 20, 502 82"
+                    fill="none"
+                  />
+                  <text
+                    fontSize={area.title.length > 30 ? 20 : 24}
+                    textAnchor="middle"
+                  >
+                    <textPath href={`#orbit-title-path-${area.name}`} startOffset="50%">
+                      {area.title.toUpperCase()}
+                    </textPath>
+                  </text>
+                </svg>
+                <h3 id={`orbit-card-${area.name}-title`} className="visually-hidden">{area.title}</h3>
                 <p>{area.description}</p>
                 <ul className="card-list">
                   {area.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
+                <p className="expanded-label">{area.eyebrow}</p>
                 <a className="card-cta" href={area.href}>Ingresar</a>
               </article>
             ))}
