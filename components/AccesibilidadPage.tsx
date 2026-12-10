@@ -146,21 +146,6 @@ export default function AccesibilidadPage() {
           </div>
         </section>
 
-        <section className="section confidentiality" aria-labelledby="confidencialidad-title">
-          <div className="confidentiality-grid">
-            <div className="confidentiality-copy">
-              <p className="eyebrow">Experiencia y confidencialidad</p>
-              <h2 id="confidencialidad-title">La confianza también se diseña.</h2>
-              <p>La experiencia se muestra solo con autorización y contexto validado. No se publican nombres, escudos, fotos ni ciudades de proyectos reservados. La trayectoria verificable se presenta en Trayectoria, sin convertirla en una lista de clientes.</p>
-              <a href="/trayectoria">Conocer la trayectoria</a>
-            </div>
-            <aside className="confidentiality-card">
-              <h3>Antes de publicar</h3>
-              <p>El alcance y los permisos de imagen se acuerdan antes de publicar; no se incluyen datos que permitan identificar a una organización.</p>
-            </aside>
-          </div>
-        </section>
-
         <section className="section" aria-labelledby="faq-title">
           <div className="section-head">
             <p className="eyebrow">Preguntas frecuentes</p>
