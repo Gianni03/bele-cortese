@@ -879,7 +879,7 @@ export default function HomePage() {
               <p className="eyebrow">Trayectoria</p>
               <h2 id="trust-title">Una práctica que conecta clínica, accesibilidad y formación.</h2>
               <p>María Belén Cortese es Terapeuta Ocupacional. Su trabajo reúne atención clínica, docencia, accesibilidad e inclusión, y acompañamiento a organizaciones.</p>
-              <a className="trust-link" href="/trayectoria">Conocer la trayectoria</a>
+              <a className="trust-link" href="/trayectoria/">Conocer la trayectoria</a>
             </div>
             <aside className="trust-card">
               <p className="name">María Belén Cortese</p>
@@ -919,14 +919,14 @@ export default function HomePage() {
           </div>
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
-              <a href="/clinica">Clínica</a>
-              <a href="/accesibilidad-inclusion">Accesibilidad</a>
-              <a href="/formacion">Formación</a>
-              <a href="/we-love-to">We Love TO</a>
-              <a href="/trayectoria">Trayectoria</a>
-              <a href="/contacto">Contacto</a>
-              <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
-              <a href="/privacidad">Privacidad</a>
+              <a href="/clinica/">Clínica</a>
+              <a href="/accesibilidad-inclusion/">Accesibilidad</a>
+              <a href="/formacion/">Formación</a>
+              <a href="/we-love-to/">We Love TO</a>
+              <a href="/trayectoria/">Trayectoria</a>
+              <a href="/contacto/">Contacto</a>
+              <a href="/accesibilidad-del-sitio/">Accesibilidad del sitio</a>
+              <a href="/privacidad/">Privacidad</a>
               <SocialLinks />
             </nav>
             <ClinicZoneLinks />

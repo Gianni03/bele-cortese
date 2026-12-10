@@ -38,7 +38,7 @@ export default function CityClinicPage({ content }: { content: CityClinic }) {
             <p className="hero-lede">{content.lede}</p>
             <div className="actions">
               <a className="btn btn-primary" href={siteWhatsApp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a className="btn btn-ghost" href="/clinica">Ver Clínica</a>
+              <a className="btn btn-ghost" href="/clinica/">Ver Clínica</a>
             </div>
           </div>
           <div className="hero-art">
@@ -105,7 +105,7 @@ export default function CityClinicPage({ content }: { content: CityClinic }) {
             <h2 id={`${content.slug}-contacto-title`}>¿Empezamos por una conversación?</h2>
             <p>Contanos dónde vive la familia, la edad y el motivo general de consulta.</p>
           </div>
-          <a className="btn" href="/contacto?area=clinica">Ir a Contacto</a>
+          <a className="btn" href="/contacto/?area=clinica">Ir a Contacto</a>
         </section>
 
         <footer className="site-footer">
@@ -117,10 +117,10 @@ export default function CityClinicPage({ content }: { content: CityClinic }) {
           <div>
             <nav className="footer-links" aria-label="Enlaces utilitarios">
               <a href="/#inicio">Inicio</a>
-              <a href="/clinica">Clínica</a>
+              <a href="/clinica/">Clínica</a>
               <a href={`#clinica-${content.slug}`}>Atención en {content.city}</a>
-              <a href="/contacto?area=clinica">Contacto</a>
-              <a href="/privacidad">Privacidad</a>
+              <a href="/contacto/?area=clinica">Contacto</a>
+              <a href="/privacidad/">Privacidad</a>
               <SocialLinks />
             </nav>
             <ClinicZoneLinks />

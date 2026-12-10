@@ -137,14 +137,14 @@ export default function WeLoveToPage() {
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
               <a href="/#inicio">Inicio</a>
-              <a href="/clinica">Clínica</a>
-              <a href="/accesibilidad-inclusion">Accesibilidad</a>
-              <a href="/formacion">Formación</a>
+              <a href="/clinica/">Clínica</a>
+              <a href="/accesibilidad-inclusion/">Accesibilidad</a>
+              <a href="/formacion/">Formación</a>
               <a href="#welove">We Love TO</a>
-              <a href="/trayectoria">Trayectoria</a>
-              <a href="/contacto?area=welove">Contacto</a>
-              <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
-              <a href="/privacidad">Privacidad</a>
+              <a href="/trayectoria/">Trayectoria</a>
+              <a href="/contacto/?area=welove">Contacto</a>
+              <a href="/accesibilidad-del-sitio/">Accesibilidad del sitio</a>
+              <a href="/privacidad/">Privacidad</a>
               <SocialLinks />
             </nav>
             <ClinicZoneLinks />

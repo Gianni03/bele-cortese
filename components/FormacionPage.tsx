@@ -36,7 +36,7 @@ export default function FormacionPage() {
             <h1 id="training-title">Aprender, preguntar y probar otras formas.</h1>
             <p className="hero-lede">Conferencias, talleres, jornadas, programas y encuentros para escuelas, equipos, instituciones y familias. Cada propuesta se adapta al público y al momento.</p>
             <div className="actions">
-              <a className="btn btn-primary" href="/contacto?area=formacion">Consultar por una propuesta</a>
+              <a className="btn btn-primary" href="/contacto/?area=formacion">Consultar por una propuesta</a>
               <a className="btn btn-ghost" href="#formatos">Ver formatos</a>
             </div>
             <ul className="facts" aria-label="Públicos y alcance de la formación">
@@ -127,7 +127,7 @@ export default function FormacionPage() {
                 <li>Tema o formato de interés.</li>
                 <li>Fechas tentativas.</li>
               </ul>
-              <a className="btn" href="/contacto?area=formacion">Escribir por email</a>
+              <a className="btn" href="/contacto/?area=formacion">Escribir por email</a>
             </aside>
           </div>
         </section>
@@ -146,7 +146,7 @@ export default function FormacionPage() {
             <p>El email es el canal principal para consultas, propuestas y avisos de nuevas ediciones.</p>
             <small>Email: belencortese.to@gmail.com · Atención: 9 a 17 h · Español e italiano.</small>
           </div>
-          <a className="btn" href="/contacto?area=formacion">Escribir por email</a>
+          <a className="btn" href="/contacto/?area=formacion">Escribir por email</a>
         </section>
 
         <footer className="site-footer">
@@ -158,14 +158,14 @@ export default function FormacionPage() {
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
               <a href="/#inicio">Inicio</a>
-              <a href="/clinica">Clínica</a>
-              <a href="/accesibilidad-inclusion">Accesibilidad</a>
+              <a href="/clinica/">Clínica</a>
+              <a href="/accesibilidad-inclusion/">Accesibilidad</a>
               <a href="#formacion">Formación</a>
-              <a href="/we-love-to">We Love TO</a>
-              <a href="/trayectoria">Trayectoria</a>
-              <a href="/contacto?area=formacion">Contacto</a>
-              <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
-              <a href="/privacidad">Privacidad</a>
+              <a href="/we-love-to/">We Love TO</a>
+              <a href="/trayectoria/">Trayectoria</a>
+              <a href="/contacto/?area=formacion">Contacto</a>
+              <a href="/accesibilidad-del-sitio/">Accesibilidad del sitio</a>
+              <a href="/privacidad/">Privacidad</a>
               <SocialLinks />
             </nav>
             <ClinicZoneLinks />

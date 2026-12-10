@@ -48,7 +48,7 @@ export default function AccesibilidadPage() {
             <h1 id="access-title">Accesibilidad e inclusión para organizaciones.</h1>
             <p className="hero-lede">Acompaño organizaciones deportivas, culturales y organismos públicos a convertir la inclusión en decisiones concretas, desde el diagnóstico hasta la implementación.</p>
             <div className="actions">
-              <a className="btn btn-primary" href="/contacto?area=accesibilidad#contact-form">Contacto</a>
+              <a className="btn btn-primary" href="/contacto/?area=accesibilidad#contact-form">Contacto</a>
               <a className="btn btn-ghost" href="#formas">Ver formas de trabajo</a>
             </div>
             <ul className="facts" aria-label="Datos clave del trabajo con organizaciones">
@@ -160,7 +160,7 @@ export default function AccesibilidadPage() {
             <p>El email suele ser la vía preferida para organizaciones; también podés usar el formulario o WhatsApp.</p>
             <small>Email: belencortese.to@gmail.com · WhatsApp: {sitePhone} · Atención: 9 a 17 h.</small>
           </div>
-          <a className="btn" href="/contacto?area=accesibilidad">Ir a Contacto</a>
+          <a className="btn" href="/contacto/?area=accesibilidad">Ir a Contacto</a>
         </section>
 
         <footer className="site-footer">
@@ -172,14 +172,14 @@ export default function AccesibilidadPage() {
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
               <a href="/#inicio">Inicio</a>
-              <a href="/clinica">Clínica</a>
+              <a href="/clinica/">Clínica</a>
               <a href="#accesibilidad">Accesibilidad</a>
-              <a href="/formacion">Formación</a>
-              <a href="/we-love-to">We Love TO</a>
-              <a href="/trayectoria">Trayectoria</a>
-              <a href="/contacto?area=accesibilidad">Contacto</a>
-              <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
-              <a href="/privacidad">Privacidad</a>
+              <a href="/formacion/">Formación</a>
+              <a href="/we-love-to/">We Love TO</a>
+              <a href="/trayectoria/">Trayectoria</a>
+              <a href="/contacto/?area=accesibilidad">Contacto</a>
+              <a href="/accesibilidad-del-sitio/">Accesibilidad del sitio</a>
+              <a href="/privacidad/">Privacidad</a>
               <SocialLinks />
             </nav>
             <ClinicZoneLinks />

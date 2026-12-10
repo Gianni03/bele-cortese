@@ -134,7 +134,7 @@ export default function PrivacidadPage() {
 
               <h2 id="contacto-privacidad">Contacto</h2>
               <p>Para consultas sobre privacidad, usá el formulario de contacto con el área “Trayectoria o consulta general”, escribí a {siteEmail} o usá WhatsApp {sitePhone}. No hay un correo dedicado exclusivamente a privacidad.</p>
-              <p><a href="/contacto?area=general">Ir al formulario de contacto</a> · <a href="mailto:belencortese.to@gmail.com">{siteEmail}</a> · <a href={siteWhatsApp} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+              <p><a href="/contacto/?area=general">Ir al formulario de contacto</a> · <a href="mailto:belencortese.to@gmail.com">{siteEmail}</a> · <a href={siteWhatsApp} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
             </div>
           </div>
         </section>
@@ -148,13 +148,13 @@ export default function PrivacidadPage() {
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
               <a href="/#inicio">Inicio</a>
-              <a href="/clinica">Clínica</a>
-              <a href="/accesibilidad-inclusion">Accesibilidad</a>
-              <a href="/formacion">Formación</a>
-              <a href="/we-love-to">We Love TO</a>
-              <a href="/trayectoria">Trayectoria</a>
-              <a href="/contacto?area=general">Contacto</a>
-              <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
+              <a href="/clinica/">Clínica</a>
+              <a href="/accesibilidad-inclusion/">Accesibilidad</a>
+              <a href="/formacion/">Formación</a>
+              <a href="/we-love-to/">We Love TO</a>
+              <a href="/trayectoria/">Trayectoria</a>
+              <a href="/contacto/?area=general">Contacto</a>
+              <a href="/accesibilidad-del-sitio/">Accesibilidad del sitio</a>
               <a href="#privacidad">Privacidad</a>
               <SocialLinks />
             </nav>
