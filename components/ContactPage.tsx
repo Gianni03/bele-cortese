@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { pages } from "@/content/pages";
 import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
+import SiteCredit from "@/components/SiteCredit";
+import ClinicZoneLinks from "@/components/ClinicZoneLinks";
 import SocialLinks from "@/components/SocialLinks";
 import { faqsByPage } from "@/lib/faqs";
 import { siteHours, siteLanguages, sitePhone, siteWhatsApp } from "@/lib/metadata";
@@ -148,7 +150,7 @@ export default function ContactPage() {
               <p className="hero-lede">Podés usar el formulario, email o WhatsApp para cualquier área. Cada recorrido puede sugerir una vía preferida, pero ninguna consulta queda limitada a un canal. No envíes datos clínicos sensibles en formularios.</p>
               <div className="actions">
                 <a className="btn btn-primary" href="#canales">Ver canales</a>
-                <a className="btn btn-ghost" href="/privacidad">Privacidad</a>
+                <a className="btn btn-ghost" href="/privacidad/">Privacidad</a>
               </div>
             </div>
             <aside className="hero-card">
@@ -334,7 +336,7 @@ export default function ContactPage() {
                 <div className="field field-full">
                   <div className="checkbox">
                     <input id="contact-privacy" type="checkbox" name="privacy" required />
-                    <label htmlFor="contact-privacy">Acepto la <a href="/privacidad">política de privacidad</a> y el tratamiento de mis datos para responder esta consulta.</label>
+                    <label htmlFor="contact-privacy">Acepto la <a href="/privacidad/">política de privacidad</a> y el tratamiento de mis datos para responder esta consulta.</label>
                   </div>
                 </div>
               </div>
@@ -384,10 +386,12 @@ export default function ContactPage() {
           </div>
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
-              <a href="/#inicio">Inicio</a><a href="/clinica">Clínica</a><a href="/accesibilidad-inclusion">Accesibilidad</a><a href="/formacion">Formación</a><a href="/we-love-to">We Love TO</a><a href="/trayectoria">Trayectoria</a><a href="#contacto">Contacto</a><a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a><a href="/privacidad">Privacidad</a><SocialLinks />
+              <a href="/#inicio">Inicio</a><a href="/clinica/">Clínica</a><a href="/accesibilidad-inclusion/">Accesibilidad</a><a href="/formacion/">Formación</a><a href="/we-love-to/">We Love TO</a><a href="/trayectoria/">Trayectoria</a><a href="#contacto">Contacto</a><a href="/accesibilidad-del-sitio/">Accesibilidad del sitio</a><a href="/privacidad/">Privacidad</a><SocialLinks />
             </nav>
+            <ClinicZoneLinks />
           </div>
         </footer>
+        <SiteCredit />
       </main>
     </>
   );

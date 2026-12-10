@@ -3,6 +3,8 @@ import { FaqList } from "@/components/FaqList";
 import { sitePhone } from "@/lib/metadata";
 import { faqsByPage } from "@/lib/faqs";
 import SiteNav from "@/components/SiteNav";
+import SiteCredit from "@/components/SiteCredit";
+import ClinicZoneLinks from "@/components/ClinicZoneLinks";
 import SocialLinks from "@/components/SocialLinks";
 
 export default function AccesibilidadSitioPage() {
@@ -37,7 +39,7 @@ export default function AccesibilidadSitioPage() {
               <p className="hero-lede">Este espacio explica qué está implementado, cómo lo revisamos y cómo reportar una barrera. La base es WCAG 2.2 AA y se busca AAA donde sea viable; no se declara conformidad total.</p>
               <div className="actions">
                 <a className="btn btn-primary" href="#reportar">Reportar una barrera</a>
-                <a className="btn btn-ghost" href="/contacto?area=general">Contacto</a>
+                <a className="btn btn-ghost" href="/contacto/?area=general">Contacto</a>
               </div>
             </div>
             <aside className="hero-card">
@@ -83,7 +85,7 @@ export default function AccesibilidadSitioPage() {
           <div className="report-card">
             <h2 id="reportar-title">¿Encontraste una barrera?</h2>
             <p>Escribí por el canal de contacto con la página, la barrera encontrada y la tecnología que usás. Si podés, incluí el paso exacto donde ocurre.</p>
-            <a className="btn" href="/contacto?area=general">Ir a Contacto</a>
+            <a className="btn" href="/contacto/?area=general">Ir a Contacto</a>
             <p className="note" style={{ marginTop: ".8rem", background: "transparent", color: "#D9E2DF", borderLeftColor: "var(--neon)" }}>Usá el formulario de contacto, área general, o escribí a belencortese.to@gmail.com. También podés usar WhatsApp: {sitePhone}.</p>
           </div>
         </section>
@@ -105,18 +107,20 @@ export default function AccesibilidadSitioPage() {
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
               <a href="/#inicio">Inicio</a>
-              <a href="/clinica">Clínica</a>
-              <a href="/accesibilidad-inclusion">Accesibilidad</a>
-              <a href="/formacion">Formación</a>
-              <a href="/we-love-to">We Love TO</a>
-              <a href="/trayectoria">Trayectoria</a>
-              <a href="/contacto?area=general">Contacto</a>
+              <a href="/clinica/">Clínica</a>
+              <a href="/accesibilidad-inclusion/">Accesibilidad</a>
+              <a href="/formacion/">Formación</a>
+              <a href="/we-love-to/">We Love TO</a>
+              <a href="/trayectoria/">Trayectoria</a>
+              <a href="/contacto/?area=general">Contacto</a>
               <a href="#accesibilidad-sitio">Accesibilidad del sitio</a>
-              <a href="/privacidad">Privacidad</a>
+              <a href="/privacidad/">Privacidad</a>
               <SocialLinks />
             </nav>
+            <ClinicZoneLinks />
           </div>
         </footer>
+        <SiteCredit />
       </main>
     </>
   );

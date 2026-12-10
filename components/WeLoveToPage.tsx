@@ -1,6 +1,8 @@
 import { pages } from "@/content/pages";
 import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
+import SiteCredit from "@/components/SiteCredit";
+import ClinicZoneLinks from "@/components/ClinicZoneLinks";
 import SocialLinks from "@/components/SocialLinks";
 import { faqsByPage } from "@/lib/faqs";
 import { siteEmail } from "@/lib/metadata";
@@ -95,7 +97,7 @@ export default function WeLoveToPage() {
               <p className="eyebrow">Estado de apertura</p>
               <span className="status-badge">En construcción · acceso temprano</span>
               <h2 id="estado-title">Una comunidad que se está armando.</h2>
-              <p>No se presenta como una membresía abierta ni se prometen funciones que todavía no existen. El acceso temprano se coordina por email. El precio y la fecha de apertura no están publicados.</p>
+              <p>Una comunidad pensada para terapeutas ocupacionales y estudiantes: supervisiones, intercambio de ideas, discusión de casos y encuentros entre colegas.</p>
             </div>
             <aside className="status-card">
               <h3>Para quién</h3>
@@ -135,18 +137,20 @@ export default function WeLoveToPage() {
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
               <a href="/#inicio">Inicio</a>
-              <a href="/clinica">Clínica</a>
-              <a href="/accesibilidad-inclusion">Accesibilidad</a>
-              <a href="/formacion">Formación</a>
+              <a href="/clinica/">Clínica</a>
+              <a href="/accesibilidad-inclusion/">Accesibilidad</a>
+              <a href="/formacion/">Formación</a>
               <a href="#welove">We Love TO</a>
-              <a href="/trayectoria">Trayectoria</a>
-              <a href="/contacto?area=welove">Contacto</a>
-              <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
-              <a href="/privacidad">Privacidad</a>
+              <a href="/trayectoria/">Trayectoria</a>
+              <a href="/contacto/?area=welove">Contacto</a>
+              <a href="/accesibilidad-del-sitio/">Accesibilidad del sitio</a>
+              <a href="/privacidad/">Privacidad</a>
               <SocialLinks />
             </nav>
+            <ClinicZoneLinks />
           </div>
         </footer>
+        <SiteCredit />
       </main>
     </>
   );

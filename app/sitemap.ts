@@ -4,6 +4,9 @@ import { siteUrl } from "@/lib/metadata";
 const paths = [
   "/",
   "/clinica/",
+  "/clinica/rosario/",
+  "/clinica/roldan/",
+  "/clinica/funes/",
   "/accesibilidad-inclusion/",
   "/formacion/",
   "/we-love-to/",

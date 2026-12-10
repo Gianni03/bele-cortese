@@ -10,26 +10,36 @@ export const faqsByPage = {
     {
       question: "¿A qué edades acompaña?",
       answer:
-        "A niñas, niños y adolescentes de 0 a 18 años. La evaluación de perfil sensorial en adultos es una oferta aparte y solo de evaluación.",
+        "Evaluación y tratamiento, de 0 a 18 años. En adultos, únicamente perfil sensorial, como evaluación.",
     },
     {
       question: "¿Dónde atiende?",
-      answer: `Roldán es la base. Funes y Rosario se evalúan según zona y edad. La atención es de ${siteHours} y se puede consultar en español o italiano. La modalidad y la frecuencia se acuerdan en la primera conversación.`,
+      answer: `Roldán es la base. También se atiende en Funes y Rosario según zona y edad; Rosario es la referencia para familias que viajan desde otras localidades. La atención es de ${siteHours} y se puede consultar en español o italiano. La modalidad y la frecuencia se acuerdan en la primera conversación.`,
+    },
+    {
+      question: "¿Atienden familias de otras localidades?",
+      answer:
+        "Sí. Si tu familia puede viajar a Roldán, Funes o Rosario, escribinos con tu localidad, la edad de la persona y el motivo de consulta. Evaluamos la sede y la modalidad según zona y disponibilidad.",
     },
     {
       question: "¿Cuál es la diferencia entre evaluación, tratamiento y tratamiento intensivo?",
       answer:
-        "La evaluación permite entender qué está pasando y qué apoyos tienen sentido. El tratamiento es un acompañamiento con objetivos, revisiones y un cierre acordado. El intensivo concentra el trabajo en un período para familias del interior.",
+        "La evaluación son cinco encuentros con entrevista familiar, observación cotidiana y exploración del procesamiento sensorial, la praxis y la motricidad; cierra con devolución, informe y objetivos. El tratamiento es semanal, con revisión cada seis meses y alta al cumplir objetivos. El intensivo son diez sesiones continuas para familias del interior.",
     },
     {
       question: "¿La integración sensorial es un servicio separado?",
       answer:
-        "No. La integración sensorial se presenta como un abordaje dentro de Terapia Ocupacional, no como un servicio independiente.",
+        "No. La integración sensorial es un abordaje dentro de Terapia Ocupacional. Modalidad, cobertura y honorarios son datos informativos, no servicios.",
+    },
+    {
+      question: "¿Qué incluye la alimentación?",
+      answer:
+        "Es un proceso propio de evaluación y tratamiento, con objetivos y tiempos claros. No es un complemento del tratamiento general.",
     },
     {
       question: "¿Atiende a personas adultas?",
       answer:
-        "Solo se ofrece evaluación de perfil sensorial en adultos, con alcance nacional. No se anuncia tratamiento para adultos.",
+        "Solo se ofrece evaluación de perfil sensorial en adultos, con informe. No se anuncia tratamiento para adultos.",
     },
     {
       question: "¿Cómo se inicia una consulta?",
@@ -39,7 +49,7 @@ export const faqsByPage = {
     {
       question: "¿El acompañamiento tiene un final?",
       answer:
-        "Sí. El tratamiento se organiza con objetivos, instancias de revisión y un cierre acordado.",
+        "Sí. El tratamiento se organiza con objetivos, revisión cada seis meses y alta al cumplirlos, con un cierre acordado.",
     },
   ],
   accesibilidad: [
@@ -130,12 +140,12 @@ export const faqsByPage = {
     {
       question: "¿Ya está abierta la membresía?",
       answer:
-        "No. No se presenta como una membresía abierta ni se prometen funciones que todavía no existen. El acceso temprano se coordina por email.",
+        "La comunidad está en construcción. Por ahora se ofrece acceso temprano, coordinado por email.",
     },
     {
       question: "¿Qué incluye?",
       answer:
-        "Supervisiones, materiales, encuentros en vivo y foro. La disponibilidad de cada espacio se confirma según el estado de la comunidad.",
+        "Supervisiones, intercambio de ideas, discusión de casos, materiales, encuentros en vivo y foro. La disponibilidad de cada espacio se confirma según el estado de la comunidad.",
     },
     {
       question: "¿Dónde funciona la comunidad?",
@@ -149,28 +159,6 @@ export const faqsByPage = {
     {
       question: "¿Hay costo o fecha de apertura?",
       answer: "El precio y la fecha de apertura no están publicados.",
-    },
-  ],
-  trayectoria: [
-    {
-      question: "¿Quién es María Belén Cortese?",
-      answer:
-        "Es licenciada en Terapia Ocupacional, con más de 20 años de experiencia en neurodesarrollo, integración sensorial, neurodiversidad e inclusión. Su trabajo reúne práctica clínica, gestión institucional, coordinación de equipos, accesibilidad y formación.",
-    },
-    {
-      question: "¿Cómo se verifican las credenciales?",
-      answer:
-        "La formación y la experiencia institucional se publican con autorización y contexto. No se publican datos de residentes, pacientes, clientes ni proyectos confidenciales.",
-    },
-    {
-      question: "¿Se publican métricas o nombres de proyectos?",
-      answer:
-        "No se publican métricas, premios ni resultados. Solo se nombran instituciones cuando existe autorización; los proyectos alcanzados por confidencialidad se publican cuando la institución los anuncie.",
-    },
-    {
-      question: "¿Dónde se ven las áreas de trabajo?",
-      answer:
-        "En las páginas de Clínica, Accesibilidad e inclusión, Formación y experiencias, y We Love TO.",
     },
   ],
   contacto: [

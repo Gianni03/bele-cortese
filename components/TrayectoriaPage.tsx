@@ -1,8 +1,8 @@
 import { pages } from "@/content/pages";
-import { FaqList } from "@/components/FaqList";
 import SiteNav from "@/components/SiteNav";
+import SiteCredit from "@/components/SiteCredit";
+import ClinicZoneLinks from "@/components/ClinicZoneLinks";
 import SocialLinks from "@/components/SocialLinks";
-import { faqsByPage } from "@/lib/faqs";
 
 export default function TrayectoriaPage() {
   return (
@@ -36,7 +36,7 @@ export default function TrayectoriaPage() {
               <p className="hero-lede">Licenciada en Terapia Ocupacional. Más de 20 años de trabajo en neurodesarrollo, integración sensorial, neurodiversidad e inclusión, integrando la práctica clínica con la gestión institucional, la coordinación de equipos y el desarrollo de programas.</p>
               <div className="actions">
                 <a className="btn btn-primary" href="/#areas">Conocer las áreas</a>
-                <a className="btn btn-ghost" href="/contacto?area=general">Contacto</a>
+                <a className="btn btn-ghost" href="/contacto/?area=general">Contacto</a>
               </div>
             </div>
             <aside className="hero-card">
@@ -85,22 +85,22 @@ export default function TrayectoriaPage() {
             <article className="card">
               <h3>Clínica</h3>
               <p>Atención de Terapia Ocupacional para niñas, niños y adolescentes; evaluación de perfil sensorial en adultos.</p>
-              <p className="meta"><a href="/clinica">Ver Clínica</a></p>
+              <p className="meta"><a href="/clinica/">Ver Clínica</a></p>
             </article>
             <article className="card">
               <h3>Accesibilidad e inclusión</h3>
               <p>Diagnóstico, acompañamiento en producción e inclusión laboral para organizaciones.</p>
-              <p className="meta"><a href="/accesibilidad-inclusion">Ver Accesibilidad</a></p>
+              <p className="meta"><a href="/accesibilidad-inclusion/">Ver Accesibilidad</a></p>
             </article>
             <article className="card">
               <h3>Formación y experiencias</h3>
               <p>Conferencias, talleres, jornadas, programas y encuentros para distintos públicos.</p>
-              <p className="meta"><a href="/formacion">Ver Formación</a></p>
+              <p className="meta"><a href="/formacion/">Ver Formación</a></p>
             </article>
             <article className="card">
               <h3>We Love TO</h3>
               <p>Supervisión y comunidad para terapeutas ocupacionales y estudiantes de Latinoamérica.</p>
-              <p className="meta"><a href="/we-love-to">Ver We Love TO</a></p>
+              <p className="meta"><a href="/we-love-to/">Ver We Love TO</a></p>
             </article>
           </div>
         </section>
@@ -109,7 +109,6 @@ export default function TrayectoriaPage() {
           <div className="section-head">
             <p className="eyebrow">Experiencia</p>
             <h2 id="experiencia-title">Instituciones, equipos y proyectos.</h2>
-            <p>Una selección de experiencias autorizadas para publicar. No se incluyen datos de residentes, pacientes, clientes ni proyectos confidenciales.</p>
           </div>
           <div className="cards cards--two">
             <article className="card">
@@ -133,15 +132,6 @@ export default function TrayectoriaPage() {
               <p>Diseño criterios de accesibilidad y acompaño equipos de producción desde la planificación hasta la ejecución. En la Patagonia participo del diseño de programas de inclusión a través del deporte adaptado, que combinan arte, movimiento, deporte e integración sensorial.</p>
             </article>
           </div>
-          <p className="note">Licenciada en Terapia Ocupacional. La experiencia institucional se publica con autorización y contexto.</p>
-        </section>
-
-        <section className="section" aria-labelledby="faq-title">
-          <div className="section-head">
-            <p className="eyebrow">Preguntas frecuentes</p>
-            <h2 id="faq-title">Sobre la trayectoria y la información pública.</h2>
-          </div>
-          <FaqList items={faqsByPage.trayectoria} />
         </section>
 
         <footer className="site-footer">
@@ -153,18 +143,20 @@ export default function TrayectoriaPage() {
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
               <a href="/#inicio">Inicio</a>
-              <a href="/clinica">Clínica</a>
-              <a href="/accesibilidad-inclusion">Accesibilidad</a>
-              <a href="/formacion">Formación</a>
-              <a href="/we-love-to">We Love TO</a>
+              <a href="/clinica/">Clínica</a>
+              <a href="/accesibilidad-inclusion/">Accesibilidad</a>
+              <a href="/formacion/">Formación</a>
+              <a href="/we-love-to/">We Love TO</a>
               <a href="#trayectoria">Trayectoria</a>
-              <a href="/contacto?area=general">Contacto</a>
-              <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
-              <a href="/privacidad">Privacidad</a>
+              <a href="/contacto/?area=general">Contacto</a>
+              <a href="/accesibilidad-del-sitio/">Accesibilidad del sitio</a>
+              <a href="/privacidad/">Privacidad</a>
               <SocialLinks />
             </nav>
+            <ClinicZoneLinks />
           </div>
         </footer>
+        <SiteCredit />
       </main>
     </>
   );

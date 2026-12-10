@@ -89,10 +89,28 @@ export const pageMetadata: Record<string, Metadata> = {
     path: "/",
   }),
   clinica: buildPageMetadata({
-    title: "Clínica",
+    title: "Clínica en Rosario, Roldán y Funes",
     description:
-      "Terapia Ocupacional de 0 a 18 años en Roldán, Funes y Rosario según zona y edad. Evaluación, tratamiento, intensivo, alimentación y perfil sensorial.",
+      "Terapia Ocupacional para niñas, niños y adolescentes en Rosario, Roldán y Funes. Familias de otras localidades pueden consultar por atención con viaje.",
     path: "/clinica/",
+  }),
+  "clinica-rosario": buildPageMetadata({
+    title: "Terapia ocupacional en Rosario",
+    description:
+      "Terapia Ocupacional en Rosario para niñas, niños y adolescentes. Consultorio, domicilio y otros entornos; coordinación según zona, edad y objetivos.",
+    path: "/clinica/rosario/",
+  }),
+  "clinica-roldan": buildPageMetadata({
+    title: "Terapia ocupacional en Roldán",
+    description:
+      "Terapia Ocupacional en Roldán: consultorio, atención domiciliaria y trabajo en escuela, plaza o club. Atención de 0 a 18 años.",
+    path: "/clinica/roldan/",
+  }),
+  "clinica-funes": buildPageMetadata({
+    title: "Terapia ocupacional en Funes",
+    description:
+      "Terapia Ocupacional para familias de Funes: atención coordinada según zona y edad, en consultorio base o en el entorno cotidiano.",
+    path: "/clinica/funes/",
   }),
   accesibilidad: buildPageMetadata({
     title: "Accesibilidad e inclusión",

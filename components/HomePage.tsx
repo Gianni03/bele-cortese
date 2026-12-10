@@ -3,6 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { pages } from "@/content/pages";
 import SiteNav from "@/components/SiteNav";
+import SiteCredit from "@/components/SiteCredit";
+import ClinicZoneLinks from "@/components/ClinicZoneLinks";
 import SocialLinks from "@/components/SocialLinks";
 
 const homeImageStyles = `
@@ -876,8 +878,8 @@ export default function HomePage() {
             <div className="trust-copy">
               <p className="eyebrow">Trayectoria</p>
               <h2 id="trust-title">Una práctica que conecta clínica, accesibilidad y formación.</h2>
-              <p>María Belén Cortese es Terapeuta Ocupacional. Su trabajo reúne atención clínica, docencia, accesibilidad e inclusión, y acompañamiento a organizaciones. Las credenciales y la experiencia verificadas se publican en Trayectoria.</p>
-              <a className="trust-link" href="/trayectoria">Conocer la trayectoria</a>
+              <p>María Belén Cortese es Terapeuta Ocupacional. Su trabajo reúne atención clínica, docencia, accesibilidad e inclusión, y acompañamiento a organizaciones.</p>
+              <a className="trust-link" href="/trayectoria/">Conocer la trayectoria</a>
             </div>
             <aside className="trust-card">
               <p className="name">María Belén Cortese</p>
@@ -892,7 +894,7 @@ export default function HomePage() {
             <div>
               <p className="eyebrow">Contacto</p>
               <h2 id="home-contact-title">Hablemos.</h2>
-              <p>Elegí el área y te llevamos al formulario correspondiente. Para una consulta clínica, WhatsApp sigue siendo el canal principal.</p>
+              <p>Elegí el área y te llevamos al formulario correspondiente.</p>
             </div>
             <div className="contact-home-actions">
               <label htmlFor="home-area">¿Sobre qué querés consultar?</label>
@@ -917,18 +919,20 @@ export default function HomePage() {
           </div>
           <div>
             <nav className="footer-links" aria-label="Enlaces del sitio">
-              <a href="/clinica">Clínica</a>
-              <a href="/accesibilidad-inclusion">Accesibilidad</a>
-              <a href="/formacion">Formación</a>
-              <a href="/we-love-to">We Love TO</a>
-              <a href="/trayectoria">Trayectoria</a>
-              <a href="/contacto">Contacto</a>
-              <a href="/accesibilidad-del-sitio">Accesibilidad del sitio</a>
-              <a href="/privacidad">Privacidad</a>
+              <a href="/clinica/">Clínica</a>
+              <a href="/accesibilidad-inclusion/">Accesibilidad</a>
+              <a href="/formacion/">Formación</a>
+              <a href="/we-love-to/">We Love TO</a>
+              <a href="/trayectoria/">Trayectoria</a>
+              <a href="/contacto/">Contacto</a>
+              <a href="/accesibilidad-del-sitio/">Accesibilidad del sitio</a>
+              <a href="/privacidad/">Privacidad</a>
               <SocialLinks />
             </nav>
+            <ClinicZoneLinks />
           </div>
         </footer>
+        <SiteCredit />
       </main>
     </>
   );
