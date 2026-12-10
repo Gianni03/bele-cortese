@@ -105,19 +105,41 @@ const homeImageStyles = `
     width: min(96%, 460px);
     box-shadow: 0 26px 70px #00000055;
   }
-  .orbit-card { padding: 2rem 2.25rem; }
+  .orbit-card { padding: 3.5rem 4.5rem; }
+  .orbit-card .card-cta { width: fit-content; min-width: 12rem; margin-inline: auto; }
+  .sphere { padding-bottom: 1.8rem; }
   .sphere-open {
     position: absolute;
-    top: .4rem;
-    right: .4rem;
-    width: 1.6rem;
-    height: 1.6rem;
+    z-index: 2;
+    bottom: .4rem;
+    left: 50%;
+    width: 2.4rem;
+    height: 2.4rem;
     display: grid;
     place-items: center;
-    border: 1.5px solid currentColor;
-    border-radius: 50%;
-    font: 700 1.1rem/1 var(--label);
-    opacity: .95;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 700 1.7rem/1 var(--label);
+    opacity: .82;
+    transform: translateX(-50%);
+    transition: opacity .2s ease, color .2s ease, text-shadow .25s ease;
+  }
+  .sphere-clinic { --glow-rgb: 232 240 0; }
+  .sphere-access { --glow-rgb: 0 41 49; }
+  .sphere-training { --glow-rgb: 233 79 186; }
+  .sphere-welove { --glow-rgb: 232 240 0; }
+  .sphere:hover, .sphere:focus-visible {
+    animation-play-state: paused;
+  }
+  body.motion-enabled .sphere:hover,
+  body.motion-enabled .sphere:focus-visible {
+    animation-play-state: paused;
+  }
+  .sphere:hover .sphere-open, .sphere:focus-visible .sphere-open {
+    opacity: 1;
+    color: rgb(var(--glow-rgb));
+    text-shadow: 0 0 .35rem rgb(var(--glow-rgb) / .95), 0 0 .9rem rgb(var(--glow-rgb) / .75);
   }
   .orbit-stage[data-open] .sphere:not([aria-expanded="true"]) {
     opacity: .45;
@@ -128,11 +150,12 @@ const homeImageStyles = `
     .hero-art { margin-top: 2rem; }
     .hero-ring { display: none; }
     .hero-wave { display: block; }
+    .sphere { padding-bottom: 1.15rem; }
     .orbit-card {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "guard" "title" "description" "list" "label" "cta";
       gap: .55rem;
-      padding: 1.5rem;
+      padding: 3rem;
     }
     .hero-portrait-frame { width: min(78%, 268px); translate: 0 2px; }
   }
@@ -345,9 +368,7 @@ function getCardStyles(trigger: HTMLButtonElement, name: string) {
     left,
     width,
     height,
-    borderRadius: window.innerWidth <= 760
-      ? "2.5rem 5rem 2rem 5rem / 4rem 2.5rem 5rem 3rem"
-      : "5rem 9rem 4rem 10rem / 7rem 4rem 9rem 5rem",
+    borderRadius: "47% 53% 45% 55% / 53% 45% 55% 47%",
     backgroundColor: cardFinalBackground[name],
   };
 
