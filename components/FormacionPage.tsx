@@ -94,7 +94,6 @@ export default function FormacionPage() {
               <p className="meta">Comunidad · preguntas compartidas</p>
             </article>
           </div>
-          <p className="note">No hay actividades abiertas confirmadas. Las propuestas se coordinan por consulta; no hay fechas ni precios publicados.</p>
         </section>
 
         <section className="section" aria-labelledby="temas-title">
