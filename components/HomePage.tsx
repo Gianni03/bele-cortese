@@ -89,12 +89,13 @@ const homeImageStyles = `
   .hero-portrait { object-position: center 18%; }
   @media (max-width: 760px) {
     .hero { padding-bottom: 7.5rem; }
+    .hero-art { margin-top: 2rem; }
     .hero-ring { inset: 0; top: auto; left: auto; margin: auto; }
     .hero-ring--coral { width: 84%; }
     .hero-ring--cream { width: 74%; }
     .hero-ring--neon { width: 92%; }
     .hero-ring--fuchsia { width: 88%; }
-    .hero-portrait-frame { width: min(78%, 268px); translate: 0 10px; }
+    .hero-portrait-frame { width: min(78%, 268px); translate: 0 2px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-ring { animation: none !important; border-width: 2px !important; }
