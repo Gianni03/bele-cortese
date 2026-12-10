@@ -67,6 +67,28 @@ const homeImageStyles = `
     0%, 100% { border-width: 2px; }
     50% { border-width: 10px; }
   }
+  @keyframes hero-line-sway {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+  }
+  .hero-wave {
+    display: none;
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 100%;
+    margin-left: -50vw;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .hero-wave path {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
   body.motion-enabled .hero-ring--coral {
     animation: hero-ring-spin 34s linear infinite, hero-ring-sway 9s ease-in-out infinite, hero-ring-width 6s ease-in-out infinite;
   }
@@ -90,17 +112,19 @@ const homeImageStyles = `
   @media (max-width: 760px) {
     .hero { padding-bottom: 7.5rem; }
     .hero-art { margin-top: 2rem; }
-    .hero-ring { inset: 0; top: auto; left: auto; margin: auto; }
-    .hero-ring--coral { width: 84%; }
-    .hero-ring--cream { width: 74%; }
-    .hero-ring--neon { width: 92%; }
-    .hero-ring--fuchsia { width: 88%; }
+    .hero-ring { display: none; }
+    .hero-wave { display: block; }
     .hero-portrait-frame { width: min(78%, 268px); translate: 0 2px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-ring { animation: none !important; border-width: 2px !important; }
   }
 `;
+
+const waveA = (y: number) =>
+  `M0,${y} C14,${y - 8} 26,${y + 8} 40,${y} S66,${y - 8} 80,${y} S94,${y + 8} 100,${y}`;
+const waveB = (y: number) =>
+  `M0,${y} C14,${y + 8} 26,${y - 8} 40,${y} S66,${y + 8} 80,${y} S94,${y - 8} 100,${y}`;
 
 type Area = {
   name: string;
@@ -653,6 +677,75 @@ export default function HomePage() {
             <span className="hero-ring hero-ring--fuchsia" aria-hidden="true" />
             <span className="hero-ring hero-ring--coral" aria-hidden="true" />
             <span className="hero-ring hero-ring--cream" aria-hidden="true" />
+            <svg className="hero-wave" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d={waveA(19)} stroke="var(--coral)">
+                {motionEnabled ? (
+                  <>
+                    <animate
+                      attributeName="d"
+                      dur="8s"
+                      repeatCount="indefinite"
+                      calcMode="spline"
+                      keyTimes="0;0.5;1"
+                      keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+                      values={`${waveA(19)};${waveB(19)};${waveA(19)}`}
+                    />
+                    <animate attributeName="stroke-width" dur="6s" repeatCount="indefinite" values="2;10;2" />
+                  </>
+                ) : null}
+              </path>
+              <path d={waveA(39)} stroke="var(--cream)">
+                {motionEnabled ? (
+                  <>
+                    <animate
+                      attributeName="d"
+                      dur="10s"
+                      begin="-1s"
+                      repeatCount="indefinite"
+                      calcMode="spline"
+                      keyTimes="0;0.5;1"
+                      keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+                      values={`${waveA(39)};${waveB(39)};${waveA(39)}`}
+                    />
+                    <animate attributeName="stroke-width" dur="7s" begin="-1s" repeatCount="indefinite" values="2;10;2" />
+                  </>
+                ) : null}
+              </path>
+              <path d={waveA(59)} stroke="var(--neon)">
+                {motionEnabled ? (
+                  <>
+                    <animate
+                      attributeName="d"
+                      dur="9s"
+                      begin="-2s"
+                      repeatCount="indefinite"
+                      calcMode="spline"
+                      keyTimes="0;0.5;1"
+                      keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+                      values={`${waveA(59)};${waveB(59)};${waveA(59)}`}
+                    />
+                    <animate attributeName="stroke-width" dur="5s" begin="-2s" repeatCount="indefinite" values="2;10;2" />
+                  </>
+                ) : null}
+              </path>
+              <path d={waveA(79)} stroke="var(--fuchsia)">
+                {motionEnabled ? (
+                  <>
+                    <animate
+                      attributeName="d"
+                      dur="11s"
+                      begin="-3s"
+                      repeatCount="indefinite"
+                      calcMode="spline"
+                      keyTimes="0;0.5;1"
+                      keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+                      values={`${waveA(79)};${waveB(79)};${waveA(79)}`}
+                    />
+                    <animate attributeName="stroke-width" dur="8s" begin="-3s" repeatCount="indefinite" values="2;10;2" />
+                  </>
+                ) : null}
+              </path>
+            </svg>
             <div className="hero-portrait-frame">
               <img
                 className="hero-portrait"
