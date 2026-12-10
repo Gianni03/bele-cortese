@@ -105,6 +105,7 @@ const homeImageStyles = `
     width: min(96%, 460px);
     box-shadow: 0 26px 70px #00000055;
   }
+  .orbit-card { padding: 2rem 2.25rem; }
   .orbit-stage[data-open] .sphere:not([aria-expanded="true"]) {
     opacity: .45;
   }
@@ -114,6 +115,12 @@ const homeImageStyles = `
     .hero-art { margin-top: 2rem; }
     .hero-ring { display: none; }
     .hero-wave { display: block; }
+    .orbit-card {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "guard" "title" "description" "list" "label" "cta";
+      gap: .55rem;
+      padding: 1.5rem;
+    }
     .hero-portrait-frame { width: min(78%, 268px); translate: 0 2px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -302,12 +309,14 @@ const cardFinalBackground: Record<string, string> = {
 function getCardStyles(trigger: HTMLButtonElement, name: string) {
   const rect = trigger.getBoundingClientRect();
   const computed = getComputedStyle(trigger);
-  const width = Math.min(620, window.innerWidth - 32);
-  const height = Math.min(340, window.innerHeight - 120);
-  const centerX = rect.left + rect.width / 2;
-  const centerY = rect.top + rect.height / 2;
-  const left = Math.max(16, Math.min(centerX - width / 2, window.innerWidth - width - 16));
-  const top = Math.max(88, Math.min(centerY - height / 2, window.innerHeight - height - 16));
+  const stage = trigger.closest<HTMLElement>(".orbit-stage");
+  const stageRect = stage?.getBoundingClientRect();
+  const width = Math.min(560, window.innerWidth - 32);
+  const height = Math.min(400, window.innerHeight - 140);
+  const targetCenterX = stageRect ? stageRect.left + stageRect.width / 2 : window.innerWidth / 2;
+  const targetCenterY = stageRect ? stageRect.top + stageRect.height / 2 : window.innerHeight / 2;
+  const left = Math.max(16, Math.min(targetCenterX - width / 2, window.innerWidth - width - 16));
+  const top = Math.max(88, Math.min(targetCenterY - height / 2, window.innerHeight - height - 16));
 
   const start: CSSProperties = {
     top: rect.top,
@@ -323,7 +332,7 @@ function getCardStyles(trigger: HTMLButtonElement, name: string) {
     left,
     width,
     height,
-    borderRadius: "0.9rem",
+    borderRadius: "3rem 6rem 4rem 7rem / 5rem 3.5rem 7rem 4rem",
     backgroundColor: cardFinalBackground[name],
   };
 
