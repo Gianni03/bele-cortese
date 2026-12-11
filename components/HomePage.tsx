@@ -126,7 +126,7 @@ const homeImageStyles = `
     text-transform: uppercase;
   }
   .orbit-card {
-    grid-template-rows: auto 0 auto auto auto 1fr;
+    grid-template-rows: auto 0 minmax(0, 1fr) auto auto;
     grid-template-areas:
       "guard guard"
       "title title"
@@ -188,7 +188,7 @@ const homeImageStyles = `
     .sphere { padding-bottom: 1.15rem; }
     .orbit-card {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto 0 auto auto auto auto 1fr;
+      grid-template-rows: auto 0 auto auto auto 1fr;
       grid-template-areas: "guard" "title" "description" "list" "label" "cta";
       gap: .55rem;
       padding: 5.5rem 3rem 2rem;
