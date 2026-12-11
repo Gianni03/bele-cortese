@@ -126,7 +126,7 @@ const homeImageStyles = `
     text-transform: uppercase;
   }
   .orbit-card {
-    grid-template-rows: auto 0 minmax(0, 1fr) auto auto;
+    grid-template-rows: auto 0 auto auto minmax(0, 1fr);
     grid-template-areas:
       "guard guard"
       "title title"
